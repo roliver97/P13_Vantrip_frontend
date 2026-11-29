@@ -5,7 +5,7 @@ export const BaseModal = ({
   onClose,
   title,
   zIndex,
-  fullHeight = false,
+  autoHeight = false,
   className,
   children
 }) => {
@@ -14,7 +14,7 @@ export const BaseModal = ({
       className={className}
       $zIndex={zIndex}
       $isOpen={isOpen}
-      $fullHeight={fullHeight}
+      $autoHeight={autoHeight}
     >
       <S.CloseButton onClick={onClose}>X</S.CloseButton>
 
@@ -24,7 +24,7 @@ export const BaseModal = ({
         </S.ModalHeader>
       )}
 
-      <S.ModalContent $fullHeight={fullHeight}>{children}</S.ModalContent>
+      <S.ModalContent $autoHeight={autoHeight}>{children}</S.ModalContent>
     </S.ModalContainer>
   )
 }

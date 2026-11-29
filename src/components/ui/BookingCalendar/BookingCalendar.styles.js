@@ -8,11 +8,10 @@ export const CalendarContentWrapper = styled(FlexContainer)`
   flex: 1;
 
   .rdrCalendarWrapper {
-    padding: var(--space-s);
     flex: 1;
     border-radius: var(--radius-m);
-    min-height: 436px;
     width: 100%;
+    overflow: hidden;
   }
 
   .rdrMonths {

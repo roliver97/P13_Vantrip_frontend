@@ -1,6 +1,6 @@
-import { ModalLayout } from '../../ui/ModalLayout/ModalLayout'
 import { BookingCalendar } from '../../ui/BookingCalendar/BookingCalendar'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
+import * as S from './CalendarModal.styles'
 
 export const CalendarModal = () => {
   const { activeOverlay, overlayProps, closeOverlay } = useOverlayContext()
@@ -9,17 +9,17 @@ export const CalendarModal = () => {
   if (!isOpen) return null
 
   return (
-    <ModalLayout
+    <S.CalendarModalLayout
       isOpen={isOpen}
       onClose={closeOverlay}
-      title='Select Dates'
       zIndexOverlay={1000}
+      autoHeight={true}
     >
       <BookingCalendar
         onClose={closeOverlay}
         variant={'modal'}
         {...overlayProps}
       />
-    </ModalLayout>
+    </S.CalendarModalLayout>
   )
 }

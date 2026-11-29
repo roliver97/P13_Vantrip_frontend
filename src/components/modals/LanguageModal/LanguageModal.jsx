@@ -34,6 +34,7 @@ export const LanguageModal = () => {
       isOpen={isOpen}
       onClose={closeOverlay}
       title={t('langModal.title')}
+      autoHeight={true}
     >
       <FlexContainer>
         <p>{t('langModal.subtitle')}</p>

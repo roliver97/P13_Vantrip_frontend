@@ -27,7 +27,7 @@ export const UserModal = () => {
   return (
     <ModalLayout
       isOpen={isOpen}
-      fullHeight={false}
+      autoHeight={false}
       onClose={closeOverlay}
       zIndex={1000}
       placement='x-end y-top'

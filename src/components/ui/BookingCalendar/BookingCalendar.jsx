@@ -71,7 +71,7 @@ export const BookingCalendar = ({
         moveRangeOnFirstSelection={false}
         ranges={[selectionRange]}
         rangeColors={['#2b4c3f']}
-        months={variant !== 'modal' && 2}
+        months={isDesktop && 2}
         direction={isDesktop ? 'horizontal' : 'vertical'}
         minDate={new Date()}
         maxDate={new Date(new Date().setFullYear(new Date().getFullYear() + 1))}

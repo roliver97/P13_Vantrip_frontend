@@ -6,8 +6,7 @@ export const AuthForm = styled.form`
   display: flex;
   flex-direction: column;
   padding: var(--space-l) 0;
-
-  flex: 1;
+  overflow-y: auto;
 `
 
 export const InputsWrapper = styled.div`
@@ -16,6 +15,22 @@ export const InputsWrapper = styled.div`
 
   gap: var(--space-m);
   flex: 1;
+
+  overflow-y: auto;
+  padding-right: 5px;
+
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--vantrip-light);
+    border-radius: var(--radius-l);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: none;
+  }
 `
 
 export const InputField = styled.div`

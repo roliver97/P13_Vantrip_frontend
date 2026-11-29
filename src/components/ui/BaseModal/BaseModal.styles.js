@@ -1,26 +1,28 @@
 import styled from 'styled-components'
+import { device } from '../../../styles/breakpoints'
 
 export const ModalContainer = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
   color: var(--vantrip-dark);
-  width: 90%;
-  max-width: fit-content;
-  max-height: calc(100svh - 88px);
 
+  width: 100%;
+  max-width: 90%;
+  height: auto;
+  max-height: calc(100svh - 88px);
   border-radius: 16px;
-  padding: var(--space-xl);
+  padding: var(--space-s) var(--space-l);
   z-index: ${({ $zIndex }) => Number($zIndex) + 1};
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 
-  ${({ $fullHeight }) =>
-    $fullHeight &&
-    `
-    height: calc(100% - 124px);
-`}
+  ${device.tablet} {
+    padding: var(--space-xl);
+    max-width: 500px;
+  }
 
-  transform:  ${({ $isOpen }) => ($isOpen ? 'scale(1)' : 'scale(0.95)')};
+  transform: ${({ $isOpen }) => ($isOpen ? 'scale(1)' : 'scale(0.95)')};
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
   transition:
@@ -63,10 +65,5 @@ export const ModalContent = styled.div`
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  ${({ $fullHeight }) =>
-    $fullHeight &&
-    `
-    height: 100%;
-
-    `};
+  height: 100%;
 `
