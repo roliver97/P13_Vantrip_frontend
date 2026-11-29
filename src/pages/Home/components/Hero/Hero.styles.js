@@ -1,5 +1,6 @@
 import styled from 'styled-components'
-import { FlexContainer } from '../../../../components/ui/FlexContainer/FlexContainer'
+import { TitleComponent } from '../../../../components/ui/Title/Title'
+import { device } from '../../../../styles/breakpoints'
 
 export const HeroSection = styled.section`
   background-image:
@@ -11,20 +12,33 @@ export const HeroSection = styled.section`
   background-repeat: no-repeat;
 
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   width: 100%;
+  overflow: hidden;
 
   min-height: calc(100svh - 62px);
 
   box-shadow: var(--vantrip-box-shadow);
 `
 
-export const HeroContainer = styled(FlexContainer)`
-  flex: 1;
-  padding: var(--space-xl);
+export const HeroTitle = styled(TitleComponent)`
+  width: 100%;
+  display: flex;
+  height: 280px;
+  flex-direction: column;
 
-  h1 {
-    transform: translateY(-40px);
+  ${device.tablet} {
+    height: 180px;
+    justify-content: space-between;
+
+    & div:first-child {
+      margin-left: -400px;
+    }
+
+    & div:nth-child(2) {
+      margin-left: 400px;
+    }
   }
 `

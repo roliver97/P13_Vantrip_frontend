@@ -1,28 +1,26 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 import { FlexContainer } from '../../../../components/ui/FlexContainer/FlexContainer'
 import { DefaultButton } from '../../../../components/ui/DefaultButton/DefaultButton'
+import { device } from '../../../../styles/breakpoints'
 
 export const SearchContainer = styled(FlexContainer)`
   width: 100%;
   z-index: 100;
 
-  ${({ $isSticky }) =>
-    $isSticky
-      ? css`
-          position: fixed;
-          top: 72px;
-        `
-      : css`
-          position: absolute;
-          top: 50svh;
-          transform: translateY(-50%);
-          background: transparent;
-        `}
+  margin-top: -50svh;
+  margin-bottom: 50svh;
+  position: sticky;
+  top: 72px;
 `
 
 export const SearchForm = styled.form`
   display: flex;
+  flex-direction: column;
   width: 80%;
+
+  ${device.tablet} {
+    flex-direction: row;
+  }
 `
 
 export const TextInputWrapper = styled.div`

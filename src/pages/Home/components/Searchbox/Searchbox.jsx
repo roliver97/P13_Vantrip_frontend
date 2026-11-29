@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 
 export const SearchBox = ({
   onSubmit,
-  isSticky,
   onOpenCalendarModal,
   filters,
   setFilters
@@ -29,7 +28,7 @@ export const SearchBox = ({
   }
 
   return (
-    <S.SearchContainer direction='row' $isSticky={isSticky}>
+    <S.SearchContainer direction='row'>
       <S.SearchForm onSubmit={onSubmit}>
         <S.TextInputWrapper>
           <S.TextInput

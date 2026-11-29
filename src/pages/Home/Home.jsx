@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SearchBox } from './components/Searchbox/Searchbox'
 import { CampersGrid } from './components/CampersGrid/CampersGrid'
 import { Hero } from './components/Hero/Hero'
@@ -20,7 +20,6 @@ export const Home = () => {
     checkInFilter: null,
     checkOutFilter: null
   })
-  const [isSearchBoxSticky, setIsSearchBoxSticky] = useState(false)
 
   const { openCalendarModal } = useOverlayContext()
 
@@ -28,31 +27,9 @@ export const Home = () => {
 
   const currentLocation = useLocation()
 
-  const heroRef = useRef(null)
-
   useEffect(() => {
     executeFetch(() => getCampers())
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  useEffect(() => {
-    const currentHero = heroRef.current
-    if (!currentHero) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const rect = entry.boundingClientRect
-
-        setIsSearchBoxSticky(rect.bottom <= rect.height / 2 + 45)
-      },
-      { root: null, threshold: Array.from({ length: 101 }, (_, i) => i / 100) }
-    )
-
-    observer.observe(currentHero)
-
-    return () => {
-      if (currentHero) observer.unobserve(currentHero)
-    }
   }, [])
 
   const handleSubmit = async (e) => {
@@ -98,15 +75,12 @@ export const Home = () => {
 
   return (
     <PageContainer>
-      <div ref={heroRef} style={{ width: '100%' }}>
-        <Hero />
-      </div>
+      <Hero />
 
       <SearchBox
         filters={filters}
         setFilters={setFilters}
         onSubmit={handleSubmit}
-        isSticky={isSearchBoxSticky}
         onOpenCalendarModal={handleOpenCalendar}
       />
 

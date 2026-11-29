@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { TitleComponent } from '../../../../components/ui/Title/Title'
 import * as S from './Hero.styles'
 import { SpanComponent } from '../../../../components/ui/Span/Span'
 
@@ -8,14 +7,16 @@ export const Hero = () => {
 
   return (
     <S.HeroSection id='hero'>
-      <S.HeroContainer>
-        <TitleComponent fontSize={'2.8rem'}>
+      <S.HeroTitle fontSize={'2.8rem'}>
+        <div>
           {t('hero.title1')}{' '}
           <SpanComponent variant={'light'}>van </SpanComponent>
+        </div>
+        <div>
           {t('hero.title2')}{' '}
           <SpanComponent variant={'light'}>trip</SpanComponent>
-        </TitleComponent>
-      </S.HeroContainer>
+        </div>
+      </S.HeroTitle>
     </S.HeroSection>
   )
 }
