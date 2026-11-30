@@ -110,5 +110,12 @@
       "confirmBtn": "Confirmar reserva",
       "spinnerMsg": "Cargando el resumen de tu reserva..."
     }
+  },
+  "profile": {
+    "userDetails": {},
+    "campersList": {
+      "postedCampers": { "title": "Campers de", "titleSelf": "Tus Campers" },
+      "favoriteCampers": { "title": "Campers guardadas" }
+    }
   }
 }
