@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
+import { ScrollToTopByClick } from '../../../utils/ScrollToTop/ScrollToTopByClick/ScrollToTopByClick'
 import { AuthModal } from '../../modals/AuthModal/AuthModal'
 import { CalendarModal } from '../../modals/CalendarModal/CalendarModal'
 import { LanguageModal } from '../../modals/LanguageModal/LanguageModal'
@@ -9,11 +11,29 @@ import * as S from './MainLayout.styles'
 
 export const MainLayout = ({ children }) => {
   const { activeOverlay } = useOverlayContext()
+  const [isScrolledDown, setIsScrolledDown] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolledDown(window.scrollY > 65) //65px
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
   return (
     <S.LayoutContainer>
       <S.VisibleLayout>
         <Header />
-        <S.MainStyled>{children}</S.MainStyled>
+        <S.MainStyled>
+          <ScrollToTopByClick isActive={isScrolledDown} />
+
+          {children}
+        </S.MainStyled>
       </S.VisibleLayout>
       <Footer />
 

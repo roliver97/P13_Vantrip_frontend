@@ -15,7 +15,10 @@ export const UserModal = () => {
 
   const handleProfileNav = () => {
     closeOverlay()
-    navigate('/profile')
+    const userId = user?._id || user?.id
+    if (userId) {
+      navigate(`/users/${userId}`)
+    }
   }
 
   const handleLogout = async () => {

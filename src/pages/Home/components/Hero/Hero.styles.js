@@ -18,7 +18,7 @@ export const HeroSection = styled.section`
   width: 100%;
   overflow: hidden;
 
-  min-height: calc(100svh - 62px);
+  min-height: calc(100svh - 52px);
 
   box-shadow: var(--vantrip-box-shadow);
 `
@@ -30,7 +30,7 @@ export const HeroTitle = styled(TitleComponent)`
   flex-direction: column;
 
   ${device.tablet} {
-    height: 180px;
+    height: 160px;
     justify-content: space-between;
 
     & div:first-child {
