@@ -117,8 +117,15 @@
   "profile": {
     "userDetails": {},
     "campersList": {
-      "postedCampers": { "title": "'s campers", "titleSelf": "Your Campers" },
-      "favoriteCampers": { "title": "Your favorite campers" }
+      "postedCampers": {
+        "title": "'s campers",
+        "titleSelf": "Your Campers",
+        "emptyList": "There are no campers available in this section yet."
+      },
+      "favoriteCampers": {
+        "title": "Your favorite campers",
+        "emptyList": "You have no favorite campers yet."
+      }
     }
   }
 }

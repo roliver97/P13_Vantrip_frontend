@@ -105,22 +105,23 @@ h4 {
 
 /* SCROLLBAR */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: var(--vantrip-light);
+  background-color: var(--vantrip-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
   background-color: var(--vantrip-primary);
   border-radius: var(--radius-l);
   transition: background-color 0.2s ease;
-  border: 1px solid var(--vantrip-light);
+  border: 1px solid var(--vantrip-secondary);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--vantrip-primary);
+  cursor: pointer;
+  background-color: var(--vantrip-light);
 }
 
 /*! GENERIC BEHAVIORS */
