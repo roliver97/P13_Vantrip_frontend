@@ -8,6 +8,7 @@ import { UserModal } from '../../modals/UserModal/UserModal'
 import { Footer } from '../Footer/Footer'
 import { Header } from '../Header/Header'
 import * as S from './MainLayout.styles'
+import { ImageLightboxModal } from '../../modals/ImageLightboxModal/ImageLightboxModal'
 
 export const MainLayout = ({ children }) => {
   const { activeOverlay } = useOverlayContext()
@@ -41,6 +42,7 @@ export const MainLayout = ({ children }) => {
       {activeOverlay === 'calendar' && <CalendarModal />}
       {activeOverlay === 'language' && <LanguageModal />}
       {activeOverlay === 'user' && <UserModal />}
+      {activeOverlay === 'image' && <ImageLightboxModal />}
     </S.LayoutContainer>
   )
 }

@@ -7,21 +7,11 @@ export const CampersList = ({ user, isOwnProfile }) => {
   const lang = localStorage.getItem('vantrip_lang')
 
   const postedCampersList = (user?.postedCampers || []).map((camper) => {
-    const camperImageSrc =
-      camper.image ||
-      camper.images?.[0] ||
-      './src/assets/images/default_van_error_1.jpg'
-
-    return <CamperListItem camper={camper} camperImageSrc={camperImageSrc} />
+    return <CamperListItem camper={camper} />
   })
 
   const favoritesCampersList = (user?.favorites || []).map((camper) => {
-    const camperImageSrc =
-      camper.image ||
-      camper.images?.[0] ||
-      './src/assets/images/default_van_error_1.jpg'
-
-    return <CamperListItem camper={camper} camperImageSrc={camperImageSrc} />
+    return <CamperListItem camper={camper} isFavoritesItem={true} />
   })
 
   return (

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 
 export const ListVan = styled.div`
@@ -7,18 +8,28 @@ export const ListVan = styled.div`
   background-color: var(--vantrip-primary);
   max-height: 80px;
   width: 100%;
+  overflow: hidden;
+
+  &:hover {
+    transform: scale(1.01);
+  }
+
+  transition: transform 0.1s ease;
+`
+
+export const VanLink = styled(Link)`
+  display: flex;
+  flex: 1;
+  color: var(--vantrip-white);
+
+  &:active {
+    color: var(--vantrip-white);
+  }
 `
 
 export const VanImgWrapper = styled.div`
   width: 250px;
-`
-
-export const VanImg = styled.img`
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-m) 0 0 var(--radius-m);
-  object-fit: cover;
-  object-position: center;
+  display: flex;
 `
 
 export const VanContentWrapper = styled.div`
@@ -27,9 +38,30 @@ export const VanContentWrapper = styled.div`
   flex: 1;
   align-items: center;
   padding: var(--space-s);
+
+  div {
+    display: flex;
+
+    img {
+      width: 1rem;
+    }
+  }
 `
 
 export const VanTitle = styled.h4`
   font-size: 1.1rem;
   font-weight: 500;
+`
+
+export const VanOwnerWrapper = styled.div`
+  background: green;
+`
+
+export const VanOwnerLink = styled(Link)``
+
+export const VanOwnerAvatar = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 `

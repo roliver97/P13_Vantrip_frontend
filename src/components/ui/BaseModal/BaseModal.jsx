@@ -16,7 +16,9 @@ export const BaseModal = ({
       $isOpen={isOpen}
       $autoHeight={autoHeight}
     >
-      <S.CloseButton onClick={onClose}>X</S.CloseButton>
+      <S.CloseButton data-img-modal-close onClick={onClose}>
+        X
+      </S.CloseButton>
 
       {title && (
         <S.ModalHeader>
