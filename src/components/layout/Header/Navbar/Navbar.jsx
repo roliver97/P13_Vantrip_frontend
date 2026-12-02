@@ -15,8 +15,13 @@ import { useOverlayContext } from '../../../../hooks/useOverlayContext'
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const { user, isAuthenticated, isAuthLoading } = useAuthContext()
-  const { openAuthModal, openLanguageModal, openUserModal, activeOverlay } =
-    useOverlayContext()
+  const {
+    openAuthModal,
+    openLanguageModal,
+    openUserModal,
+    activeOverlay,
+    closeOverlay
+  } = useOverlayContext()
 
   const toggleMenu = () => setIsOpen(!isOpen)
   const closeMenu = () => setIsOpen(false)
@@ -59,6 +64,7 @@ export const Navbar = () => {
           onClick={(e) => {
             closeMenu()
             handleLogoClick(e, currentLocation.pathname)
+            closeOverlay()
           }}
         >
           <S.LogoIcon
@@ -81,17 +87,36 @@ export const Navbar = () => {
             onClick={(e) => {
               closeMenu()
               handleScrollToSection(e, currentLocation.pathname, 'campers')
+              closeOverlay()
             }}
           >
             {t('nav.campers')}
           </Link>
-          <Link to='/locations' onClick={closeMenu}>
+          <Link
+            to='/locations'
+            onClick={() => {
+              closeMenu()
+              closeOverlay()
+            }}
+          >
             {t('nav.locations')}
           </Link>
-          <Link to='/instructions' onClick={closeMenu}>
+          <Link
+            to='/instructions'
+            onClick={() => {
+              closeMenu()
+              closeOverlay()
+            }}
+          >
             {t('nav.instructions')}
           </Link>
-          <Link to='/about' onClick={closeMenu}>
+          <Link
+            to='/about'
+            onClick={() => {
+              closeMenu()
+              closeOverlay()
+            }}
+          >
             {t('nav.about')}
           </Link>
         </S.LinksWrapper>

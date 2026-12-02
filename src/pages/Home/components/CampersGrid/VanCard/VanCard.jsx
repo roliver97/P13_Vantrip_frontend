@@ -27,7 +27,7 @@ export const VanCardItem = ({ van, filters, t }) => {
         to={`/campers/${van._id}`}
         state={{ filters }}
       >
-        <ImageSlider images={images} />
+        <ImageSlider images={images} enableLightbox={false} />
         <S.VanInfo>
           <h2>{van.title}</h2>
           <p>

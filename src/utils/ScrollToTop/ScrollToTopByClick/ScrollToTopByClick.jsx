@@ -1,10 +1,13 @@
+import { useOverlayContext } from '../../../hooks/useOverlayContext'
 import * as S from './ScrollToTopByClick.styles'
 
 export const ScrollToTopByClick = ({ isActive }) => {
+  const { closeOverlay } = useOverlayContext()
   if (!isActive) return null
 
   const handleClick = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+    closeOverlay()
   }
 
   return (

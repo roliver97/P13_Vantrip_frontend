@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import * as S from './SummaryStep.styles'
 import * as StyledSteps from '../Steps.styles'
+import { useNavigate } from 'react-router-dom'
 import { useCamperContext } from '../../../../../../hooks/useCamperContext'
 import { calculateVanPricing } from '../../../../../../utils/priceCalculations'
 import { useFetch } from '../../../../../../hooks/useFetch'
@@ -13,32 +14,51 @@ import { useEffect } from 'react'
 
 export const SummaryStep = () => {
   const { t, i18n } = useTranslation()
-  const { bookingData, camper } = useCamperContext()
-
+  const { bookingData, camper, resetBookingData, setIsBookingCompleted } =
+    useCamperContext()
+  const navigate = useNavigate()
   const { data, loading, error, executeFetch, simulateFetch } = useFetch(800)
 
-  const { nights, totalPrice } = calculateVanPricing(
-    camper,
-    bookingData.startDate,
-    bookingData.endDate
-  )
+  const createdBooking = data?.newBooking ?? data
 
   useEffect(() => {
     return simulateFetch(800)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  useEffect(() => {
+    if (createdBooking) {
+      setIsBookingCompleted(true)
+    }
+  }, [createdBooking, setIsBookingCompleted])
+
+  if (loading || !camper)
+    return (
+      <StyledSteps.BaseStepContainer>
+        <Spinner message={t('bookingBox.summaryStep.spinnerMsg')} />
+      </StyledSteps.BaseStepContainer>
+    )
+
+  const {
+    nights,
+    basePrice,
+    weeklyDiscountPercent,
+    hasWeeklyDiscount,
+    discountAmount,
+    cleaningFee,
+    totalPrice
+  } = calculateVanPricing(camper, bookingData.startDate, bookingData.endDate)
+
   const handleConfirmBooking = async () => {
     if (!camper || loading) return
 
     const payload = {
-      camper: camper._id,
+      camperId: camper._id,
       name: bookingData.details?.name,
       email: bookingData.details?.email,
       phone: bookingData.details?.phone,
       startDate: bookingData.startDate,
-      endDate: bookingData.endDate,
-      totalPrice: totalPrice
+      endDate: bookingData.endDate
     }
 
     await executeFetch(() => createBooking(payload))
@@ -51,26 +71,30 @@ export const SummaryStep = () => {
     return (
       <StyledSteps.BaseStepContainer>
         <ErrorModal
-          message={`Error on fetch - ${error}`}
-          onRetry={handleConfirmBooking}
+          message={`ERROR - ${error || 'Error on fetch'}`}
+          onRetry={resetBookingData}
         />
       </StyledSteps.BaseStepContainer>
     )
 
-  if (loading)
-    return (
-      <StyledSteps.BaseStepContainer>
-        <Spinner message={t('bookingBox.summaryStep.spinnerMsg')} />
-      </StyledSteps.BaseStepContainer>
-    )
-
-  const createdBooking = data?.booking ?? data
-
   if (createdBooking) {
     return (
       <StyledSteps.BaseStepContainer>
-        <p>{t('bookingBox.summaryStep.success')}</p>
-        <span>ID: {createdBooking._id}</span>
+        <S.SuccessContainer>
+          <p>{t('bookingBox.summaryStep.success')}</p>
+          <span>
+            ID: <strong>{createdBooking._id}</strong>
+          </span>
+          <S.BackHomeBtn
+            type='button'
+            disabled={loading}
+            onClick={() => {
+              navigate('/')
+            }}
+          >
+            {t('returnHomeBtn')}
+          </S.BackHomeBtn>
+        </S.SuccessContainer>
       </StyledSteps.BaseStepContainer>
     )
   }
@@ -85,29 +109,50 @@ export const SummaryStep = () => {
         </div>
         <div>
           <p>
-            {formattedStartDate} → {formattedEndDate} ({nights} nights)
+            {formattedStartDate} → {formattedEndDate} ({nights}{' '}
+            {t('bookingBox.summaryStep.nightsSufix')})
           </p>
         </div>
         <S.DetailsField>
           <p>
-            <span>{t('bookingBox.summaryStep.detailsPrefixes.name')}</span>
+            <span>{t('bookingBox.summaryStep.detailsLabels.name')}</span>
             {bookingData.details?.name}
           </p>
           <p>
-            <span>{t('bookingBox.summaryStep.detailsPrefixes.email')}</span>
+            <span>{t('bookingBox.summaryStep.detailsLabels.email')}</span>
             {bookingData.details?.email}{' '}
           </p>
           <p>
-            <span>{t('bookingBox.summaryStep.detailsPrefixes.phone')}</span>
+            <span>{t('bookingBox.summaryStep.detailsLabels.phone')}</span>
             {bookingData.details?.phone}
           </p>
         </S.DetailsField>
-        <div>
+        <S.PricesField>
           <p>
-            <strong>{t('bookingBox.summaryStep.total')}</strong>{' '}
+            <span>{t('bookingBox.summaryStep.pricesLabels.basePrice')}</span>
+
+            {basePrice.formatted}
+          </p>
+          <p>
+            <span>{t('bookingBox.summaryStep.pricesLabels.cleaningFee')}</span>
+            {cleaningFee.formatted}
+          </p>
+
+          {hasWeeklyDiscount && (
+            <p>
+              <span>
+                {t('bookingBox.summaryStep.pricesLabels.weeklyDiscountAmount')}
+              </span>
+              - {discountAmount.formatted} ({weeklyDiscountPercent}%)
+            </p>
+          )}
+          <p>
+            <strong>
+              {t('bookingBox.summaryStep.pricesLabels.totalPrice')}
+            </strong>{' '}
             {totalPrice.formatted ?? totalPrice}
           </p>
-        </div>
+        </S.PricesField>
       </S.SummaryWrapper>
 
       <DefaultButton

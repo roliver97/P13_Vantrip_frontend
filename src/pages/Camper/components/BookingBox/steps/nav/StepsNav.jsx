@@ -4,8 +4,13 @@ import { useCamperContext } from '../../../../../../hooks/useCamperContext'
 
 export const StepsNav = () => {
   const { t } = useTranslation()
-  const { currentStep, maxStepReached, goToStep, bookingData } =
-    useCamperContext()
+  const {
+    currentStep,
+    maxStepReached,
+    goToStep,
+    bookingData,
+    isBookingCompleted
+  } = useCamperContext()
 
   const startTimestamp = bookingData.startDate
     ? new Date(bookingData.startDate).getTime()
@@ -27,6 +32,8 @@ export const StepsNav = () => {
   const isSummaryReady = hasValidDates && hasValidDetails
 
   const handleNavStepClick = (targetStep) => {
+    if (isBookingCompleted) return
+
     if (targetStep <= maxStepReached) {
       if (targetStep === 1) {
         goToStep(targetStep)
@@ -44,6 +51,8 @@ export const StepsNav = () => {
         type='button'
         variant='navStep'
         $isActive={currentStep === 1}
+        $isDisabled={isBookingCompleted}
+        disabled={isBookingCompleted}
         onClick={() => handleNavStepClick(1)}
       >
         1. {t('bookingBox.nav.dates')}
@@ -53,8 +62,8 @@ export const StepsNav = () => {
         type='button'
         variant='navStep'
         $isActive={currentStep === 2}
-        $isDisabled={2 > maxStepReached || !hasValidDates}
-        disabled={2 > maxStepReached || !hasValidDates}
+        $isDisabled={isBookingCompleted || 2 > maxStepReached || !hasValidDates}
+        disabled={isBookingCompleted || 2 > maxStepReached || !hasValidDates}
         onClick={() => handleNavStepClick(2)}
       >
         2. {t('bookingBox.nav.details')}

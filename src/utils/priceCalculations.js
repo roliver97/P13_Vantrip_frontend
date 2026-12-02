@@ -13,7 +13,7 @@ export const convertPrice = (eurPrice) => {
 
     const rate = rates[currentCurrency]
     const symbol = currencySymbols[currentCurrency]
-    const convertedPrice = Math.round(eurPrice * rate)
+    const convertedPrice = (eurPrice * rate).toFixed(2)
 
     return { convertedPrice, symbol, formatted: `${convertedPrice} ${symbol}` }
   } catch (error) {
@@ -27,21 +27,9 @@ export const convertPrice = (eurPrice) => {
 }
 
 export const calculateVanPricing = (van, checkInDate, checkOutDate) => {
-  const hasActiveDates = checkInDate && checkOutDate
+  if (!van) return
 
-  const hasSeasonalPricing =
-    hasActiveDates &&
-    van.seasonalPricing &&
-    van.seasonalPricing.some((season) => {
-      return (
-        new Date(checkInDate) >= new Date(season.startDate) &&
-        new Date(checkOutDate) <= new Date(season.endDate)
-      )
-    })
-
-  const rawPricePerDay = hasSeasonalPricing
-    ? van.seasonalPricePerDay
-    : van.defaultPricePerDay
+  const hasActiveDates = Boolean(checkInDate && checkOutDate)
 
   let nights = 0
   if (hasActiveDates) {
@@ -51,11 +39,39 @@ export const calculateVanPricing = (van, checkInDate, checkOutDate) => {
     nights = diffDays > 0 ? diffDays : 0
   }
 
-  const rawTotalPrice = nights > 0 ? rawPricePerDay * nights : 0
+  const matchedSeason =
+    nights > 0 && Array.isArray(van.seasonalPricing)
+      ? van.seasonalPricing.find(
+          (season) =>
+            new Date(checkInDate) >= new Date(season.startDate) &&
+            new Date(checkOutDate) <= new Date(season.endDate)
+        )
+      : null
+
+  const rawPricePerDay =
+    matchedSeason?.seasonalPricePerDay ?? van.defaultPricePerDay
+
+  const rawBasePrice = nights > 0 ? rawPricePerDay * nights : 0
+
+  const hasWeeklyDiscount = nights >= 7 && (van.weeklyDiscount ?? 0) > 0
+  const rawDiscountAmount = hasWeeklyDiscount
+    ? (rawBasePrice * van.weeklyDiscount) / 100
+    : 0
+
+  const rawCleaningFee = nights > 0 ? (van.cleaningFee ?? 0) : 0
+
+  const rawTotalPrice =
+    nights > 0 ? rawBasePrice - rawDiscountAmount + rawCleaningFee : 0
 
   return {
     nights,
+    hasSeasonalPricing: Boolean(matchedSeason),
+    hasWeeklyDiscount,
+    weeklyDiscountPercent: hasWeeklyDiscount ? van.weeklyDiscount : 0,
     pricePerDay: convertPrice(rawPricePerDay),
+    basePrice: convertPrice(rawBasePrice),
+    discountAmount: convertPrice(rawDiscountAmount),
+    cleaningFee: convertPrice(rawCleaningFee),
     totalPrice: convertPrice(rawTotalPrice)
   }
 }

@@ -27,12 +27,18 @@ export const ImageLightboxModal = () => {
   return (
     <S.ImageModalLayout isOpen={isOpen} onClose={closeOverlay}>
       <S.ImagesWrapper onClick={(e) => e.stopPropagation()}>
-        {images.length > 1 && <button onClick={handlePrevImage}> +</button>}
+        {images.length > 1 && (
+          <S.LightBoxBtn onClick={handlePrevImage} $variant={'prev'}>
+            ‹
+          </S.LightBoxBtn>
+        )}
         <img
           src={images[activeIndex]}
           alt={`Camper ${activeIndex + 1} de ${images.length}`}
         />
-        {images.length > 1 && <button onClick={handleNextImage}> +</button>}
+        {images.length > 1 && (
+          <S.LightBoxBtn onClick={handleNextImage}>›</S.LightBoxBtn>
+        )}
       </S.ImagesWrapper>
     </S.ImageModalLayout>
   )

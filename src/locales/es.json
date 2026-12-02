@@ -1,4 +1,5 @@
 {
+  "returnHomeBtn": "Volver al Inicio",
   "spinner": {
     "defaultMsg": "Cargando..."
   },
@@ -70,6 +71,7 @@
       "title": "Precio por noche",
       "sufix": "/ noche"
     },
+    "nightsCountSufix": "noches",
     "totalPrice": "TOTAL"
   },
   "bookingBox": {
@@ -101,12 +103,19 @@
     "summaryStep": {
       "intro": "El resumen de tu reserva está listo:",
       "success": "Gracias por su reserva. Recibirá un correo electrónico con los detalles de la confirmación.",
-      "detailsPrefixes": {
+      "nightsSufix": "noches",
+      "detailsLabels": {
         "name": "Nombre completo:",
         "email": "Email:",
         "phone": "Teléfono:"
       },
-      "total": "Total:",
+      "pricesLabels": {
+        "basePrice": "Precio base:",
+        "weeklyDiscountAmount": "Descuento semanal aplicado:",
+        "cleaningFee": "Tasa de limpieza:",
+        "totalPrice": "Total:"
+      },
+
       "confirmBtn": "Confirmar reserva",
       "spinnerMsg": "Cargando el resumen de tu reserva..."
     }

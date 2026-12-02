@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { FlexContainer } from '../../../../../../components/ui/FlexContainer/FlexContainer'
+import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
 
 export const SummaryWrapper = styled(FlexContainer)`
   background-color: var(--vantrip-primary);
@@ -26,15 +27,14 @@ export const SummaryWrapper = styled(FlexContainer)`
 
   div:last-child {
     border-bottom: none;
-    background-color: var(--vantrip-dark);
-    font-size: 1.3rem;
   }
 `
 
 export const CamperTitle = styled.h4``
 
-export const DetailsField = styled(FlexContainer)`
+export const DetailsField = styled.div`
   flex: 1;
+  flex-direction: column;
 
   p {
     display: flex;
@@ -45,5 +45,52 @@ export const DetailsField = styled(FlexContainer)`
       text-align: start;
       font-weight: 600;
     }
+  }
+`
+
+export const PricesField = styled.div`
+  flex-direction: column;
+
+  background-color: var(--vantrip-dark);
+
+  p {
+    display: flex;
+    width: 100%;
+    font-size: 1rem;
+
+    &:last-child {
+      font-size: 1.5rem;
+      justify-content: center;
+      gap: var(--space-m);
+    }
+
+    span {
+      flex: 1;
+      text-align: start;
+      font-weight: 600;
+    }
+  }
+`
+
+export const SuccessContainer = styled.div`
+  background-color: color-mix(in srgb, var(--vantrip-darker) 50%, transparent);
+  border-radius: var(--radius-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+`
+
+export const BackHomeBtn = styled(DefaultButton)`
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
   }
 `

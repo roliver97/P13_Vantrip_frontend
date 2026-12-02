@@ -40,6 +40,7 @@ export const ImageSlider = ({ images, variant, enableLightbox = true }) => {
             key={index}
             $image={img}
             onClick={(e) => handleImageClick(e, index)}
+            style={enableLightbox ? { cursor: 'zoom-in' } : undefined}
           />
         ))}
       </S.SliderTrack>

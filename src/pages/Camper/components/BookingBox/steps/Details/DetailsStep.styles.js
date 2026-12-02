@@ -20,31 +20,31 @@ export const FormContainer = styled.form`
 export const FieldsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  background-color: var(--vantrip-white);
+  background-color: color-mix(in srgb, var(--vantrip-primary) 50%, transparent);
   flex: 1;
-  padding: var(--space-s);
   border-radius: var(--radius-m);
-  gap: var(--space-m);
 `
 
 export const FieldWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  background-color: rgb(239, 242, 247);
-  border-radius: var(--radius-m);
+  justify-content: center;
+  background-color: transparent;
   padding: var(--space-s);
   width: 100%;
   flex: 1;
+  gap: var(--space-s);
+  border-bottom: 2px solid var(--vantrip-primary);
 
-  gap: var(--space-xs);
+  &:last-child {
+    border-bottom: none;
+  }
 
   label {
-    background-color: var(--vantrip-lighter);
-    color: var(--vantrip-dark);
+    background-color: color-mix(in srgb, var(--vantrip-dark) 50%, transparent);
+    color: var(--vantrip-white);
     padding: var(--space-xs) var(--space-s);
     border-radius: var(--radius-s);
-    font-weight: 600;
   }
 
   input {

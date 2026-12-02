@@ -55,7 +55,9 @@ export const CamperDetails = () => {
             <p>{t('camperDetails.totalPrice')}</p>
             <div style={{ flexDirection: 'row', alignItems: 'center' }}>
               <S.PricesSpan>{totalPrice.formatted}</S.PricesSpan>{' '}
-              <S.NightsSpan>{nights} nights</S.NightsSpan>
+              <S.NightsSpan>
+                {nights} {t('camperDetails.nightsCountSufix')}
+              </S.NightsSpan>
             </div>
           </div>
         </S.InfoWrapper>

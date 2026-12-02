@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { CamperContext } from './CamperContext'
 
 export const CamperProvider = ({ camper, initialFilters, children }) => {
-  const [currentStep, setCurrentStep] = useState(1)
-  const [maxStepReached, setMaxStepReached] = useState(1)
-  const [bookingData, setBookingData] = useState({
+  const initialBookingData = {
     startDate: initialFilters?.checkInFilter || null,
     endDate: initialFilters?.checkOutFilter || null,
     details: {
@@ -13,7 +11,11 @@ export const CamperProvider = ({ camper, initialFilters, children }) => {
       email: '',
       phone: ''
     }
-  })
+  }
+  const [currentStep, setCurrentStep] = useState(1)
+  const [maxStepReached, setMaxStepReached] = useState(1)
+  const [bookingData, setBookingData] = useState(initialBookingData)
+  const [isBookingCompleted, setIsBookingCompleted] = useState(false)
 
   const updateBookingData = (partialData) => {
     setBookingData((prev) => ({
@@ -30,6 +32,13 @@ export const CamperProvider = ({ camper, initialFilters, children }) => {
     setMaxStepReached((prev) => Math.max(prev, step))
   }
 
+  const resetBookingData = () => {
+    setCurrentStep(1)
+    setMaxStepReached(1)
+    setIsBookingCompleted(false)
+    setBookingData(initialBookingData)
+  }
+
   return (
     <CamperContext.Provider
       value={{
@@ -40,7 +49,10 @@ export const CamperProvider = ({ camper, initialFilters, children }) => {
         setCurrentStep,
         goToStep,
         bookingData,
-        updateBookingData
+        updateBookingData,
+        resetBookingData,
+        isBookingCompleted,
+        setIsBookingCompleted
       }}
     >
       {children}
