@@ -105,7 +105,7 @@
     },
     "summaryStep": {
       "intro": "Your booking summary is ready:",
-      "success": "Thank you for your booking. You will receive an email with the confirmation details.",
+      "success": "Thank you for your booking. In a production environment, a confirmation email with all the details would be sent to your inbox.",
       "nightsSufix": "nights",
       "detailsLabels": {
         "name": "Full name:",
@@ -124,7 +124,15 @@
     }
   },
   "profile": {
-    "userDetails": {},
+    "userDetails": {
+      "infoFields": {
+        "campersCount": "Published campers:",
+        "zones": "Areas of operation:",
+        "memberSince": "Member since:",
+        "profileBadge": "Profile badge:",
+        "contactLabel": "Contact"
+      }
+    },
     "campersList": {
       "postedCampers": {
         "title": "'s campers",

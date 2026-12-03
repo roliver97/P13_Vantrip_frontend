@@ -11,24 +11,16 @@ export const ImageModalLayout = styled(ModalLayout)`
 
   > button {
     color: var(--vantrip-white);
-    background-color: color-mix(
-      in srgb,
-      var(--vantrip-secondary) 60%,
-      transparent
-    );
+    background-color: color-mix(in srgb, var(--vantrip-light) 60%, transparent);
     backdrop-filter: blur(4px);
     padding: 5px 10px;
     border-radius: 100%;
     box-shadow: var(--vantrip-box-shadow-lighter);
+    transition: transform 0.2s ease;
 
     &:hover {
       color: var(--vantrip-white);
-      background-color: color-mix(
-        in srgb,
-        var(--vantrip-light) 50%,
-        transparent
-      );
-      transform: scale(1.03);
+      transform: scale(1.07);
       font-weight: 700;
     }
 
@@ -53,11 +45,7 @@ export const ImagesWrapper = styled.div`
 
 export const LightBoxBtn = styled.button`
   color: var(--vantrip-white);
-  background-color: color-mix(
-    in srgb,
-    var(--vantrip-secondary) 60%,
-    transparent
-  );
+  background-color: color-mix(in srgb, var(--vantrip-light) 60%, transparent);
   border: none;
   position: absolute;
   width: 40px;

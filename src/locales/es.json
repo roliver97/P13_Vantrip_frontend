@@ -102,7 +102,7 @@
     },
     "summaryStep": {
       "intro": "El resumen de tu reserva está listo:",
-      "success": "Gracias por su reserva. Recibirá un correo electrónico con los detalles de la confirmación.",
+      "success": "Gracias por su reserva. En un entorno de producción, recibirías un correo electrónico con los detalles de la confirmación.",
       "nightsSufix": "noches",
       "detailsLabels": {
         "name": "Nombre completo:",
@@ -121,7 +121,15 @@
     }
   },
   "profile": {
-    "userDetails": {},
+    "userDetails": {
+      "infoFields": {
+        "campersCount": "Campers publicadas:",
+        "zones": "Zonas donde opera:",
+        "memberSince": "Miembro des de:",
+        "profileBadge": "Insignia del perfil:",
+        "contactLabel": "Contacta con"
+      }
+    },
     "campersList": {
       "postedCampers": {
         "title": "Campers de",
