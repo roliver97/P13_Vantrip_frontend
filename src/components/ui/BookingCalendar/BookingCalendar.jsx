@@ -10,7 +10,8 @@ export const BookingCalendar = ({
   initialDates,
   onConfirm,
   onClose,
-  variant
+  variant,
+  disabledDates = []
 }) => {
   const [selectionRange, setSelectionRange] = useState({
     startDate: initialDates?.startDate
@@ -75,6 +76,7 @@ export const BookingCalendar = ({
         direction={isDesktop ? 'horizontal' : 'vertical'}
         minDate={new Date()}
         maxDate={new Date(new Date().setFullYear(new Date().getFullYear() + 1))}
+        disabledDates={disabledDates}
       />
       <S.ClearButton
         type='button'

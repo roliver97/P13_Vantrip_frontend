@@ -1,13 +1,26 @@
 import { BookingCalendar } from '../../../../../../components/ui/BookingCalendar/BookingCalendar'
 import * as StyledSteps from '../Steps.styles'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../../../hooks/useCamperContext'
+import { useFetch } from '../../../../../../hooks/useFetch'
+import { getCamperUnavailableDates } from '../../../../../../services/bookings/bookingsService'
+import { ErrorModal } from '../../../../../../components/ui/ErrorModal/ErrorModal'
+import { getDisabledDatesFromRanges } from '../../../../../../utils/dateFormat'
+import { Spinner } from '../../../../../../components/ui/Spinner/Spinner'
 
 export const CalendarStep = ({ onNext }) => {
   const { t } = useTranslation()
-  const { bookingData, updateBookingData, maxStepReached } = useCamperContext()
+  const { bookingData, updateBookingData, maxStepReached, camper } =
+    useCamperContext()
+  const { data, error, loading, executeFetch } = useFetch(800)
+
+  useEffect(() => {
+    if (!camper?._id) return
+    executeFetch(() => getCamperUnavailableDates(camper))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [camper?._id])
 
   const [bookingDates, setBookingDates] = useState({
     startDate: bookingData.startDate ? new Date(bookingData.startDate) : null,
@@ -38,11 +51,31 @@ export const CalendarStep = ({ onNext }) => {
     bookingDates.endDate?.getTime() ===
       (bookingData.endDate ? new Date(bookingData.endDate).getTime() : null)
 
+  const unavailableDates = data?.unavailableDates ?? data ?? []
+  const disabledDates = getDisabledDatesFromRanges(unavailableDates)
+
+  if (error) {
+    return (
+      <ErrorModal
+        message={error}
+        onRetry={() => executeFetch(() => getCamperUnavailableDates(camper))}
+      />
+    )
+  }
+
+  if (loading)
+    return (
+      <StyledSteps.BaseStepContainer>
+        <Spinner />
+      </StyledSteps.BaseStepContainer>
+    )
+
   return (
     <StyledSteps.BaseStepContainer>
       <BookingCalendar
         onConfirm={handleDateConfirm}
         initialDates={bookingDates}
+        disabledDates={disabledDates}
       ></BookingCalendar>
 
       <DefaultButton

@@ -1,16 +1,16 @@
 import { useState } from 'react'
 
-export const useFetch = (fetchFunction, minLoadingTime = 800) => {
+export const useFetch = (minLoadingTime = 800) => {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const simulateFetch = (customTime = minLoadingTime) => {
+  const simulateFetch = () => {
     setLoading(true)
     setError(null)
     const timer = setTimeout(() => {
       setLoading(false)
-    }, customTime)
+    }, minLoadingTime)
 
     return () => clearTimeout(timer)
   }

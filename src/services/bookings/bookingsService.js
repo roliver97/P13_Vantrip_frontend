@@ -24,3 +24,30 @@ export const createBooking = async (payload) => {
     throw error
   }
 }
+
+export const getCamperUnavailableDates = async (camper) => {
+  const camperId = camper?._id
+  if (!camperId) {
+    throw new Error('Missing camper for availability check')
+  }
+
+  try {
+    const response = await fetch(
+      `${API_URL}/bookings/camper/${camperId}/availability`
+    )
+
+    if (!response.ok) {
+      const errorData = await response.json()
+      throw new Error(
+        errorData.message ||
+          'Error getting unavailable dates of this van from the server'
+      )
+    }
+
+    const data = await response.json()
+    return data
+  } catch (error) {
+    console.error('Error in getCamperUnavailableDates service:', error.message)
+    throw error
+  }
+}

@@ -25,6 +25,10 @@ export const CalendarContentWrapper = styled(FlexContainer)`
     width: 100%;
     height: 100%;
   }
+
+  .rdrDayDisabled {
+    background-color: color-mix(in srgb, var(--vantrip-dark) 10%, transparent);
+  }
 `
 
 export const CalendarSubtitle = styled.h3`
