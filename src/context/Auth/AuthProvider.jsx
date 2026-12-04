@@ -5,6 +5,7 @@ import {
   loginUser,
   registerUser
 } from '../../services/auth/authService'
+import { toggleFavoriteService } from '../../services/users/usersService'
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
@@ -68,6 +69,12 @@ export const AuthProvider = ({ children }) => {
     return data.user
   }
 
+  const toggleFavorite = async (camperId) => {
+    if (!token) return
+    const data = await toggleFavoriteService(camperId, token)
+    setUser((prevUser) => ({ ...prevUser, favorites: data.favorites }))
+  }
+
   const isAuthenticated = Boolean(user && token)
 
   return (
@@ -79,7 +86,8 @@ export const AuthProvider = ({ children }) => {
         isAuthLoading,
         login,
         register,
-        logout
+        logout,
+        toggleFavorite
       }}
     >
       {children}

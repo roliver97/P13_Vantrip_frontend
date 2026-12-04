@@ -1,6 +1,7 @@
 import * as S from './VanCard.styles'
 import { calculateVanPricing } from '../../../../../utils/priceCalculations'
 import { ImageSlider } from '../../../../../components/ui/ImageSlider/ImageSlider'
+import { FavoriteButton } from '../../../../../components/ui/FavoriteButton/FavoriteButton'
 
 export const VanCardItem = ({ van, filters, t }) => {
   const defaultImgErrorSrc = './src/assets/images/default_van_error_1.jpg'
@@ -19,6 +20,7 @@ export const VanCardItem = ({ van, filters, t }) => {
 
   return (
     <S.VanCard>
+      <FavoriteButton camperId={van._id} />
       <S.VanOwnerLink to={`/users/${van.owner._id}`}>
         <S.VanOwnerAvatar src={van.owner.avatar} alt='' />
       </S.VanOwnerLink>
