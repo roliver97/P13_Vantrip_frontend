@@ -3,6 +3,7 @@ import { device } from '../../../../styles/breakpoints'
 
 export const DetailContainer = styled.div`
   display: flex;
+  position: relative;
   flex-direction: column;
   overflow: hidden;
   box-shadow: var(--vantrip-box-shadow);

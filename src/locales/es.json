@@ -133,11 +133,11 @@
     "campersList": {
       "postedCampers": {
         "title": "Campers de",
-        "titleSelf": "Tus Campers",
+        "titleSelf": "Campers publicadas",
         "emptyList": "Todavía no hay campers disponibles en esta sección."
       },
       "favoriteCampers": {
-        "title": "Campers guardadas",
+        "title": "Tus campers favoritas",
         "emptyList": "Todavía no has marcado ninguna camper como favorita."
       }
     }

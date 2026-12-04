@@ -7,43 +7,51 @@ export const CampersList = ({ user, isOwnProfile }) => {
   const lang = localStorage.getItem('vantrip_lang')
 
   const postedCampersList = (user?.postedCampers || []).map((camper) => {
-    return <CamperListItem camper={camper} />
+    return <CamperListItem camper={camper} key={camper._id || camper.id} />
   })
 
   const favoritesCampersList = (user?.favorites || []).map((camper) => {
-    return <CamperListItem camper={camper} isFavoritesItem={true} />
+    return (
+      <CamperListItem
+        camper={camper}
+        key={camper._id || camper.id}
+        isFavoritesItem={true}
+      />
+    )
   })
 
   return (
     <S.CampersContainer>
-      <S.CampersListWrapper>
-        <h4>
+      <S.CampersList>
+        <S.ListTitle>
           {isOwnProfile
             ? t('profile.campersList.postedCampers.titleSelf')
             : lang === 'en'
               ? `${user?.firstName}${t('profile.campersList.postedCampers.title')}`
               : `${t('profile.campersList.postedCampers.title')} ${user?.firstName}`}
-        </h4>
-        <S.CampersList>
-          {postedCampersList.length > 1 ? (
+        </S.ListTitle>
+        <S.ListContent>
+          {postedCampersList.length > 0 ? (
             postedCampersList
           ) : (
             <p>{t('profile.campersList.postedCampers.emptyList')}</p>
           )}
-        </S.CampersList>
-      </S.CampersListWrapper>
+        </S.ListContent>
+      </S.CampersList>
 
       {isOwnProfile && (
-        <S.CampersListWrapper>
-          <h4>{t('profile.campersList.favoriteCampers.title')}</h4>
-          <S.CampersList>
+        <S.CampersList>
+          <S.ListTitle>
+            {t('profile.campersList.favoriteCampers.title')}
+          </S.ListTitle>
+          <S.ListContent>
             {favoritesCampersList.length > 1 ? (
               favoritesCampersList
             ) : (
               <p>{t('profile.campersList.favoriteCampers.emptyList')}</p>
             )}
-          </S.CampersList>
-        </S.CampersListWrapper>
+          </S.ListContent>
+        </S.CampersList>
       )}
     </S.CampersContainer>
   )

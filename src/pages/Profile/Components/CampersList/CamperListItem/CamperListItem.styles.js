@@ -7,6 +7,7 @@ export const ListVan = styled.div`
   box-shadow: var(--vantrip-box-shadow);
   background-color: var(--vantrip-primary);
   max-height: 80px;
+  flex-shrink: 0;
   width: 100%;
   overflow: hidden;
 
@@ -55,6 +56,13 @@ export const VanTitle = styled.h4`
 
 export const VanOwnerWrapper = styled.div`
   background: green;
+  width: 50px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--vantrip-box-shadow-highlight);
+    transform: scale(1.05);
+  }
 `
 
 export const VanOwnerLink = styled(Link)``

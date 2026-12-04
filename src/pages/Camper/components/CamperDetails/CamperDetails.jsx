@@ -3,6 +3,7 @@ import * as S from './CamperDetails.styles'
 import { calculateVanPricing } from '../../../../utils/priceCalculations'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../hooks/useCamperContext'
+import { FavoriteButton } from '../../../../components/ui/FavoriteButton/FavoriteButton'
 
 export const CamperDetails = () => {
   const { t } = useTranslation()
@@ -24,6 +25,7 @@ export const CamperDetails = () => {
 
   return (
     <S.DetailContainer>
+      <FavoriteButton camperId={camper._id} />
       <ImageSlider images={images} variant={'detail'}></ImageSlider>
       <S.DetailInfo>
         <S.InfoWrapper $variant={'title'}>

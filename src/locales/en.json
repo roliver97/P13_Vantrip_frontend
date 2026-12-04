@@ -136,7 +136,7 @@
     "campersList": {
       "postedCampers": {
         "title": "'s campers",
-        "titleSelf": "Your Campers",
+        "titleSelf": "Posted campers",
         "emptyList": "There are no campers available in this section yet."
       },
       "favoriteCampers": {
