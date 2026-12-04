@@ -31,9 +31,11 @@ export const VanCardItem = ({ van, filters, t }) => {
         <S.VanInfo>
           <h2>{van.title}</h2>
           <p>
-            <span>{van.brand}</span> - <span>{van.modelName}</span>
+            {van.brand} - {van.modelName}
           </p>
-          <p>📍{van.location}</p>
+          <p>
+            📍{van.location} <span>({van.province})</span>
+          </p>
 
           {hasActiveDatesFilter ? (
             <S.TagsWrapper>

@@ -68,6 +68,10 @@ export const VanInfo = styled.div`
   h2 {
     font-size: 1.4rem;
   }
+
+  span {
+    font-weight: 300;
+  }
 `
 
 export const TagsWrapper = styled(FlexContainer)`

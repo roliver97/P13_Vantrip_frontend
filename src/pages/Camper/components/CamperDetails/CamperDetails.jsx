@@ -41,7 +41,9 @@ export const CamperDetails = () => {
         </S.InfoWrapper>
         <S.InfoWrapper $variant={'info'}>
           <p>{camper.description}</p>
-          <p>📍{camper.location}</p>
+          <p>
+            📍{camper.location} <span>({camper.province})</span>
+          </p>
         </S.InfoWrapper>
         <S.InfoWrapper $variant={'price'}>
           <div>

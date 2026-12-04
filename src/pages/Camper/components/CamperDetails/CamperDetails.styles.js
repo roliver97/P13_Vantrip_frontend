@@ -60,6 +60,10 @@ export const InfoWrapper = styled.div`
           justify-content: space-around;
           text-align: center;
           flex: 1;
+
+          span {
+            font-weight: 300;
+          }
         `
       case 'price':
         return css`
