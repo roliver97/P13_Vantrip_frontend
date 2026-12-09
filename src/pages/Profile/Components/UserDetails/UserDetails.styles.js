@@ -60,6 +60,7 @@ export const InfoField = styled.div`
   flex: 1;
   align-items: center;
   font-size: 1rem;
+  font-size: 0.9rem;
 
   &:last-child {
     border-bottom: none;
@@ -70,5 +71,14 @@ export const InfoField = styled.div`
     flex-direction: column;
     color: var(--vantrip-lighter);
     align-items: end;
+    gap: 4px;
   }
+
+  span {
+    font-weight: 400;
+  }
+`
+
+export const ProvincesFieldList = styled.div`
+  font-weight: 400;
 `

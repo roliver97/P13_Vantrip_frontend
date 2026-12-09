@@ -36,7 +36,11 @@
       }
     }
   },
-  "userDropdown": { "profile": "Perfil" },
+  "userDropdown": {
+    "profile": "Perfil",
+    "logout": "Cerrar sesión",
+    "account": "Configuración de la cuenta"
+  },
   "hero": {
     "title1": "Encuentra la",
     "title2": "que mejor se adapte a tu"

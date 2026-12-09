@@ -7,6 +7,8 @@ export const UserDetails = ({ user }) => {
   const lang = localStorage.getItem('vantrip_lang')
   const provincesList = [...new Set(user.postedCampers.map((c) => c.province))]
 
+  console.log(user)
+
   return (
     <S.DetailsContainer>
       <S.AvatarWrapper>
@@ -24,11 +26,13 @@ export const UserDetails = ({ user }) => {
           </S.InfoField>
           <S.InfoField>
             {t('profile.userDetails.infoFields.zones')}{' '}
-            <div>
-              {provincesList.map((province) => (
-                <p key={province}>{province}</p>
-              ))}
-            </div>
+            <S.ProvincesFieldList>
+              {provincesList?.length > 0
+                ? provincesList.map((province) => (
+                    <p key={province}>{province}</p>
+                  ))
+                : '-'}
+            </S.ProvincesFieldList>
           </S.InfoField>
           <S.InfoField>
             {t('profile.userDetails.infoFields.memberSince')}{' '}
@@ -38,6 +42,15 @@ export const UserDetails = ({ user }) => {
           </S.InfoField>
           <S.InfoField>
             {t('profile.userDetails.infoFields.profileBadge')}
+            <div>
+              <p>
+                {user.postedCampers.length >= 1
+                  ? 'Campers Owner'
+                  : 'Vantrip User'}
+              </p>
+
+              {user?.role === 'admin' ? <span>Vantrip Admin</span> : ''}
+            </div>
           </S.InfoField>
           <S.InfoField>
             {t('profile.userDetails.infoFields.contactLabel')} {user.firstName}:

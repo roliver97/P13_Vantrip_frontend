@@ -6,7 +6,7 @@ export const StyledButton = styled.button`
   font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: opacity 0.2s ease;
+  transition: all 0.2s ease;
   width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
 
   ${({ $variant }) => {
@@ -52,6 +52,16 @@ export const StyledButton = styled.button`
           font-weight: 400;
           border-radius: var(--radius-l);
           background-color: transparent;
+        `
+      case 'userDropdown':
+        return css`
+          color: var(--vantrip-secondary);
+          background-color: transparent;
+          transition: all 0.3s ease;
+          &:hover {
+            background-color: var(--vantrip-lighter);
+            color: var(--vantrip-primary);
+          }
         `
 
       default:

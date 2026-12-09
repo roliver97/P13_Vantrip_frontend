@@ -25,6 +25,9 @@ export const CamperDetails = () => {
 
   return (
     <S.DetailContainer>
+      <S.OwnerLink to={`/users/${camper.owner._id}`}>
+        <S.OwnerAvatar src={camper.owner.avatar} alt='' />
+      </S.OwnerLink>
       <FavoriteButton camperId={camper._id} />
       <ImageSlider images={images} variant={'detail'}></ImageSlider>
       <S.DetailInfo>

@@ -21,6 +21,11 @@ export const UserModal = () => {
     }
   }
 
+  const handleAccountNav = () => {
+    closeOverlay()
+    navigate(`/account`)
+  }
+
   const handleLogout = async () => {
     closeOverlay()
     await logout()
@@ -35,13 +40,24 @@ export const UserModal = () => {
       placement='x-end y-top'
     >
       <>
-        {user?.username && <S.UserHeader>@{user.username}</S.UserHeader>}
+        {user?.username && (
+          <S.UserHeader>
+            <button type='button' onClick={handleProfileNav}>
+              <img src={user.avatar} alt="User's avatar" />
+              <p>@{user.username}</p>
+            </button>
+          </S.UserHeader>
+        )}
         <S.MenuContainer onClick={(e) => e.stopPropagation()}>
-          <S.MenuButton type='button' onClick={handleProfileNav}>
-            {t('userMenu.profile', 'Profile')}
+          <S.MenuButton
+            type='button'
+            variant={'userDropdown'}
+            onClick={handleAccountNav}
+          >
+            {t('userDropdown.account')}
           </S.MenuButton>
-          <S.MenuButton type='button' $isDanger onClick={handleLogout}>
-            {t('userMenu.logout', 'Log out')}
+          <S.MenuButton type='button' variant={'cancel'} onClick={handleLogout}>
+            {t('userDropdown.logout', 'Log out')}
           </S.MenuButton>
         </S.MenuContainer>
       </>

@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components'
 import { device } from '../../../../styles/breakpoints'
+import { Link } from 'react-router-dom'
 
 export const DetailContainer = styled.div`
   display: flex;
@@ -18,6 +19,35 @@ export const DetailContainer = styled.div`
   ${device.laptop} {
     width: 800px;
   }
+`
+
+export const OwnerLink = styled(Link)`
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  transition: all 0.2s ease;
+  border-radius: 100%;
+  overflow: hidden;
+  border: 1px solid var(--vantrip-gray);
+
+  &:hover {
+    transform: scale(1.05);
+    border-color: var(--vantrip-white);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+`
+
+export const OwnerAvatar = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 `
 
 export const DetailInfo = styled.div`

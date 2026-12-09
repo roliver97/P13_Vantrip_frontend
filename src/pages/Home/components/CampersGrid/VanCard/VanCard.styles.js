@@ -30,6 +30,7 @@ export const VanOwnerLink = styled(Link)`
   height: 40px;
   overflow: hidden;
   border-radius: 100% 0 0 100%;
+  border: 1px solid var(--vantrip-gray);
   position: absolute;
   bottom: 5px;
   right: 0;
@@ -46,7 +47,7 @@ export const VanOwnerLink = styled(Link)`
     opacity: 100%;
     transform: scale(105%);
     border-radius: 0 70% 0 70%;
-    border: none;
+    border-color: var(--vantrip-light);
   }
 `
 

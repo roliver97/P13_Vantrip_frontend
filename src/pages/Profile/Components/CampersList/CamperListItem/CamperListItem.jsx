@@ -2,8 +2,6 @@ import { ImageSlider } from '../../../../../components/ui/ImageSlider/ImageSlide
 import * as S from './CamperListItem.styles'
 
 export const CamperListItem = ({ camper, isFavoritesItem }) => {
-  console.log(camper)
-
   return (
     <S.ListVan key={camper._id || camper.id}>
       <S.VanLink to={`/campers/${camper._id}`}>

@@ -36,7 +36,6 @@ export const Profile = () => {
   }
 
   const profileUser = isOwnProfile ? user : (data?.user ?? data)
-  console.log(data)
   return (
     <PageContainer>
       <S.ContentContainer>

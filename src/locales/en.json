@@ -39,7 +39,11 @@
       }
     }
   },
-  "userDropdown": { "profile": "Profile" },
+  "userDropdown": {
+    "profile": "Profile",
+    "logout": "Log out",
+    "account": "Account Settings"
+  },
   "hero": {
     "title1": "Find the",
     "title2": "that best suits your"

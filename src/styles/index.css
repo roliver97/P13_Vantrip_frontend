@@ -7,6 +7,7 @@
   /* VANTRIP BRANDING COLORS */
   --vantrip-white: #ffffff;
   --vantrip-gray: #979797;
+  --vantrip-gray-soft: #eeeeee;
   --vantrip-gray-darker: #494949;
   --vantrip-black: #000000;
 
@@ -41,6 +42,7 @@
   --vantrip-box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.8);
   --vantrip-box-shadow-lighter: 0px 2px 4px rgba(0, 0, 0, 0.4);
   --vantrip-box-shadow-highlight: 0px 4px 12px #87b09d;
+  --vantrip-box-shadow-white: 0px 0px 3px #ffffff;
 }
 
 *,
