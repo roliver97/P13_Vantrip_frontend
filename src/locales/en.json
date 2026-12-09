@@ -148,5 +148,21 @@
         "emptyList": "You have no favorite campers yet."
       }
     }
+  },
+  "settings": {
+    "form": {
+      "labels": {
+        "name": "First name",
+        "lastName": "Last name",
+        "username": "Username",
+        "avatar": "Avatar",
+        "email": "Email",
+        "password": "Password"
+      },
+      "submitBtn": {
+        "loading": "Loading",
+        "applyChanges": "Apply Changes"
+      }
+    }
   }
 }

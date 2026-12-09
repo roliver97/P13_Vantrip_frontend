@@ -12,10 +12,11 @@ export const UserModal = () => {
   const { t } = useTranslation()
 
   const isOpen = activeOverlay === 'user'
+  const userId = user?._id || user?.id
 
   const handleProfileNav = () => {
     closeOverlay()
-    const userId = user?._id || user?.id
+
     if (userId) {
       navigate(`/users/${userId}`)
     }
@@ -23,7 +24,9 @@ export const UserModal = () => {
 
   const handleAccountNav = () => {
     closeOverlay()
-    navigate(`/account`)
+    if (userId) {
+      navigate(`/account/${userId}`)
+    }
   }
 
   const handleLogout = async () => {

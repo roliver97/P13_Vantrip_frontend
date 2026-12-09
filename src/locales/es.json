@@ -145,5 +145,21 @@
         "emptyList": "Todavía no has marcado ninguna camper como favorita."
       }
     }
+  },
+  "settings": {
+    "form": {
+      "labels": {
+        "name": "Nombre",
+        "lastName": "Apellido",
+        "username": "Usuario",
+        "avatar": "Avatar",
+        "email": "Email",
+        "password": "Contraseña"
+      },
+      "submitBtn": {
+        "loading": "Cargando",
+        "applyChanges": "Aplicar Cambios"
+      }
+    }
   }
 }

@@ -38,3 +38,20 @@ export const toggleFavoriteService = async (camperId, token) => {
 
   return data
 }
+
+export const updateUserProfileService = async (userId, formData, token) => {
+  const res = await fetch(`${API_URL}/users/${userId}`, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    body: formData
+  })
+
+  const data = await res.json()
+  if (!res.ok) {
+    throw new Error(data.message || 'Error updating profile')
+  }
+
+  return data
+}

@@ -5,7 +5,10 @@ import {
   loginUser,
   registerUser
 } from '../../services/auth/authService'
-import { toggleFavoriteService } from '../../services/users/usersService'
+import {
+  toggleFavoriteService,
+  updateUserProfileService
+} from '../../services/users/usersService'
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
@@ -75,6 +78,14 @@ export const AuthProvider = ({ children }) => {
     setUser((prevUser) => ({ ...prevUser, favorites: data.favorites }))
   }
 
+  const updateProfile = async (userId, formData) => {
+    if (!token) return
+    const data = await updateUserProfileService(userId, formData, token)
+    const updatedUser = data.user
+    setUser((prevUser) => ({ ...prevUser, ...updatedUser }))
+    return updatedUser
+  }
+
   const isAuthenticated = Boolean(user && token)
 
   return (
@@ -87,7 +98,8 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
-        toggleFavorite
+        toggleFavorite,
+        updateProfile
       }}
     >
       {children}
