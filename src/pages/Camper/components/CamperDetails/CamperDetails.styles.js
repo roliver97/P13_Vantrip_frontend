@@ -28,14 +28,16 @@ export const OwnerLink = styled(Link)`
   top: 10px;
   left: 10px;
   z-index: 100;
-  transition: all 0.2s ease;
   border-radius: 100%;
   overflow: hidden;
   border: 1px solid var(--vantrip-gray);
+  opacity: 50%;
+  transition: all 0.2s ease;
 
   &:hover {
     transform: scale(1.05);
     border-color: var(--vantrip-white);
+    opacity: 100%;
   }
 
   &:active {

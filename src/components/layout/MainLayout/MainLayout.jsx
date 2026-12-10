@@ -9,6 +9,7 @@ import { Footer } from '../Footer/Footer'
 import { Header } from '../Header/Header'
 import * as S from './MainLayout.styles'
 import { ImageLightboxModal } from '../../modals/ImageLightboxModal/ImageLightboxModal'
+import { PasswordModal } from '../../modals/PasswordModal/PasswordModal'
 
 export const MainLayout = ({ children }) => {
   const { activeOverlay } = useOverlayContext()
@@ -43,6 +44,7 @@ export const MainLayout = ({ children }) => {
       {activeOverlay === 'language' && <LanguageModal />}
       {activeOverlay === 'user' && <UserModal />}
       {activeOverlay === 'image' && <ImageLightboxModal />}
+      {activeOverlay === 'password' && <PasswordModal />}
     </S.LayoutContainer>
   )
 }

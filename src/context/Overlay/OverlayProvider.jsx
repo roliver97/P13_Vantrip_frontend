@@ -29,6 +29,10 @@ export const OverlayProvider = ({ children }) => {
     setActiveOverlay('image')
   }
 
+  const openPasswordModal = () => {
+    setActiveOverlay('password')
+  }
+
   const closeOverlay = () => {
     setActiveOverlay(null)
     setOverlayProps({})
@@ -46,6 +50,7 @@ export const OverlayProvider = ({ children }) => {
         openCalendarModal,
         openUserModal,
         openImageModal,
+        openPasswordModal,
         closeOverlay
       }}
     >

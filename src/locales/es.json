@@ -3,7 +3,11 @@
   "spinner": {
     "defaultMsg": "Cargando..."
   },
-  "error": { "defaultMsg": "❌ Algo ha ido mal", "CTA": "Reintentar" },
+  "error": {
+    "defaultMsg": "❌ Algo ha ido mal",
+    "CTA": "Reintentar",
+    "returnCTA": "Volver"
+  },
   "nav": {
     "campers": "Encuentra Tu Camper",
     "locations": "Localizaciones",
@@ -156,6 +160,21 @@
         "email": "Email",
         "password": "Contraseña"
       },
+      "passwordBtn": "Cambiar Contraseña",
+      "submitBtn": {
+        "loading": "Cargando",
+        "applyChanges": "Aplicar Cambios"
+      }
+    },
+    "errors": {
+      "notOwnSettings": "No puedes modificar estos datos."
+    }
+  },
+  "passwordModal": {
+    "title": "Cambia tu contraseña",
+    "form": {
+      "currentLabel": "Contraseña actual",
+      "newLabel": "Nueva contraseña",
       "submitBtn": {
         "loading": "Cargando",
         "applyChanges": "Aplicar Cambios"

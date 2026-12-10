@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import { DefaultButton } from '../../components/ui/DefaultButton/DefaultButton'
 
 export const SettingsContainer = styled.div`
@@ -44,6 +44,7 @@ export const MainImg = styled.img`
   width: 100px;
   height: 100%;
   object-fit: cover;
+  box-shadow: var(--vantrip-box-shadow-lighter);
 `
 
 export const SettingsForm = styled.form`
@@ -54,6 +55,18 @@ export const SettingsForm = styled.form`
   width: 500px;
   align-self: center;
   justify-content: center;
+`
+
+const actionButtonStyles = css`
+  border-radius: var(--radius-m);
+  padding: var(--space-xs) var(--space-xl);
+  border: none;
+  cursor: pointer;
+
+  &:focus {
+    background: transparent;
+    outline: none;
+  }
 `
 
 export const FormField = styled.div`
@@ -87,15 +100,19 @@ export const FormField = styled.div`
     }
 
     &[type='file']::file-selector-button {
-      border-radius: var(--radius-m);
-      padding: var(--space-xs) var(--space-xl);
+      ${actionButtonStyles}
       margin-right: 15px;
-      border: none;
-
-      &:focus {
-        background: transparent;
-      }
     }
+  }
+`
+
+export const PasswordBtn = styled.button`
+  ${actionButtonStyles}
+  align-self: center;
+
+  &:focus {
+    background: var(--vantrip-lighter);
+    outline: none;
   }
 `
 

@@ -1,23 +1,29 @@
 import { useTranslation } from 'react-i18next'
 import * as S from './Settings.styles'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
+import { useFetch } from '../../hooks/useFetch'
 import { useState } from 'react'
+import { ErrorModal } from '../../components/ui/ErrorModal/ErrorModal'
+import { useOverlayContext } from '../../hooks/useOverlayContext'
 
 export const Settings = () => {
   const { t } = useTranslation()
   const { id } = useParams()
+  const navigate = useNavigate()
   const { user, updateProfile } = useAuthContext()
+  const { loading, error, executeFetch } = useFetch(800, false)
+  const { openPasswordModal } = useOverlayContext()
+
+  const targetUserId = id || user?._id
+
   const [formData, setFormData] = useState({
     firstName: undefined,
     lastName: undefined,
     username: undefined,
     email: undefined,
-    password: '',
     avatar: null
   })
-  const [error, setError] = useState(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const formValues = {
     firstName:
@@ -33,78 +39,81 @@ export const Settings = () => {
         ? formData.username
         : user?.username || '',
     email: formData.email !== undefined ? formData.email : user?.email || '',
-    password: formData.password,
     avatar: formData.avatar !== undefined ? formData.avatar : null
   }
 
   const handleChange = (e) => {
     const { name, value, files } = e.target
-
-    if (error) setError(null)
-
     if (name === 'avatar') {
       setFormData((prev) => ({ ...prev, avatar: files?.[0] || null }))
       return
     }
-
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError(null)
-    setIsSubmitting(true)
+  const submitChanges = async () => {
+    const dataToSend = new FormData()
 
-    try {
-      const targetUserId = id || user?._id
-      const dataToSend = new FormData()
+    if (
+      formData.firstName !== undefined &&
+      formData.firstName.trim() !== user?.firstName
+    ) {
+      dataToSend.append('firstName', formData.firstName.trim())
+    }
+    if (
+      formData.lastName !== undefined &&
+      formData.lastName.trim() !== user?.lastName
+    ) {
+      dataToSend.append('lastName', formData.lastName.trim())
+    }
+    if (
+      formData.username !== undefined &&
+      formData.username.trim() !== user?.username
+    ) {
+      dataToSend.append('username', formData.username.trim())
+    }
+    if (
+      formData.email !== undefined &&
+      formData.email.trim().toLowerCase() !== user?.email
+    ) {
+      dataToSend.append('email', formData.email.trim().toLowerCase())
+    }
+    if (formValues.avatar) {
+      dataToSend.append('avatar', formValues.avatar)
+    }
 
-      if (
-        formData.firstName !== undefined &&
-        formData.firstName.trim() !== user?.firstName
-      ) {
-        dataToSend.append('firstName', formData.firstName.trim())
-      }
-      if (
-        formData.lastName !== undefined &&
-        formData.lastName.trim() !== user?.lastName
-      ) {
-        dataToSend.append('lastName', formData.lastName.trim())
-      }
-      if (
-        formData.username !== undefined &&
-        formData.username.trim() !== user?.username
-      ) {
-        dataToSend.append('username', formData.username.trim())
-      }
-      if (
-        formData.email !== undefined &&
-        formData.email.trim().toLowerCase() !== user?.email
-      ) {
-        dataToSend.append('email', formData.email.trim().toLowerCase())
-      }
-      if (formValues.avatar) {
-        dataToSend.append('avatar', formValues.avatar)
-      }
-      await updateProfile(targetUserId, dataToSend)
-    } catch (error) {
-      setError(error.message)
-    } finally {
-      setIsSubmitting(false)
+    const updatedUser = await executeFetch(() =>
+      updateProfile(targetUserId, dataToSend)
+    )
+
+    if (updatedUser) {
       setFormData({
         firstName: undefined,
         lastName: undefined,
         username: undefined,
         email: undefined,
-        password: '',
         avatar: null
       })
     }
   }
 
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    submitChanges()
+  }
+
   const isOwnSettings = Boolean(user?._id === id)
   const isAdmin = user?.role === 'admin'
-  if (!isOwnSettings && !isAdmin) return <Error></Error>
+  if (!isOwnSettings && !isAdmin)
+    return (
+      <ErrorModal
+        message={t('settings.errors.notOwnSettings')}
+        onRetry={() => navigate(`/`)}
+        buttonCTAText={t('error.returnCTA')}
+      />
+    )
+
+  if (error) return <ErrorModal message={error} onRetry={submitChanges} />
 
   return (
     <S.SettingsContainer>
@@ -151,16 +160,6 @@ export const Settings = () => {
           />
         </S.FormField>
         <S.FormField>
-          <label>{t('settings.form.labels.avatar')}</label>
-          <input
-            type='file'
-            name='avatar'
-            accept='image/*'
-            onChange={handleChange}
-          />
-        </S.FormField>
-
-        <S.FormField>
           <label>{t('settings.form.labels.email')}</label>
           <input
             type='email'
@@ -172,12 +171,26 @@ export const Settings = () => {
           />
         </S.FormField>
         <S.FormField>
+          <label>{t('settings.form.labels.avatar')}</label>
+          <input
+            type='file'
+            name='avatar'
+            accept='image/*'
+            onChange={handleChange}
+          />
+        </S.FormField>
+        <S.FormField>
           <label>{t('settings.form.labels.password')}</label>
-          <p></p>
+          <S.PasswordBtn
+            type='button'
+            onClick={() => openPasswordModal({ userId: targetUserId })}
+          >
+            {t('settings.form.passwordBtn')}
+          </S.PasswordBtn>
         </S.FormField>
 
-        <S.SubmitBtn type='submit' disabled={isSubmitting}>
-          {isSubmitting
+        <S.SubmitBtn type='submit' disabled={loading}>
+          {loading
             ? t('settings.form.submitBtn.loading')
             : t('settings.form.submitBtn.applyChanges')}
         </S.SubmitBtn>

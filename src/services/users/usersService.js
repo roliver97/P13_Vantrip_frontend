@@ -55,3 +55,25 @@ export const updateUserProfileService = async (userId, formData, token) => {
 
   return data
 }
+
+export const updatePasswordService = async (
+  { currentPassword, newPassword },
+  token
+) => {
+  const response = await fetch(`${API_URL}/users/password`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ currentPassword, newPassword })
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Error updating password')
+  }
+
+  return data
+}

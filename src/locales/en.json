@@ -5,7 +5,8 @@
   },
   "error": {
     "defaultMsg": "❌ Something went wrong",
-    "CTA": "Retry"
+    "CTA": "Retry",
+    "returnCTA": "Return"
   },
   "nav": {
     "campers": "Find Your Camper",
@@ -159,6 +160,21 @@
         "email": "Email",
         "password": "Password"
       },
+      "passwordBtn": "Change Password",
+      "submitBtn": {
+        "loading": "Loading",
+        "applyChanges": "Apply Changes"
+      }
+    },
+    "errors": {
+      "notOwnSettings": "You cannot modify this data."
+    }
+  },
+  "passwordModal": {
+    "title": "Change your password",
+    "form": {
+      "currentLabel": "Current password",
+      "newLabel": "New password",
       "submitBtn": {
         "loading": "Loading",
         "applyChanges": "Apply Changes"

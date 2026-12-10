@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-export const useFetch = (minLoadingTime = 800) => {
+export const useFetch = (minLoadingTime = 800, initialLoading = true) => {
   const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(initialLoading)
   const [error, setError] = useState(null)
 
   const simulateFetch = () => {
@@ -21,11 +21,11 @@ export const useFetch = (minLoadingTime = 800) => {
     try {
       setLoading(true)
       setError(null)
+      await new Promise((resolve) => setTimeout(resolve, minLoadingTime))
       const result = await fetchFunction()
-      setTimeout(() => {
-        setData(result)
-        setLoading(false)
-      }, minLoadingTime)
+      setData(result)
+      setLoading(false)
+      return result
     } catch (error) {
       setError(error.message || 'Unknown error while loading data')
       setLoading(false)
