@@ -1,6 +1,6 @@
 import styled from 'styled-components'
-import { FlexContainer } from '../FlexContainer/FlexContainer'
-import { DefaultButton } from '../DefaultButton/DefaultButton'
+import { FlexContainer } from '../../common/FlexContainer/FlexContainer'
+import { DefaultButton } from '../../common/DefaultButton/DefaultButton'
 
 export const CalendarContentWrapper = styled(FlexContainer)`
   flex-direction: column;

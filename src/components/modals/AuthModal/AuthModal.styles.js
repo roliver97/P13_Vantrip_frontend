@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import { DefaultButton } from '../../ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../ui/common/DefaultButton/DefaultButton'
 
 export const AuthTabs = styled.div`
   display: flex;

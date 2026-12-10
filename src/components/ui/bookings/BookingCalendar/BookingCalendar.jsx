@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
 import * as S from './BookingCalendar.styles'
 import { DateRange } from 'react-date-range'
-import { DefaultButton } from '../DefaultButton/DefaultButton'
+import { DefaultButton } from '../../common/DefaultButton/DefaultButton'
 import 'react-date-range/dist/styles.css'
 import 'react-date-range/dist/theme/default.css'
 

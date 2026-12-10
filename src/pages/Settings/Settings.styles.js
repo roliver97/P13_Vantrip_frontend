@@ -1,10 +1,19 @@
 import styled, { css } from 'styled-components'
-import { DefaultButton } from '../../components/ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../components/ui/common/DefaultButton/DefaultButton'
 
 export const SettingsContainer = styled.div`
   display: flex;
-  flex-direction: column;
+  overflow: hidden;
   flex: 1;
+`
+
+export const AvatarWrapper = styled.div`
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--vantrip-box-shadow-lighter);
 `
 
 export const TitleWrapper = styled.div`
@@ -17,32 +26,25 @@ export const TitleWrapper = styled.div`
   padding: var(--space-s);
 `
 
-export const AvatarWrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  box-shadow: var(--vantrip-box-shadow-lighter);
-`
-
 export const BlurredBg = styled.img`
   position: absolute;
-  inset: 0;
+
   width: 100%;
   height: 100%;
 
   object-fit: cover;
   filter: blur(24px) saturate(1.4) brightness(0.8);
-  transform: scale(1.1);
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
 `
 
 export const MainImg = styled.img`
   position: relative;
   z-index: 1;
-  width: 100px;
-  height: 100%;
+  width: 95%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  align-self: center;
   object-fit: cover;
   box-shadow: var(--vantrip-box-shadow-lighter);
 `
@@ -50,8 +52,9 @@ export const MainImg = styled.img`
 export const SettingsForm = styled.form`
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 2;
   gap: var(--space-s);
+  padding: var(--space-3xl) 300px;
   width: 500px;
   align-self: center;
   justify-content: center;

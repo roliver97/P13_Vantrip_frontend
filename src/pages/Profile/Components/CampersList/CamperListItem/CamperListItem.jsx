@@ -1,9 +1,9 @@
-import { ImageSlider } from '../../../../../components/ui/ImageSlider/ImageSlider'
+import { ImageSlider } from '../../../../../components/ui/common/ImageSlider/ImageSlider'
 import * as S from './CamperListItem.styles'
 
 export const CamperListItem = ({ camper, isFavoritesItem }) => {
   return (
-    <S.ListVan key={camper._id || camper.id}>
+    <S.ListVan>
       <S.VanLink to={`/campers/${camper._id}`}>
         <S.VanImgWrapper>
           <ImageSlider images={camper.images} />

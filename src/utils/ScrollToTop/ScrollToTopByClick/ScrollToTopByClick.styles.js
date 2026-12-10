@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { DefaultButton } from '../../../components/ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../../components/ui/common/DefaultButton/DefaultButton'
 import { device } from '../../../styles/breakpoints'
 
 export const ToTopBtn = styled(DefaultButton)`

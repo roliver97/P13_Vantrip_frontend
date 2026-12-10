@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { ModalLayout } from '../../ui/ModalLayout/ModalLayout'
+import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 import { device } from '../../../styles/breakpoints'
 
 export const CalendarModalLayout = styled(ModalLayout)`

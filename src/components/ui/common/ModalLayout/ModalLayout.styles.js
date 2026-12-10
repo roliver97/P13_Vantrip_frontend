@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import { device } from '../../../styles/breakpoints'
+import { device } from '../../../../styles/breakpoints'
 
 const placementFlexStyles = {
   'x-center y-center': css`

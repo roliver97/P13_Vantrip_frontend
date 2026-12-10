@@ -1,6 +1,6 @@
 import styled from 'styled-components'
-import { ErrorModal } from '../../../ui/ErrorModal/ErrorModal'
-import { DefaultButton } from '../../../ui/DefaultButton/DefaultButton'
+import { ErrorModal } from '../../../ui/common/ErrorModal/ErrorModal'
+import { DefaultButton } from '../../../ui/common/DefaultButton/DefaultButton'
 
 export const AuthForm = styled.form`
   display: flex;

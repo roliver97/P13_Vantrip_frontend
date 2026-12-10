@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 
 export const StepsNav = styled.div``
 

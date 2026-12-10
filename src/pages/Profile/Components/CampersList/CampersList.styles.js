@@ -39,7 +39,7 @@ export const ListContent = styled.div`
   padding: var(--space-s);
   flex-direction: column;
   align-items: center;
-  justify-content: safe center;
+
   gap: var(--space-m);
 
   overflow-y: auto;

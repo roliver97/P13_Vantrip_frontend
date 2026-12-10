@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import * as S from './CampersGrid.styles'
 import { VanCardItem } from './VanCard/VanCard'
-import { Spinner } from '../../../../components/ui/Spinner/Spinner'
-import { ErrorModal } from '../../../../components/ui/ErrorModal/ErrorModal'
+import { Spinner } from '../../../../components/ui/common/Spinner/Spinner'
+import { ErrorModal } from '../../../../components/ui/common/ErrorModal/ErrorModal'
 
 export const CampersGrid = ({ fetchData, filters, onClear, onRetryFetch }) => {
   const { t } = useTranslation()

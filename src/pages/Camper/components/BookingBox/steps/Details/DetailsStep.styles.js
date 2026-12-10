@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 
 export const TitlesWrapper = styled.div`
   font-size: 1.1rem;
@@ -52,6 +52,10 @@ export const FieldWrapper = styled.div`
     border: 1px solid var(--vantrip-gray);
     border-radius: var(--radius-s);
     outline: none;
+
+    &::placeholder {
+      opacity: 60%;
+    }
 
     &:focus {
       outline: 2px solid var(--vantrip-light);

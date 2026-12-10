@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
-import { FlexContainer } from '../../ui/FlexContainer/FlexContainer'
-import { ModalLayout } from '../../ui/ModalLayout/ModalLayout'
+import { FlexContainer } from '../../ui/common/FlexContainer/FlexContainer'
+import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 import * as S from './PasswordModal.styles'
 import { useState } from 'react'
 import { useFetch } from '../../../hooks/useFetch'
 import { useAuthContext } from '../../../hooks/useAuthContext'
-import { ErrorModal } from '../../ui/ErrorModal/ErrorModal'
+import { ErrorModal } from '../../ui/common/ErrorModal/ErrorModal'
 import { updatePasswordService } from '../../../services/users/usersService'
 
 export const PasswordModal = () => {

@@ -1,4 +1,4 @@
-import { BookingCalendar } from '../../ui/BookingCalendar/BookingCalendar'
+import { BookingCalendar } from '../../ui/bookings/BookingCalendar/BookingCalendar'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
 import * as S from './CalendarModal.styles'
 

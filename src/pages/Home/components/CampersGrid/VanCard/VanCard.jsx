@@ -1,7 +1,7 @@
 import * as S from './VanCard.styles'
 import { calculateVanPricing } from '../../../../../utils/priceCalculations'
-import { ImageSlider } from '../../../../../components/ui/ImageSlider/ImageSlider'
-import { FavoriteButton } from '../../../../../components/ui/FavoriteButton/FavoriteButton'
+import { ImageSlider } from '../../../../../components/ui/common/ImageSlider/ImageSlider'
+import { FavoriteButton } from '../../../../../components/ui/common/FavoriteButton/FavoriteButton'
 
 export const VanCardItem = ({ van, filters, t }) => {
   const defaultImgErrorSrc = './src/assets/images/default_van_error_1.jpg'

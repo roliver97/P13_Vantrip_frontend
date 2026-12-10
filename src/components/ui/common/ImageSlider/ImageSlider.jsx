@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import * as S from './ImageSlider.styles'
-import { useOverlayContext } from '../../../hooks/useOverlayContext'
+import { useOverlayContext } from '../../../../hooks/useOverlayContext'
 
 export const ImageSlider = ({ images, variant, enableLightbox = true }) => {
   const [currentImgIndex, setCurrentImgIndex] = useState(0)

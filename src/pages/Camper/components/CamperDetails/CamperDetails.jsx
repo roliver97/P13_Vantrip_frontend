@@ -1,9 +1,9 @@
-import { ImageSlider } from '../../../../components/ui/ImageSlider/ImageSlider'
+import { ImageSlider } from '../../../../components/ui/common/ImageSlider/ImageSlider'
 import * as S from './CamperDetails.styles'
 import { calculateVanPricing } from '../../../../utils/priceCalculations'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../hooks/useCamperContext'
-import { FavoriteButton } from '../../../../components/ui/FavoriteButton/FavoriteButton'
+import { FavoriteButton } from '../../../../components/ui/common/FavoriteButton/FavoriteButton'
 
 export const CamperDetails = () => {
   const { t } = useTranslation()

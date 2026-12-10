@@ -1,14 +1,14 @@
-import { BookingCalendar } from '../../../../../../components/ui/BookingCalendar/BookingCalendar'
+import { BookingCalendar } from '../../../../../../components/ui/bookings/BookingCalendar/BookingCalendar'
 import * as StyledSteps from '../Steps.styles'
 import { useEffect, useState } from 'react'
-import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../../../hooks/useCamperContext'
 import { useFetch } from '../../../../../../hooks/useFetch'
 import { getCamperUnavailableDates } from '../../../../../../services/bookings/bookingsService'
-import { ErrorModal } from '../../../../../../components/ui/ErrorModal/ErrorModal'
+import { ErrorModal } from '../../../../../../components/ui/common/ErrorModal/ErrorModal'
 import { getDisabledDatesFromRanges } from '../../../../../../utils/dateFormat'
-import { Spinner } from '../../../../../../components/ui/Spinner/Spinner'
+import { Spinner } from '../../../../../../components/ui/common/Spinner/Spinner'
 
 export const CalendarStep = ({ onNext }) => {
   const { t } = useTranslation()

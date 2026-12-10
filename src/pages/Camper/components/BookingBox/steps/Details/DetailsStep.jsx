@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import * as S from './DetailsStep.styles'
 import * as StyledSteps from '../Steps.styles'
-import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../../../hooks/useCamperContext'
 

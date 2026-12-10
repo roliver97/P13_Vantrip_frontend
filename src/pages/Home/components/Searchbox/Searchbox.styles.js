@@ -1,6 +1,6 @@
 import styled from 'styled-components'
-import { FlexContainer } from '../../../../components/ui/FlexContainer/FlexContainer'
-import { DefaultButton } from '../../../../components/ui/DefaultButton/DefaultButton'
+import { FlexContainer } from '../../../../components/ui/common/FlexContainer/FlexContainer'
+import { DefaultButton } from '../../../../components/ui/common/DefaultButton/DefaultButton'
 import { device } from '../../../../styles/breakpoints'
 
 export const SearchContainer = styled(FlexContainer)`

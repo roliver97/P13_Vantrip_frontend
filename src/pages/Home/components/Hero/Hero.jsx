@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import * as S from './Hero.styles'
-import { SpanComponent } from '../../../../components/ui/Span/Span'
+import { SpanComponent } from '../../../../components/ui/common/Span/Span'
 
 export const Hero = () => {
   const { t } = useTranslation()

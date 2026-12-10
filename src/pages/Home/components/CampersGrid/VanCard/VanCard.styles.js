@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 import { device } from '../../../../../styles/breakpoints'
 import { Link } from 'react-router-dom'
-import { FlexContainer } from '../../../../../components/ui/FlexContainer/FlexContainer'
+import { FlexContainer } from '../../../../../components/ui/common/FlexContainer/FlexContainer'
 
 export const VanCard = styled(FlexContainer)`
   display: flex;

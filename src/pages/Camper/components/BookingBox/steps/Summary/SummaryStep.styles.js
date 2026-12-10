@@ -1,6 +1,6 @@
 import styled from 'styled-components'
-import { FlexContainer } from '../../../../../../components/ui/FlexContainer/FlexContainer'
-import { DefaultButton } from '../../../../../../components/ui/DefaultButton/DefaultButton'
+import { FlexContainer } from '../../../../../../components/ui/common/FlexContainer/FlexContainer'
+import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 
 export const SummaryWrapper = styled(FlexContainer)`
   background-color: var(--vantrip-primary);

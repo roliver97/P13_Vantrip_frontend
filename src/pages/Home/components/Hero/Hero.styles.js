@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { TitleComponent } from '../../../../components/ui/Title/Title'
+import { TitleComponent } from '../../../../components/ui/common/Title/Title'
 import { device } from '../../../../styles/breakpoints'
 
 export const HeroSection = styled.section`

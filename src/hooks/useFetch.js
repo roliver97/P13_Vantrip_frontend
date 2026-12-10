@@ -32,5 +32,5 @@ export const useFetch = (minLoadingTime = 800, initialLoading = true) => {
     }
   }
 
-  return { data, loading, error, executeFetch, simulateFetch }
+  return { data, loading, error, setError, executeFetch, simulateFetch }
 }

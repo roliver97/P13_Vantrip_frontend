@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../../hooks/useAuthContext'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
-import { ModalLayout } from '../../ui/ModalLayout/ModalLayout'
+import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 import * as S from './UserModal.styles'
 
 export const UserModal = () => {

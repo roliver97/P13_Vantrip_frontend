@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import * as S from './AuthModal.styles'
 import { AuthForm } from './AuthForm/AuthForm'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
-import { ModalLayout } from '../../ui/ModalLayout/ModalLayout'
+import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 
 export const AuthModal = () => {
   const { activeOverlay, authModalTab, setAuthModalTab, closeOverlay } =

@@ -95,7 +95,7 @@
       "title": "Fill in all fields",
       "nameField": {
         "label": "Full name",
-        "placeholder": "Laura Smith"
+        "placeholder": "Sandra Smith"
       },
       "emailField": {
         "label": "Email",
@@ -145,7 +145,7 @@
         "emptyList": "There are no campers available in this section yet."
       },
       "favoriteCampers": {
-        "title": "Your favorite campers",
+        "title": "Saved campers",
         "emptyList": "You have no favorite campers yet."
       }
     }

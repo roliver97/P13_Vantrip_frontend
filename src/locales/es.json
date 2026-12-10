@@ -95,7 +95,7 @@
       "title": "Rellena todos los campos",
       "nameField": {
         "label": "Nombre y apellido",
-        "placeholder": "Laura Smith"
+        "placeholder": "Alberto Pérez"
       },
       "emailField": {
         "label": "Email",
@@ -145,7 +145,7 @@
         "emptyList": "Todavía no hay campers disponibles en esta sección."
       },
       "favoriteCampers": {
-        "title": "Tus campers favoritas",
+        "title": "Campers guardadas",
         "emptyList": "Todavía no has marcado ninguna camper como favorita."
       }
     }

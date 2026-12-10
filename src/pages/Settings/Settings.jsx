@@ -4,18 +4,17 @@ import { useAuthContext } from '../../hooks/useAuthContext'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useFetch } from '../../hooks/useFetch'
 import { useState } from 'react'
-import { ErrorModal } from '../../components/ui/ErrorModal/ErrorModal'
+import { ErrorModal } from '../../components/ui/common/ErrorModal/ErrorModal'
 import { useOverlayContext } from '../../hooks/useOverlayContext'
+import { cropSquareAvatar } from '../../utils/cropSquareAvatar'
 
 export const Settings = () => {
   const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
   const { user, updateProfile } = useAuthContext()
-  const { loading, error, executeFetch } = useFetch(800, false)
+  const { loading, error, executeFetch, setError } = useFetch(800, false)
   const { openPasswordModal } = useOverlayContext()
-
-  const targetUserId = id || user?._id
 
   const [formData, setFormData] = useState({
     firstName: undefined,
@@ -24,6 +23,10 @@ export const Settings = () => {
     email: undefined,
     avatar: null
   })
+
+  const targetUserId = id || user?._id
+  const MAX_AVATAR_SIZE_MB = 2
+  const MAX_AVATAR_SIZE_BYTES = MAX_AVATAR_SIZE_MB * 1024 * 1024
 
   const formValues = {
     firstName:
@@ -42,16 +45,40 @@ export const Settings = () => {
     avatar: formData.avatar !== undefined ? formData.avatar : null
   }
 
-  const handleChange = (e) => {
+  const handleChange = async (e) => {
     const { name, value, files } = e.target
+
     if (name === 'avatar') {
-      setFormData((prev) => ({ ...prev, avatar: files?.[0] || null }))
+      const file = files?.[0]
+      if (!file) {
+        setError(null)
+        setFormData((prev) => ({ ...prev, avatar: null }))
+        return
+      }
+      if (file.size > MAX_AVATAR_SIZE_BYTES) {
+        setError(`File is too large. Max size is ${MAX_AVATAR_SIZE_MB} MB`)
+        e.target.value = ''
+        setFormData((prev) => ({ ...prev, avatar: null }))
+        return
+      }
+
+      try {
+        const squaredAvatar = await cropSquareAvatar(file)
+        setError(null)
+        setFormData((prev) => ({ ...prev, avatar: squaredAvatar }))
+      } catch (err) {
+        setError(err.message || 'Error uploading your avatar')
+        e.target.value = ''
+        setFormData((prev) => ({ ...prev, avatar: null }))
+      }
       return
     }
+
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const submitChanges = async () => {
+  const handleSubmit = async (e) => {
+    e?.preventDefault()
     const dataToSend = new FormData()
 
     if (
@@ -97,11 +124,6 @@ export const Settings = () => {
     }
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    submitChanges()
-  }
-
   const isOwnSettings = Boolean(user?._id === id)
   const isAdmin = user?.role === 'admin'
   if (!isOwnSettings && !isAdmin)
@@ -113,12 +135,10 @@ export const Settings = () => {
       />
     )
 
-  if (error) return <ErrorModal message={error} onRetry={submitChanges} />
-
   return (
     <S.SettingsContainer>
+      <S.BlurredBg src={user?.avatar} alt='' aria-hidden='true' />
       <S.AvatarWrapper>
-        <S.BlurredBg src={user?.avatar} alt='' aria-hidden='true' />
         <S.MainImg src={user?.avatar} alt="User's Avatar" />
       </S.AvatarWrapper>
       <S.TitleWrapper>
@@ -175,7 +195,7 @@ export const Settings = () => {
           <input
             type='file'
             name='avatar'
-            accept='image/*'
+            accept='.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'
             onChange={handleChange}
           />
         </S.FormField>
@@ -189,11 +209,15 @@ export const Settings = () => {
           </S.PasswordBtn>
         </S.FormField>
 
-        <S.SubmitBtn type='submit' disabled={loading}>
-          {loading
-            ? t('settings.form.submitBtn.loading')
-            : t('settings.form.submitBtn.applyChanges')}
-        </S.SubmitBtn>
+        {error ? (
+          <ErrorModal message={error} onRetry={handleSubmit} />
+        ) : (
+          <S.SubmitBtn type='submit' disabled={loading}>
+            {loading
+              ? t('settings.form.submitBtn.loading')
+              : t('settings.form.submitBtn.applyChanges')}
+          </S.SubmitBtn>
+        )}
       </S.SettingsForm>
     </S.SettingsContainer>
   )

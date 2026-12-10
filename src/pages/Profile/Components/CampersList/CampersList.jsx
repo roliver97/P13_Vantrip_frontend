@@ -22,6 +22,21 @@ export const CampersList = ({ user, isOwnProfile }) => {
 
   return (
     <S.CampersContainer>
+      {isOwnProfile && (
+        <S.CampersList>
+          <S.ListTitle>
+            {t('profile.campersList.favoriteCampers.title')}
+          </S.ListTitle>
+          <S.ListContent>
+            {favoritesCampersList.length > 0 ? (
+              favoritesCampersList
+            ) : (
+              <p>{t('profile.campersList.favoriteCampers.emptyList')}</p>
+            )}
+          </S.ListContent>
+        </S.CampersList>
+      )}
+
       <S.CampersList>
         <S.ListTitle>
           {isOwnProfile
@@ -34,25 +49,18 @@ export const CampersList = ({ user, isOwnProfile }) => {
           {postedCampersList.length > 0 ? (
             postedCampersList
           ) : (
-            <p>{t('profile.campersList.postedCampers.emptyList')}</p>
+            <p
+              style={{
+                flex: '1',
+                display: 'flex',
+                alignItems: 'center'
+              }}
+            >
+              {t('profile.campersList.postedCampers.emptyList')}
+            </p>
           )}
         </S.ListContent>
       </S.CampersList>
-
-      {isOwnProfile && (
-        <S.CampersList>
-          <S.ListTitle>
-            {t('profile.campersList.favoriteCampers.title')}
-          </S.ListTitle>
-          <S.ListContent>
-            {favoritesCampersList.length > 1 ? (
-              favoritesCampersList
-            ) : (
-              <p>{t('profile.campersList.favoriteCampers.emptyList')}</p>
-            )}
-          </S.ListContent>
-        </S.CampersList>
-      )}
     </S.CampersContainer>
   )
 }

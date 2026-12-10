@@ -53,6 +53,8 @@ export const updateUserProfileService = async (userId, formData, token) => {
     throw new Error(data.message || 'Error updating profile')
   }
 
+  console.log(data)
+
   return data
 }
 

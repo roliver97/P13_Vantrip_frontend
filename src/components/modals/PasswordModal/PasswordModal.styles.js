@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { DefaultButton } from '../../ui/DefaultButton/DefaultButton'
+import { DefaultButton } from '../../ui/common/DefaultButton/DefaultButton'
 
 export const PasswordForm = styled.form`
   display: flex;

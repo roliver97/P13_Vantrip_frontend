@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import * as S from './Navbar.styles'
 import profileIcon from '../../../../assets/icons/profile_icon.svg'
-import { Overlay } from '../../../ui/Overlay/Overlay'
+import { Overlay } from '../../../ui/common/Overlay/Overlay'
 import { useWindowResize } from '../../../../hooks/useWindowResize'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
