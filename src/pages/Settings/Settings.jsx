@@ -3,7 +3,7 @@ import * as S from './Settings.styles'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useFetch } from '../../hooks/useFetch'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { ErrorModal } from '../../components/ui/common/ErrorModal/ErrorModal'
 import { useOverlayContext } from '../../hooks/useOverlayContext'
 import { cropSquareAvatar } from '../../utils/cropSquareAvatar'
@@ -16,12 +16,13 @@ export const Settings = () => {
   const { loading, error, executeFetch, setError } = useFetch(800, false)
   const { openPasswordModal } = useOverlayContext()
 
+  const avatarInputRef = useRef(null)
+
   const [formData, setFormData] = useState({
     firstName: undefined,
     lastName: undefined,
     username: undefined,
-    email: undefined,
-    avatar: null
+    email: undefined
   })
 
   const targetUserId = id || user?._id
@@ -41,40 +42,44 @@ export const Settings = () => {
       formData.username !== undefined
         ? formData.username
         : user?.username || '',
-    email: formData.email !== undefined ? formData.email : user?.email || '',
-    avatar: formData.avatar !== undefined ? formData.avatar : null
+    email: formData.email !== undefined ? formData.email : user?.email || ''
   }
 
-  const handleChange = async (e) => {
-    const { name, value, files } = e.target
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
 
-    if (name === 'avatar') {
-      const file = files?.[0]
-      if (!file) {
-        setError(null)
-        setFormData((prev) => ({ ...prev, avatar: null }))
-        return
-      }
-      if (file.size > MAX_AVATAR_SIZE_BYTES) {
-        setError(`File is too large. Max size is ${MAX_AVATAR_SIZE_MB} MB`)
-        e.target.value = ''
-        setFormData((prev) => ({ ...prev, avatar: null }))
-        return
-      }
+  const handleAvatarClick = () => {
+    if (!loading) {
+      avatarInputRef.current?.click()
+    }
+  }
 
-      try {
-        const squaredAvatar = await cropSquareAvatar(file)
-        setError(null)
-        setFormData((prev) => ({ ...prev, avatar: squaredAvatar }))
-      } catch (err) {
-        setError(err.message || 'Error uploading your avatar')
-        e.target.value = ''
-        setFormData((prev) => ({ ...prev, avatar: null }))
-      }
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) {
+      return
+    }
+    if (file.size > MAX_AVATAR_SIZE_BYTES) {
+      setError(`File is too large. Max size is ${MAX_AVATAR_SIZE_MB} MB`)
+      e.target.value = ''
       return
     }
 
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    try {
+      const squaredAvatar = await cropSquareAvatar(file)
+      setError(null)
+
+      const avatarData = new FormData()
+      avatarData.append('avatar', squaredAvatar)
+
+      await executeFetch(() => updateProfile(targetUserId, avatarData))
+    } catch (err) {
+      setError(err.message || 'Error uploading your avatar')
+    } finally {
+      e.target.value = ''
+    }
   }
 
   const handleSubmit = async (e) => {
@@ -105,9 +110,6 @@ export const Settings = () => {
     ) {
       dataToSend.append('email', formData.email.trim().toLowerCase())
     }
-    if (formValues.avatar) {
-      dataToSend.append('avatar', formValues.avatar)
-    }
 
     const updatedUser = await executeFetch(() =>
       updateProfile(targetUserId, dataToSend)
@@ -118,8 +120,7 @@ export const Settings = () => {
         firstName: undefined,
         lastName: undefined,
         username: undefined,
-        email: undefined,
-        avatar: null
+        email: undefined
       })
     }
   }
@@ -139,11 +140,28 @@ export const Settings = () => {
     <S.SettingsContainer>
       <S.BlurredBg src={user?.avatar} alt='' aria-hidden='true' />
       <S.AvatarWrapper>
-        <S.MainImg src={user?.avatar} alt="User's Avatar" />
+        <S.TitleWrapper>
+          {user?.firstName} {user?.lastName}
+        </S.TitleWrapper>
+        <S.ImageWrapper>
+          <S.MainImg src={user?.avatar} alt="User's Avatar" />
+          <S.IconOverlay onClick={handleAvatarClick} />
+        </S.ImageWrapper>
+        <input
+          ref={avatarInputRef}
+          type='file'
+          name='avatar'
+          accept='.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'
+          onChange={handleAvatarChange}
+          disabled={loading}
+          style={{ display: 'none' }}
+        />
+        <S.AvatarFakeInput type='button' onClick={handleAvatarClick}>
+          {loading
+            ? t('settings.form.submitBtn.loading')
+            : t('settings.form.fakeInputBtn')}
+        </S.AvatarFakeInput>
       </S.AvatarWrapper>
-      <S.TitleWrapper>
-        {user?.firstName} {user?.lastName}
-      </S.TitleWrapper>
 
       <S.SettingsForm onSubmit={handleSubmit}>
         <S.FormField>
@@ -190,15 +208,7 @@ export const Settings = () => {
             required
           />
         </S.FormField>
-        <S.FormField>
-          <label>{t('settings.form.labels.avatar')}</label>
-          <input
-            type='file'
-            name='avatar'
-            accept='.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'
-            onChange={handleChange}
-          />
-        </S.FormField>
+
         <S.FormField>
           <label>{t('settings.form.labels.password')}</label>
           <S.PasswordBtn

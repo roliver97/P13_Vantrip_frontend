@@ -53,6 +53,14 @@ export const MenuButton = styled(DefaultButton)`
   width: 100%;
   border: none;
   padding: var(--space-xs) var(--space-m);
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: center;
+  align-items: center;
+
+  img {
+    max-width: 20px;
+  }
 
   &:last-child {
     font-weight: 600;

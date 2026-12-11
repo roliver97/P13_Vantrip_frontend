@@ -43,7 +43,7 @@
   "userDropdown": {
     "profile": "Profile",
     "logout": "Log out",
-    "account": "Account Settings"
+    "settings": "Account Settings"
   },
   "hero": {
     "title1": "Find the",
@@ -156,7 +156,6 @@
         "name": "First name",
         "lastName": "Last name",
         "username": "Username",
-        "avatar": "Avatar",
         "email": "Email",
         "password": "Password"
       },
@@ -164,7 +163,8 @@
       "submitBtn": {
         "loading": "Loading",
         "applyChanges": "Apply Changes"
-      }
+      },
+      "fakeInputBtn": "Select your file"
     },
     "errors": {
       "notOwnSettings": "You cannot modify this data."

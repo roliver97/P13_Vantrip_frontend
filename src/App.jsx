@@ -23,7 +23,7 @@ const App = () => {
           <Route path='/' element={<Home />} />
           <Route path='/campers/:id' element={<Camper />} />
           <Route path='/users/:id' element={<Profile />} />
-          <Route path='/account/:id' element={<Settings />} />
+          <Route path='/settings/:id' element={<Settings />} />
         </Routes>
       </MainLayout>
     </>

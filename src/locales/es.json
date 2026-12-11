@@ -43,7 +43,7 @@
   "userDropdown": {
     "profile": "Perfil",
     "logout": "Cerrar sesión",
-    "account": "Configuración de la cuenta"
+    "settings": "Configuración de cuenta"
   },
   "hero": {
     "title1": "Encuentra la",
@@ -164,7 +164,8 @@
       "submitBtn": {
         "loading": "Cargando",
         "applyChanges": "Aplicar Cambios"
-      }
+      },
+      "fakeInputBtn": "Selecciona tu archivo"
     },
     "errors": {
       "notOwnSettings": "No puedes modificar estos datos."

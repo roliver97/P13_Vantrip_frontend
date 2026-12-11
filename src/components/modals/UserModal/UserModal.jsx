@@ -22,10 +22,10 @@ export const UserModal = () => {
     }
   }
 
-  const handleAccountNav = () => {
+  const handleSettingsNav = () => {
     closeOverlay()
     if (userId) {
-      navigate(`/account/${userId}`)
+      navigate(`/settings/${userId}`)
     }
   }
 
@@ -55,9 +55,10 @@ export const UserModal = () => {
           <S.MenuButton
             type='button'
             variant={'userDropdown'}
-            onClick={handleAccountNav}
+            onClick={handleSettingsNav}
           >
-            {t('userDropdown.account')}
+            <img src='/src/assets/icons/settings-icon.svg' />
+            {t('userDropdown.settings')}
           </S.MenuButton>
           <S.MenuButton type='button' variant={'cancel'} onClick={handleLogout}>
             {t('userDropdown.logout', 'Log out')}
