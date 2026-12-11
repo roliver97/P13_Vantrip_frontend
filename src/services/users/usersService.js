@@ -20,62 +20,75 @@ export const getUser = async (id) => {
 }
 
 export const toggleFavoriteService = async (camperId, token) => {
-  const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/users/favorites/${camperId}`,
-    {
-      method: 'PATCH',
-      headers: {
-        Authorization: `Bearer ${token}`
+  try {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/users/favorites/${camperId}`,
+      {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Error updating favorites')
     }
-  )
 
-  const data = await response.json()
-
-  if (!response.ok) {
-    throw new Error(data.message || 'Error updating favorites')
+    return data
+  } catch (error) {
+    console.error('Error in toggleFavoriteService service:', error.message)
+    throw error
   }
-
-  return data
 }
 
 export const updateUserProfileService = async (userId, formData, token) => {
-  const res = await fetch(`${API_URL}/users/${userId}`, {
-    method: 'PUT',
-    headers: {
-      Authorization: `Bearer ${token}`
-    },
-    body: formData
-  })
+  try {
+    const res = await fetch(`${API_URL}/users/${userId}`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: formData
+    })
 
-  const data = await res.json()
-  if (!res.ok) {
-    throw new Error(data.message || 'Error updating profile')
+    const data = await res.json()
+    if (!res.ok) {
+      throw new Error(data.message || 'Error updating profile')
+    }
+
+    return data
+  } catch (error) {
+    console.error('Error in updateUserProfileService service:', error.message)
+    throw error
   }
-
-  console.log(data)
-
-  return data
 }
 
 export const updatePasswordService = async (
   { currentPassword, newPassword },
   token
 ) => {
-  const response = await fetch(`${API_URL}/users/password`, {
-    method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`
-    },
-    body: JSON.stringify({ currentPassword, newPassword })
-  })
+  try {
+    const response = await fetch(`${API_URL}/users/password`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ currentPassword, newPassword })
+    })
 
-  const data = await response.json()
+    const data = await response.json()
 
-  if (!response.ok) {
-    throw new Error(data.message || 'Error updating password')
+    if (!response.ok) {
+      throw new Error(data.message || 'Error updating password')
+    }
+
+    return data
+  } catch (error) {
+    console.error('Error in updatePasswordService service:', error.message)
+    throw error
   }
-
-  return data
 }

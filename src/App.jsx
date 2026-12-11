@@ -7,6 +7,7 @@ import { Camper } from './pages/Camper/Camper'
 import { ScrollToTopOnPathChange } from './utils/ScrollToTop/ScrollToTopOnPathChange'
 import { Profile } from './pages/Profile/Profile'
 import { Settings } from './pages/Settings/Settings'
+import { CreateCamper } from './pages/CreateCamper/CreateCamper'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -24,6 +25,7 @@ const App = () => {
           <Route path='/campers/:id' element={<Camper />} />
           <Route path='/users/:id' element={<Profile />} />
           <Route path='/settings/:id' element={<Settings />} />
+          <Route path='/create' element={<CreateCamper />} />
         </Routes>
       </MainLayout>
     </>

@@ -211,10 +211,7 @@ export const Settings = () => {
 
         <S.FormField>
           <label>{t('settings.form.labels.password')}</label>
-          <S.PasswordBtn
-            type='button'
-            onClick={() => openPasswordModal({ userId: targetUserId })}
-          >
+          <S.PasswordBtn type='button' onClick={() => openPasswordModal()}>
             {t('settings.form.passwordBtn')}
           </S.PasswordBtn>
         </S.FormField>

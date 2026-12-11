@@ -1,20 +1,9 @@
-import styled, { css } from 'styled-components'
-
-const actionButtonStyles = css`
-  border-radius: var(--radius-m);
-  padding: var(--space-xs) var(--space-xl);
-  border: none;
-  cursor: pointer;
-  background-color: color-mix(in srgb, var(--vantrip-white) 40%, transparent);
-  color: var(--vantrip-white);
-  transition: all ease 0.2s;
-
-  &:hover {
-    background-color: color-mix(in srgb, var(--vantrip-white) 80%, transparent);
-    font-weight: 600;
-    color: var(--vantrip-dark);
-  }
-`
+import styled from 'styled-components'
+import {
+  actionButtonStyles,
+  formFieldStyles,
+  submitBtnStyles
+} from '../../styles/common/form.styles'
 
 export const SettingsContainer = styled.div`
   display: flex;
@@ -29,7 +18,7 @@ export const BlurredBg = styled.img`
   height: 100%;
 
   object-fit: cover;
-  filter: blur(24px) saturate(1.4) brightness(0.8);
+  filter: blur(24px) saturate(0.75) brightness(0.75);
   transform: scale(1.1);
   z-index: -1;
   pointer-events: none;
@@ -39,6 +28,7 @@ export const AvatarWrapper = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
+  backdrop-filter: brightness(130%);
   gap: var(--space-s);
   flex: 1;
   justify-content: center;
@@ -116,30 +106,6 @@ export const SettingsForm = styled.form`
   justify-content: center;
 `
 
-export const FormField = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  background-color: color-mix(in srgb, var(--vantrip-light) 20%, transparent);
-  padding: var(--space-s);
-  border-radius: var(--radius-m);
-
-  input {
-    width: 100%;
-    padding: var(--space-xs);
-    border: none;
-
-    &:focus {
-      background-color: var(--vantrip-lighter);
-      outline: none;
-
-      &::placeholder {
-        color: var(--vantrip-secondary);
-      }
-    }
-  }
-`
-
 export const PasswordBtn = styled.button`
   ${actionButtonStyles}
   align-self: center;
@@ -152,25 +118,10 @@ export const PasswordBtn = styled.button`
   }
 `
 
+export const FormField = styled.div`
+  ${formFieldStyles}
+`
+
 export const SubmitBtn = styled.button`
-  margin-top: var(--space-l);
-  color: var(--vantrip-white);
-  font-weight: 500;
-  padding: var(--space-s);
-  background-color: color-mix(in srgb, var(--vantrip-primary) 80%, transparent);
-  border: none;
-  transition: all ease 0.2s;
-
-  &:hover {
-    background-color: color-mix(
-      in srgb,
-      var(--vantrip-secondary) 100%,
-      transparent
-    );
-    font-weight: 700;
-  }
-
-  &:active {
-    transform: scale(0.99);
-  }
+  ${submitBtnStyles}
 `

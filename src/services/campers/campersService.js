@@ -43,3 +43,25 @@ export const getCamper = async (id) => {
     throw error
   }
 }
+
+export const createCamperService = async (formData, token) => {
+  try {
+    const response = await fetch(`${API_URL}/campers`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: formData
+    })
+
+    const data = await response.json()
+    if (!response.ok) {
+      throw new Error(data.message || 'Error creating camper')
+    }
+
+    return data.camper
+  } catch (error) {
+    console.error('Error in createCamper service:', error.message)
+    throw error
+  }
+}

@@ -29,6 +29,11 @@ export const UserModal = () => {
     }
   }
 
+  const handleCreateNav = () => {
+    closeOverlay()
+    navigate(`/create`)
+  }
+
   const handleLogout = async () => {
     closeOverlay()
     await logout()
@@ -55,11 +60,21 @@ export const UserModal = () => {
           <S.MenuButton
             type='button'
             variant={'userDropdown'}
+            onClick={handleCreateNav}
+          >
+            <img src='/src/assets/icons/post-icon.svg' />
+            <p>{t('userDropdown.create')}</p>
+          </S.MenuButton>
+
+          <S.MenuButton
+            type='button'
+            variant={'userDropdown'}
             onClick={handleSettingsNav}
           >
             <img src='/src/assets/icons/settings-icon.svg' />
-            {t('userDropdown.settings')}
+            <p>{t('userDropdown.settings')}</p>
           </S.MenuButton>
+
           <S.MenuButton type='button' variant={'cancel'} onClick={handleLogout}>
             {t('userDropdown.logout', 'Log out')}
           </S.MenuButton>

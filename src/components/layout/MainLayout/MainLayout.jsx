@@ -10,6 +10,7 @@ import { Header } from '../Header/Header'
 import * as S from './MainLayout.styles'
 import { ImageLightboxModal } from '../../modals/ImageLightboxModal/ImageLightboxModal'
 import { PasswordModal } from '../../modals/PasswordModal/PasswordModal'
+import { SeasonalPricingsModal } from '../../modals/SeasonalPricingsModal/SeasonalPricingsModal'
 
 export const MainLayout = ({ children }) => {
   const { activeOverlay } = useOverlayContext()
@@ -45,6 +46,7 @@ export const MainLayout = ({ children }) => {
       {activeOverlay === 'user' && <UserModal />}
       {activeOverlay === 'image' && <ImageLightboxModal />}
       {activeOverlay === 'password' && <PasswordModal />}
+      {activeOverlay === 'seasonal' && <SeasonalPricingsModal />}
     </S.LayoutContainer>
   )
 }

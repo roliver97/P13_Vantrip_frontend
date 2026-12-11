@@ -43,7 +43,8 @@
   "userDropdown": {
     "profile": "Profile",
     "logout": "Log out",
-    "settings": "Account Settings"
+    "settings": "Account Settings",
+    "create": "Post your camper"
   },
   "hero": {
     "title1": "Find the",
@@ -180,5 +181,26 @@
         "applyChanges": "Apply Changes"
       }
     }
+  },
+  "createCamper": {
+    "title": "Publish your camper",
+    "labels": {
+      "title": "Ad title",
+      "defaultPricePerDay": "Base price per day (€)",
+      "seasonalPricings": "Seasonal pricing (optional)",
+      "images": "Camper photos (1 to 8 images)"
+    },
+    "seasonalPricingsBtn": {
+      "dynamicAddPrefix": "Add",
+      "dynamicModifyPrefix": "Modify",
+      "CTA": " seasonal rates"
+    },
+    "submitBtn": {
+      "create": "Publish camper",
+      "loading": "Publishing..."
+    }
+  },
+  "seasonalModal": {
+    "title": "Seasonal princing configuration"
   }
 }

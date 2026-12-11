@@ -43,7 +43,8 @@
   "userDropdown": {
     "profile": "Perfil",
     "logout": "Cerrar sesión",
-    "settings": "Configuración de cuenta"
+    "settings": "Configuración de cuenta",
+    "create": "Publica tu camper"
   },
   "hero": {
     "title1": "Encuentra la",
@@ -181,5 +182,26 @@
         "applyChanges": "Aplicar Cambios"
       }
     }
+  },
+  "createCamper": {
+    "title": "Publica tu camper",
+    "labels": {
+      "title": "Título del anuncio",
+      "defaultPricePerDay": "Precio base por día (€)",
+      "seasonalPricings": "Tarifas de temporada (opcional)",
+      "images": "Fotos de la camper (de 1 a 8 imágenes)"
+    },
+    "seasonalPricingsBtn": {
+      "dynamicAddPrefix": "Añadir",
+      "dynamicModifyPrefix": "Modificar",
+      "CTA": " tarifas de temporada"
+    },
+    "submitBtn": {
+      "create": "Publicar camper",
+      "loading": "Publicando..."
+    }
+  },
+  "seasonalModal": {
+    "title": "Configuración de precios de temporada"
   }
 }
