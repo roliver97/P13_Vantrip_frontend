@@ -2,20 +2,29 @@ import { useState } from 'react'
 import * as S from './ImageSlider.styles'
 import { useOverlayContext } from '../../../../hooks/useOverlayContext'
 
-export const ImageSlider = ({ images, variant, enableLightbox = true }) => {
-  const [currentImgIndex, setCurrentImgIndex] = useState(0)
+export const ImageSlider = ({
+  images,
+  variant,
+  enableLightbox = true,
+  externalCurrentIndex,
+  onIndexChange
+}) => {
+  const [currentIndex, setCurrentIndex] = useState(0)
   const { openImageModal } = useOverlayContext()
+
+  const activeIndex = externalCurrentIndex ?? currentIndex
+  const setActiveIndex = onIndexChange ?? setCurrentIndex
 
   const handlePrevImage = (e) => {
     e.preventDefault()
     e.stopPropagation()
-    setCurrentImgIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))
+    setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))
   }
 
   const handleNextImage = (e) => {
     e.preventDefault()
     e.stopPropagation()
-    setCurrentImgIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))
+    setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))
   }
 
   const handleImageClick = (e) => {
@@ -25,8 +34,8 @@ export const ImageSlider = ({ images, variant, enableLightbox = true }) => {
 
     openImageModal({
       images,
-      currentIndex: currentImgIndex,
-      setCurrentIndex: setCurrentImgIndex
+      currentIndex: activeIndex,
+      setCurrentIndex: setActiveIndex
     })
   }
 
@@ -34,7 +43,7 @@ export const ImageSlider = ({ images, variant, enableLightbox = true }) => {
 
   return (
     <S.VanImagesWrapper $variant={variant}>
-      <S.SliderTrack $translateIndex={currentImgIndex}>
+      <S.SliderTrack $translateIndex={activeIndex}>
         {images.map((img, index) => (
           <S.VanImg
             key={index}

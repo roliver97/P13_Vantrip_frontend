@@ -184,20 +184,33 @@
   },
   "createCamper": {
     "title": "Publish your camper",
-    "labels": {
-      "title": "Ad title",
-      "defaultPricePerDay": "Base price per day (€)",
-      "seasonalPricings": "Seasonal pricing (optional)",
-      "images": "Camper photos (1 to 8 images)"
-    },
-    "seasonalPricingsBtn": {
-      "dynamicAddPrefix": "Add",
-      "dynamicModifyPrefix": "Modify",
-      "CTA": " seasonal rates"
-    },
-    "submitBtn": {
-      "create": "Publish camper",
-      "loading": "Publishing..."
+    "form": {
+      "labels": {
+        "title": "Ad title",
+        "brand": "Vehicle brand",
+        "modelName": "Vehicle model",
+        "location": "Location",
+        "province": "Province",
+        "capacity": "Capacity",
+        "description": "Ad description",
+        "defaultPricePerDay": "Base price per day (€)",
+        "seasonalPricings": "Seasonal pricing (optional)",
+        "images": "Camper photos (1 to 8 images)"
+      },
+      "seasonalPricingsBtn": {
+        "dynamicAddPrefix": "Add",
+        "dynamicModifyPrefix": "Modify",
+        "CTA": " seasonal rates"
+      },
+      "fakeInputBtn": {
+        "empty": "Select your files",
+        "some": "Select more files",
+        "full": "You have reached the image limit"
+      },
+      "submitBtn": {
+        "create": "Publish camper",
+        "loading": "Publishing..."
+      }
     }
   },
   "seasonalModal": {
