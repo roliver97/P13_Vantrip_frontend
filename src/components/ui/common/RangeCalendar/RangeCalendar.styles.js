@@ -1,6 +1,6 @@
 import styled from 'styled-components'
-import { FlexContainer } from '../../common/FlexContainer/FlexContainer'
-import { DefaultButton } from '../../common/DefaultButton/DefaultButton'
+import { FlexContainer } from '../FlexContainer/FlexContainer'
+import { DefaultButton } from '../DefaultButton/DefaultButton'
 
 export const CalendarContentWrapper = styled(FlexContainer)`
   flex-direction: column;
@@ -31,24 +31,31 @@ export const CalendarContentWrapper = styled(FlexContainer)`
   }
 `
 
-export const CalendarSubtitle = styled.h3`
+export const CalendarTitle = styled.h3`
   font-size: 1.1rem;
   font-weight: 500;
   text-align: center;
 `
 
 export const ClearButton = styled(DefaultButton)`
-  color: white
-    ${({ $variant }) => {
-      if ($variant === 'modal')
-        return `
+  color: white;
+
+  ${({ $variant }) => {
+    if ($variant === 'modal')
+      return `
     color: var(--vantrip-gray);
     &:hover {
-    text-decoration: underline;
     font-weight: 400;
   }
 `
-    }};
+    if ($variant === 'seasonal')
+      return `
+    color: var(--vantrip-primary);
+       &:hover {
+    font-weight: 400;
+  }
+`
+  }};
 `
 
 export const ButtonsContainer = styled(FlexContainer)`

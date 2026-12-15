@@ -30,6 +30,7 @@ export const formFieldStyles = css`
     width: 100%;
     padding: var(--space-xs);
     border: none;
+    resize: none;
 
     &:focus {
       background-color: var(--vantrip-lighter);

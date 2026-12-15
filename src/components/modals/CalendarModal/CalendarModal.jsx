@@ -1,9 +1,11 @@
-import { BookingCalendar } from '../../ui/bookings/BookingCalendar/BookingCalendar'
+import { RangeCalendar } from '../../ui/common/RangeCalendar/RangeCalendar'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
 import * as S from './CalendarModal.styles'
+import { useTranslation } from 'react-i18next'
 
 export const CalendarModal = () => {
   const { activeOverlay, overlayProps, closeOverlay } = useOverlayContext()
+  const { t } = useTranslation()
 
   const isOpen = activeOverlay === 'calendar'
   if (!isOpen) return null
@@ -15,7 +17,8 @@ export const CalendarModal = () => {
       zIndexOverlay={1000}
       autoHeight={true}
     >
-      <BookingCalendar
+      <RangeCalendar
+        title={t('calendarModal.title')}
         onClose={closeOverlay}
         variant={'modal'}
         {...overlayProps}

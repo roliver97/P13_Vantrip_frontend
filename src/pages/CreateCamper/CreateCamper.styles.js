@@ -4,6 +4,7 @@ import {
   formFieldStyles,
   submitBtnStyles
 } from '../../styles/common/form.styles'
+import { device } from '../../styles/breakpoints'
 
 export const CreateCamperContainer = styled.div`
   display: flex;
@@ -28,8 +29,15 @@ export const PreviewsContainer = styled.div`
 `
 
 export const PreviewValuesWrapper = styled.div`
+  display: none;
+
+  ${device.desktop} {
+    display: flex;
+  }
+
   flex: 1;
-  display: flex;
+  min-width: 0;
+
   flex-direction: column;
   justify-content: space-between;
   background: rgba(0, 0, 0, 0.35);
@@ -41,17 +49,33 @@ export const PreviewValuesWrapper = styled.div`
 export const PreviewField = styled.div`
   display: flex;
   justify-content: space-between;
+  overflow: hidden;
+  gap: var(--space-s);
+
+  p {
+    flex-shrink: 0;
+  }
 
   span {
     font-weight: 600;
+    white-space: nowrap;
+    overflow-x: auto;
+    text-overflow: ellipsis;
+
+    &::-webkit-scrollbar {
+      height: 3px;
+    }
   }
 `
 
 export const ImageSliderWrapper = styled.div`
+  ${device.desktop} {
+    max-width: 600px;
+  }
   position: relative;
   align-self: center;
   width: 100%;
-  max-width: 600px;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-m);
@@ -146,4 +170,14 @@ export const ImagesFakeInput = styled.button`
 
 export const SubmitBtn = styled.button`
   ${submitBtnStyles}
+`
+
+export const SeasonsList = styled.div`
+  display: flex;
+  gap: var(--space-s);
+  font-weight: 600;
+
+  p {
+    color: var(--vantrip-dark);
+  }
 `

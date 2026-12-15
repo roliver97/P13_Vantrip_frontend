@@ -6,6 +6,7 @@ export const BaseModal = ({
   title,
   zIndex,
   autoHeight = false,
+  fullWidth = false,
   className,
   children
 }) => {
@@ -15,6 +16,7 @@ export const BaseModal = ({
       $zIndex={zIndex}
       $isOpen={isOpen}
       $autoHeight={autoHeight}
+      $fullWidth={fullWidth}
     >
       <S.CloseButton data-img-modal-close onClick={onClose}>
         X

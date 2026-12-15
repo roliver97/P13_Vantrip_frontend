@@ -19,7 +19,7 @@ export const ModalContainer = styled.div`
 
   ${device.tablet} {
     padding: var(--space-xl);
-    max-width: 500px;
+    max-width: ${({ $fullWidth }) => ($fullWidth ? 'auto' : '500px')};
   }
 
   transform: ${({ $isOpen }) => ($isOpen ? 'scale(1)' : 'scale(0.95)')};

@@ -1,17 +1,19 @@
 import { useTranslation } from 'react-i18next'
-import { useEffect, useState } from 'react'
-import * as S from './BookingCalendar.styles'
+import { useEffect, useMemo, useState } from 'react'
+import * as S from './RangeCalendar.styles'
 import { DateRange } from 'react-date-range'
-import { DefaultButton } from '../../common/DefaultButton/DefaultButton'
+import { DefaultButton } from '../DefaultButton/DefaultButton'
 import 'react-date-range/dist/styles.css'
 import 'react-date-range/dist/theme/default.css'
 
-export const BookingCalendar = ({
+export const RangeCalendar = ({
   initialDates,
   onConfirm,
   onClose,
   variant,
-  disabledDates = []
+  disabledDates = [],
+  title,
+  maxDate = null
 }) => {
   const [selectionRange, setSelectionRange] = useState({
     startDate: initialDates?.startDate
@@ -32,6 +34,14 @@ export const BookingCalendar = ({
   }, [])
 
   const { t } = useTranslation()
+
+  const calendarTitle =
+    title === null ? null : title || t('rangeCalendar.title')
+  const maxDateAvailable = useMemo(
+    () =>
+      maxDate ?? new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+    [maxDate]
+  )
 
   const handleSelection = (ranges) => {
     const { startDate, endDate } = ranges.selection
@@ -59,12 +69,12 @@ export const BookingCalendar = ({
     })
 
     onConfirm?.(null, null)
-    onClose?.()
+    if (variant !== 'modal') onClose?.()
   }
 
   return (
     <S.CalendarContentWrapper>
-      <S.CalendarSubtitle>{t('calendarModal.subtitle')}</S.CalendarSubtitle>
+      <S.CalendarTitle>{calendarTitle}</S.CalendarTitle>
 
       <DateRange
         editableDateInputs={true}
@@ -72,28 +82,28 @@ export const BookingCalendar = ({
         moveRangeOnFirstSelection={false}
         ranges={[selectionRange]}
         rangeColors={['#2b4c3f']}
-        months={isDesktop && 2}
+        months={isDesktop ? 2 : 1}
         direction={isDesktop ? 'horizontal' : 'vertical'}
         minDate={new Date()}
-        maxDate={new Date(new Date().setFullYear(new Date().getFullYear() + 1))}
+        maxDate={maxDateAvailable}
         disabledDates={disabledDates}
       />
       <S.ClearButton
         type='button'
         variant='clear'
-        $variant={variant === 'modal' && 'modal'}
+        $variant={variant}
         onClick={(e) => handleClear(e)}
       >
-        {t('calendarModal.clearBtn')}
+        {t('rangeCalendar.clearBtn')}
       </S.ClearButton>
 
       {variant === 'modal' && (
         <S.ButtonsContainer>
           <DefaultButton type='button' variant='cancel' onClick={onClose}>
-            {t('calendarModal.cancelBtn')}
+            {t('rangeCalendar.cancelBtn')}
           </DefaultButton>
           <DefaultButton type='button' onClick={handleConfirm}>
-            {t('calendarModal.applyBtn')}
+            {t('rangeCalendar.applyBtn')}
           </DefaultButton>
         </S.ButtonsContainer>
       )}

@@ -14,6 +14,9 @@
     "instructions": "Cómo funciona",
     "about": "Sobre nosotros"
   },
+  "calendarModal": {
+    "title": "Selecciona las fechas de tu viaje"
+  },
   "langModal": {
     "title": "Ajustes de idioma y moneda",
     "subtitle": "Selecciona tu idioma y moneda preferidos",
@@ -46,6 +49,22 @@
     "settings": "Configuración de cuenta",
     "create": "Publica tu camper"
   },
+  "seasonalModal": {
+    "texts": {
+      "title": "Configuración de precios de temporada",
+      "noDatesSelected": "Sin fechas seleccionadas",
+      "addedSeasonsTitle": "Temporadas añadidas",
+      "emptySeasons": "Tu lista de temporadas está vacía",
+      "perDaySufix": "/ día"
+    },
+    "labels": {
+      "seasonName": "Nombre de la temporada",
+      "range": "Período de la temporada",
+      "price": "Precio diario según la temporada"
+    },
+    "placeholders": { "seasonName": "ej. Temporada de verano" },
+    "buttons": { "addSeason": "Añadir temporada" }
+  },
   "hero": {
     "title1": "Encuentra la",
     "title2": "que mejor se adapte a tu"
@@ -57,9 +76,8 @@
     "btnSpanFrom": "Desde",
     "btnSpanTo": "Hasta"
   },
-  "calendarModal": {
-    "title": "Calendario",
-    "subtitle": "Selecciona las fechas de tu viaje",
+  "rangeCalendar": {
+    "title": "Selecciona tus fechas",
     "clearBtn": "Borrar fechas",
     "cancelBtn": "Cancelar",
     "applyBtn": "Aplicar fechas"
@@ -87,6 +105,7 @@
     "title": "Reserva Tu Camper",
     "nav": { "dates": "FECHAS", "details": "DATOS", "summary": "RESUMEN" },
     "calendarStep": {
+      "title": "Selecciona las fechas de tu viaje",
       "chooseBtn": "ELIGE TUS FECHAS",
       "applyBtn": "APLICAR",
       "nextBtn": "SIGUIENTE",
@@ -184,7 +203,7 @@
     }
   },
   "createCamper": {
-    "title": "Publica tu camper",
+    "title": "Crea tu anuncio",
     "form": {
       "labels": {
         "title": "Título del anuncio",
@@ -203,6 +222,7 @@
         "dynamicModifyPrefix": "Modificar",
         "CTA": " tarifas de temporada"
       },
+      "seasonalPricingsListLabel": "Temporadas añadidas",
       "fakeInputBtn": {
         "empty": "Selecciona tus archivos",
         "some": "Selecciona más archivos",
@@ -213,8 +233,5 @@
         "loading": "Publicando..."
       }
     }
-  },
-  "seasonalModal": {
-    "title": "Configuración de precios de temporada"
   }
 }

@@ -15,9 +15,8 @@ const INITIAL_FORM = {
   modelName: '',
   defaultPricePerDay: '',
   capacity: '',
-  description: '',
   location: '',
-  province: ''
+  description: ''
 }
 
 const MAX_IMAGES = 8
@@ -37,6 +36,17 @@ export const CreateCamper = () => {
   const [previewImagesUrls, setPreviewImagesUrls] = useState([])
 
   const imagesInputRef = useRef(null)
+
+  const getInputProps = (inputKey) => {
+    switch (inputKey) {
+      case 'defaultPricePerDay':
+        return { type: 'number', min: 1 }
+      case 'capacity':
+        return { type: 'number', min: 1 }
+      default:
+        return { type: 'text' }
+    }
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -189,89 +199,55 @@ export const CreateCamper = () => {
 
         <S.InputsContainer>
           <S.Title>{t('createCamper.title')}</S.Title>
-          <S.FormField>
-            <label htmlFor='title'>{t('createCamper.form.labels.title')}</label>
-            <input
-              id='title'
-              name='title'
-              type='text'
-              value={formData.title}
-              onChange={handleChange}
-              required
-            />
-          </S.FormField>
-
-          <S.FormField>
-            <label htmlFor='brand'>{t('createCamper.form.labels.brand')}</label>
-            <input
-              id='brand'
-              name='brand'
-              type='text'
-              value={formData.brand}
-              onChange={handleChange}
-              required
-            />
-          </S.FormField>
-
-          <S.FormField>
-            <label htmlFor='modelName'>
-              {t('createCamper.form.labels.modelName')}
-            </label>
-            <input
-              id='modelName'
-              name='modelName'
-              type='text'
-              value={formData.modelName}
-              onChange={handleChange}
-              required
-            />
-          </S.FormField>
-
-          <S.FormField>
-            <label htmlFor='location'>
-              {t('createCamper.form.labels.location')}
-            </label>
-            <input
-              id='location'
-              name='location'
-              type='text'
-              value={formData.location}
-              onChange={handleChange}
-              required
-            />
-          </S.FormField>
-
-          <S.FormField>
-            <label htmlFor='capacity'>
-              {t('createCamper.form.labels.capacity')}
-            </label>
-            <input
-              id='capacity'
-              name='capacity'
-              type='number'
-              value={formData.capacity}
-              onChange={handleChange}
-              required
-            />
-          </S.FormField>
-
-          <S.FormField>
-            <label htmlFor='defaultPricePerDay'>
-              {t('createCamper.form.labels.defaultPricePerDay')}
-            </label>
-            <input
-              id='defaultPricePerDay'
-              name='defaultPricePerDay'
-              type='number'
-              min='1'
-              value={formData.defaultPricePerDay}
-              onChange={handleChange}
-              required
-            />
-          </S.FormField>
+          {Object.entries(formData).map(([key, value]) => {
+            return (
+              <S.FormField key={key}>
+                <label htmlFor={key}>
+                  {t(`createCamper.form.labels.${key}`)}
+                </label>
+                {key === 'description' ? (
+                  <textarea
+                    id={key}
+                    name={key}
+                    value={value}
+                    onChange={handleChange}
+                    required
+                    rows={4}
+                    maxLength={700}
+                  />
+                ) : (
+                  <input
+                    id={key}
+                    name={key}
+                    value={value}
+                    onChange={handleChange}
+                    required
+                    {...getInputProps(key)}
+                  />
+                )}
+              </S.FormField>
+            )
+          })}
 
           <S.FormField>
             <label>{t('createCamper.form.labels.seasonalPricings')}</label>
+
+            {seasonalPricing.length > 0 && (
+              <S.SeasonsList>
+                <p>
+                  {t('createCamper.form.seasonalPricingsListLabel')} (
+                  {seasonalPricing.length}):
+                </p>
+                <span>
+                  {[
+                    ...new Set(
+                      seasonalPricing.map((season) => season.seasonName)
+                    )
+                  ].join(', ')}
+                </span>
+              </S.SeasonsList>
+            )}
+
             <S.SeasonalPricingsBtn
               type='button'
               onClick={() =>

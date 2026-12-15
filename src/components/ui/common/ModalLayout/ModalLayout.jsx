@@ -9,6 +9,7 @@ export const ModalLayout = ({
   zIndexOverlay = 100,
   placement = 'x-center y-center',
   autoHeight = false,
+  fullWidth = false,
   className,
   children
 }) => {
@@ -26,6 +27,7 @@ export const ModalLayout = ({
         title={title}
         zIndex={zIndexOverlay}
         autoHeight={autoHeight}
+        fullWidth={fullWidth}
         onClose={onClose}
       >
         {children}

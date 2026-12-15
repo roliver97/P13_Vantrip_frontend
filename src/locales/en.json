@@ -14,6 +14,9 @@
     "instructions": "How It Works",
     "about": "About"
   },
+  "calendarModal": {
+    "title": "Select the dates of your travel"
+  },
   "langModal": {
     "title": "Language and currency settings",
     "subtitle": "Select your preferred language and currency",
@@ -46,6 +49,22 @@
     "settings": "Account Settings",
     "create": "Post your camper"
   },
+  "seasonalModal": {
+    "texts": {
+      "title": "Seasonal princing configuration",
+      "noDatesSelected": "No dates selected",
+      "addedSeasonsTitle": "Added seasons",
+      "emptySeasons": "Your list of seasons is empty",
+      "perDaySufix": "/ day"
+    },
+    "labels": {
+      "seasonName": "Season name",
+      "range": "Season range",
+      "price": "Seasonal price per day"
+    },
+    "placeholders": { "seasonName": "e.g. Summer season" },
+    "buttons": { "addSeason": "Add season" }
+  },
   "hero": {
     "title1": "Find the",
     "title2": "that best suits your"
@@ -57,9 +76,8 @@
     "btnSpanFrom": "From",
     "btnSpanTo": "To"
   },
-  "calendarModal": {
-    "title": "Calendar",
-    "subtitle": "Select your travel dates",
+  "rangeCalendar": {
+    "title": "Select your dates",
     "clearBtn": "Clear dates",
     "cancelBtn": "Cancel",
     "applyBtn": "Apply Dates"
@@ -87,6 +105,7 @@
     "title": "Book Your Camper",
     "nav": { "dates": "DATES", "details": "DETAILS", "summary": "SUMMARY" },
     "calendarStep": {
+      "title": "Select the dates of your travel",
       "chooseBtn": "CHOOSE YOUR DATES",
       "applyBtn": "APPLY",
       "nextBtn": "NEXT",
@@ -183,7 +202,7 @@
     }
   },
   "createCamper": {
-    "title": "Publish your camper",
+    "title": "Create your ad",
     "form": {
       "labels": {
         "title": "Ad title",
@@ -192,7 +211,7 @@
         "location": "Location",
         "province": "Province",
         "capacity": "Capacity",
-        "description": "Ad description",
+        "description": "Description",
         "defaultPricePerDay": "Base price per day (€)",
         "seasonalPricings": "Seasonal pricing (optional)",
         "images": "Camper photos (1 to 8 images)"
@@ -202,6 +221,7 @@
         "dynamicModifyPrefix": "Modify",
         "CTA": " seasonal rates"
       },
+      "seasonalPricingsListLabel": "Added seasons",
       "fakeInputBtn": {
         "empty": "Select your files",
         "some": "Select more files",
@@ -212,8 +232,5 @@
         "loading": "Publishing..."
       }
     }
-  },
-  "seasonalModal": {
-    "title": "Seasonal princing configuration"
   }
 }

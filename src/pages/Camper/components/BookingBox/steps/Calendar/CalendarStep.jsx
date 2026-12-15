@@ -1,4 +1,4 @@
-import { BookingCalendar } from '../../../../../../components/ui/bookings/BookingCalendar/BookingCalendar'
+import { RangeCalendar } from '../../../../../../components/ui/common/RangeCalendar/RangeCalendar'
 import * as StyledSteps from '../Steps.styles'
 import { useEffect, useState } from 'react'
 import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
@@ -72,11 +72,12 @@ export const CalendarStep = ({ onNext }) => {
 
   return (
     <StyledSteps.BaseStepContainer>
-      <BookingCalendar
+      <RangeCalendar
+        title={t('bookingBox.calendarStep.title')}
         onConfirm={handleDateConfirm}
         initialDates={bookingDates}
         disabledDates={disabledDates}
-      ></BookingCalendar>
+      ></RangeCalendar>
 
       <DefaultButton
         type='button'
