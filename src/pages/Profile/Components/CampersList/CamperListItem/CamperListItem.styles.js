@@ -62,7 +62,7 @@ export const VanOptionsWrapper = styled.div`
   justify-content: center;
 
   &:hover {
-    background: color-mix(in srgb, var(--vantrip-white) 40%, transparent);
+    background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
     box-shadow: var(--vantrip-box-shadow-highlight);
     transform: scale(1.05);
   }

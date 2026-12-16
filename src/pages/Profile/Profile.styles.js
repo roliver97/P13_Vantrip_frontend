@@ -5,6 +5,6 @@ export const ContentContainer = styled.div`
   gap: var(--space-m);
   padding: var(--space-m);
   width: 100%;
-  max-height: calc(100svh - 72px);
+  max-height: calc(100svh - 62px);
   flex: 1;
 `
