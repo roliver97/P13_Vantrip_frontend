@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CamperContext } from './CamperContext'
+import { useAuthContext } from '../../../hooks/useAuthContext'
 
 export const CamperProvider = ({ camper, initialFilters, children }) => {
   const initialBookingData = {
@@ -12,10 +13,16 @@ export const CamperProvider = ({ camper, initialFilters, children }) => {
       phone: ''
     }
   }
+
+  const { user } = useAuthContext()
+
   const [currentStep, setCurrentStep] = useState(1)
   const [maxStepReached, setMaxStepReached] = useState(1)
   const [bookingData, setBookingData] = useState(initialBookingData)
   const [isBookingCompleted, setIsBookingCompleted] = useState(false)
+
+  const ownerId = camper?.owner?._id || camper?.owner
+  const isOwnCamper = Boolean(user?._id && ownerId && user._id === ownerId)
 
   const updateBookingData = (partialData) => {
     setBookingData((prev) => ({
@@ -43,6 +50,7 @@ export const CamperProvider = ({ camper, initialFilters, children }) => {
     <CamperContext.Provider
       value={{
         camper,
+        isOwnCamper,
         initialFilters,
         currentStep,
         maxStepReached,

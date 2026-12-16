@@ -4,10 +4,11 @@ import { calculateVanPricing } from '../../../../utils/priceCalculations'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../hooks/useCamperContext'
 import { FavoriteButton } from '../../../../components/ui/common/FavoriteButton/FavoriteButton'
+import editIcon from '../../../../assets/icons/edit-icon.svg'
 
 export const CamperDetails = () => {
   const { t } = useTranslation()
-  const { camper, bookingData } = useCamperContext()
+  const { camper, bookingData, isOwnCamper } = useCamperContext()
   const defaultImgErrorSrc = './src/assets/images/default_van_error_1.jpg'
 
   if (!camper) return null
@@ -25,11 +26,19 @@ export const CamperDetails = () => {
 
   return (
     <S.DetailContainer>
-      <S.OwnerLink to={`/users/${camper.owner._id}`}>
-        <S.OwnerAvatar src={camper.owner.avatar} alt='' />
-      </S.OwnerLink>
-      <FavoriteButton camperId={camper._id} />
-      <ImageSlider images={images} variant={'detail'}></ImageSlider>
+      <S.DetailsHeader>
+        <S.DetailsLink to={`/users/${camper.owner._id}`}>
+          <S.OwnerAvatar src={camper.owner.avatar} alt='' />
+        </S.DetailsLink>
+        <FavoriteButton camperId={camper._id} />
+        {isOwnCamper && (
+          <S.DetailsLink $variant='edit' to={`/edit/${camper._id}`}>
+            <S.EditIcon src={editIcon} alt='Edit camper icon link' />
+          </S.DetailsLink>
+        )}
+        <ImageSlider images={images} variant={'detail'}></ImageSlider>
+      </S.DetailsHeader>
+
       <S.DetailInfo>
         <S.InfoWrapper $variant={'title'}>
           <h2>{camper.title}</h2>

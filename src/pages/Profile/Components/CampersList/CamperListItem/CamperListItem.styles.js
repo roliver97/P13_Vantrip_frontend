@@ -54,22 +54,32 @@ export const VanTitle = styled.h4`
   font-weight: 500;
 `
 
-export const VanOwnerWrapper = styled.div`
-  background: green;
+export const VanOptionsWrapper = styled.div`
   width: 50px;
+  background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
   transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
 
   &:hover {
+    background: color-mix(in srgb, var(--vantrip-white) 40%, transparent);
     box-shadow: var(--vantrip-box-shadow-highlight);
     transform: scale(1.05);
   }
 `
 
-export const VanOwnerLink = styled(Link)``
-
 export const VanOwnerAvatar = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+`
+
+export const VanInternalLink = styled(Link)``
+
+export const VanOptionsIcon = styled.img`
+  width: 30px;
+  height: 100%;
+  object-fit: contain;
   object-position: center;
 `

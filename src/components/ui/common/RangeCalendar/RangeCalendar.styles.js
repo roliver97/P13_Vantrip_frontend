@@ -7,6 +7,17 @@ export const CalendarContentWrapper = styled(FlexContainer)`
   gap: var(--space-m);
   flex: 1;
 
+  ${({ $disabled }) =>
+    $disabled &&
+    `
+    opacity: 0.7;
+    cursor:not-allowed;
+    
+    .rdrCalendarWrapper {
+      pointer-events: none;
+    }
+  `}
+
   .rdrCalendarWrapper {
     flex: 1;
     border-radius: var(--radius-m);

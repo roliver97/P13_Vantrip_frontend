@@ -5,6 +5,7 @@ import {
   submitBtnStyles
 } from '../../styles/common/form.styles'
 import { device } from '../../styles/breakpoints'
+import { DefaultButton } from '../../components/ui/common/DefaultButton/DefaultButton'
 
 export const CreateCamperContainer = styled.div`
   display: flex;
@@ -171,6 +172,8 @@ export const ImagesFakeInput = styled.button`
 export const SubmitBtn = styled.button`
   ${submitBtnStyles}
 `
+
+export const DeleteBtn = styled(DefaultButton)``
 
 export const SeasonsList = styled.div`
   display: flex;

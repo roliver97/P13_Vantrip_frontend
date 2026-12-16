@@ -102,14 +102,15 @@
     "totalPrice": "TOTAL"
   },
   "bookingBox": {
-    "title": "Reserva Tu Camper",
+    "title": "Reservar Camper",
     "nav": { "dates": "FECHAS", "details": "DATOS", "summary": "RESUMEN" },
     "calendarStep": {
       "title": "Selecciona las fechas de tu viaje",
       "chooseBtn": "ELIGE TUS FECHAS",
       "applyBtn": "APLICAR",
       "nextBtn": "SIGUIENTE",
-      "changesBtn": "APLICAR CAMBIOS"
+      "changesBtn": "APLICAR CAMBIOS",
+      "ownCamperErrorBtn": "NO PUEDES RESERVAR TU PROPIA CAMPER"
     },
     "detailsStep": {
       "title": "Rellena todos los campos",
@@ -165,7 +166,7 @@
         "emptyList": "Todavía no hay campers disponibles en esta sección."
       },
       "favoriteCampers": {
-        "title": "Campers guardadas",
+        "title": "Tus campers favoritas",
         "emptyList": "Todavía no has marcado ninguna camper como favorita."
       }
     }
@@ -202,8 +203,11 @@
       }
     }
   },
-  "createCamper": {
-    "title": "Crea tu anuncio",
+  "camperEditor": {
+    "title": {
+      "create": "Crea tu anuncio",
+      "edit": "Editar camper"
+    },
     "form": {
       "labels": {
         "title": "Título del anuncio",
@@ -229,8 +233,16 @@
         "full": "Has alcanzado el límite de imagenes"
       },
       "submitBtn": {
-        "create": "Publicar camper",
-        "loading": "Publicando..."
+        "create": { "submit": "Publicar camper", "loading": "Publicando..." },
+        "edit": {
+          "submit": "Editar camper",
+          "changes": "Guardar cambios",
+          "loading": "Guardando..."
+        }
+      },
+      "deleteBtn": {
+        "delete": "Borrar camper",
+        "loading": "Eliminando..."
       }
     }
   }

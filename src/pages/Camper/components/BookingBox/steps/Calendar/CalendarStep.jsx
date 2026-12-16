@@ -12,8 +12,13 @@ import { Spinner } from '../../../../../../components/ui/common/Spinner/Spinner'
 
 export const CalendarStep = ({ onNext }) => {
   const { t } = useTranslation()
-  const { bookingData, updateBookingData, maxStepReached, camper } =
-    useCamperContext()
+  const {
+    bookingData,
+    updateBookingData,
+    maxStepReached,
+    camper,
+    isOwnCamper
+  } = useCamperContext()
   const { data, error, loading, executeFetch } = useFetch(800)
 
   useEffect(() => {
@@ -77,6 +82,7 @@ export const CalendarStep = ({ onNext }) => {
         onConfirm={handleDateConfirm}
         initialDates={bookingDates}
         disabledDates={disabledDates}
+        isDisabled={isOwnCamper}
       ></RangeCalendar>
 
       <DefaultButton
@@ -84,13 +90,15 @@ export const CalendarStep = ({ onNext }) => {
         onClick={handleUpdateData}
         disabled={!isValidRange}
       >
-        {!isValidRange
-          ? t('bookingBox.calendarStep.chooseBtn')
-          : maxStepReached === 1
-            ? t('bookingBox.calendarStep.applyBtn')
-            : isSameRange
-              ? t('bookingBox.calendarStep.nextBtn')
-              : t('bookingBox.calendarStep.changesBtn')}
+        {isOwnCamper
+          ? t('bookingBox.calendarStep.ownCamperErrorBtn')
+          : !isValidRange
+            ? t('bookingBox.calendarStep.chooseBtn')
+            : maxStepReached === 1
+              ? t('bookingBox.calendarStep.applyBtn')
+              : isSameRange
+                ? t('bookingBox.calendarStep.nextBtn')
+                : t('bookingBox.calendarStep.changesBtn')}
       </DefaultButton>
     </StyledSteps.BaseStepContainer>
   )

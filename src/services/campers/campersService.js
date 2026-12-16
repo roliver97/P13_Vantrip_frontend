@@ -65,3 +65,70 @@ export const createCamperService = async (formData, token) => {
     throw error
   }
 }
+
+export const updateCamperService = async (id, formData, token) => {
+  try {
+    const response = await fetch(`${API_URL}/campers/${id}`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: formData
+    })
+
+    const data = await response.json()
+    if (!response.ok) {
+      throw new Error(data.message || 'Error updating camper')
+    }
+
+    return data.camper
+  } catch (error) {
+    console.error('Error in updateCamper service:', error.message)
+    throw error
+  }
+}
+
+export const deleteCamperService = async (id, token) => {
+  try {
+    const response = await fetch(`${API_URL}/campers/${id}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+
+    const data = await response.json()
+    if (!response.ok) {
+      throw new Error(data.message || 'Error deleting camper')
+    }
+
+    return data.camper
+  } catch (error) {
+    console.error('Error in deleteCamper service:', error.message)
+    throw error
+  }
+}
+
+export const deleteCamperImageService = async (id, imageUrl, token) => {
+  try {
+    const response = await fetch(`${API_URL}/campers/${id}/images`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ imageUrl })
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Error deleting image')
+    }
+
+    return data
+  } catch (error) {
+    console.error('Error in deleteCamperImage service:', error)
+    throw error
+  }
+}

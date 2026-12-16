@@ -1,0 +1,424 @@
+import { useNavigate, useParams } from 'react-router-dom'
+import { useFetch } from '../../hooks/useFetch'
+import { useTranslation } from 'react-i18next'
+import { ErrorModal } from '../../components/ui/common/ErrorModal/ErrorModal'
+import { useOverlayContext } from '../../hooks/useOverlayContext'
+import * as S from './CamperEditor.styles'
+import { useEffect, useRef, useState } from 'react'
+import {
+  createCamperService,
+  deleteCamperImageService,
+  deleteCamperService,
+  getCamper,
+  updateCamperService
+} from '../../services/campers/campersService'
+import { useAuthContext } from '../../hooks/useAuthContext'
+import { ImageSlider } from '../../components/ui/common/ImageSlider/ImageSlider'
+import { Spinner } from '../../components/ui/common/Spinner/Spinner'
+
+import binIcon from '../../assets/icons/bin-icon.svg'
+import defaultVanImg from '../../assets/images/default_van_error_1.jpg'
+
+const INITIAL_FORM = {
+  title: '',
+  brand: '',
+  modelName: '',
+  defaultPricePerDay: '',
+  capacity: '',
+  location: '',
+  description: ''
+}
+
+const MAX_IMAGES = 8
+
+export const CamperEditor = () => {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const {
+    loading: fetchLoadingPOSTOrPUT,
+    error: fetchErrorPOSTOrPUT,
+    executeFetch: fetchExecutePOSTOrPUT,
+    setError: fetchSetErrorPOSTOrPUT
+  } = useFetch(800, false)
+  const {
+    loading: fetchLoadingGET,
+    error: fetchErrorGET,
+    executeFetch: fetchExecuteGET
+  } = useFetch(800, false)
+  const {
+    loading: fetchLoadingDELETE,
+    error: fetchErrorDELETE,
+    executeFetch: fetchExecuteDELETE,
+    setError: fetchSetErrorDELETE
+  } = useFetch(800, false)
+
+  const { openSeasonalPricingsModal } = useOverlayContext()
+  const { user, token } = useAuthContext()
+
+  const [formData, setFormData] = useState(INITIAL_FORM)
+  const [seasonalPricing, setSeasonalPricing] = useState([])
+
+  const [images, setImages] = useState([])
+  const [currentImgIndex, setCurrentImgIndex] = useState(0)
+  const [previewImagesUrls, setPreviewImagesUrls] = useState([])
+
+  const imagesInputRef = useRef(null)
+
+  const { id } = useParams()
+  const isEditMode = Boolean(id)
+
+  useEffect(() => {
+    if (!isEditMode) return
+
+    const loadCamperData = async () => {
+      const response = await fetchExecuteGET(() => getCamper(id))
+      const camper = response?.camper ?? response
+      if (!camper) return
+
+      setFormData({
+        title: camper.title || '',
+        brand: camper.brand || '',
+        modelName: camper.modelName || '',
+        defaultPricePerDay: camper.defaultPricePerDay || '',
+        capacity: camper.capacity || '',
+        location: camper.location || '',
+        description: camper.description || ''
+      })
+
+      setSeasonalPricing(camper.seasonalPricing || [])
+      setPreviewImagesUrls(camper.images || [])
+    }
+
+    loadCamperData()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, isEditMode])
+
+  const getInputProps = (inputKey) => {
+    switch (inputKey) {
+      case 'defaultPricePerDay':
+        return { type: 'number', min: 1 }
+      case 'capacity':
+        return { type: 'number', min: 1 }
+      default:
+        return { type: 'text' }
+    }
+  }
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleImagesChange = (e) => {
+    const selectedFiles = Array.from(e.target.files || [])
+    if (selectedFiles.length === 0) return
+
+    const existingUrls = previewImagesUrls.filter((u) => !u.startsWith('blob:'))
+    const availableSlots = MAX_IMAGES - existingUrls.length - images.length
+    if (availableSlots <= 0) return
+
+    const filesToAdd = selectedFiles.slice(0, availableSlots)
+    const updatedImages = [...images, ...filesToAdd]
+    const newBlobUrls = updatedImages.map((file) => URL.createObjectURL(file))
+
+    setImages(updatedImages)
+    setPreviewImagesUrls([...existingUrls, ...newBlobUrls])
+
+    e.target.value = ''
+  }
+
+  const handleDeleteImage = async () => {
+    if (previewImagesUrls.length === 0) return
+
+    const urlToDelete = previewImagesUrls[currentImgIndex]
+    const isLocalBlob = urlToDelete?.startsWith('blob:')
+
+    if (!isEditMode || isLocalBlob) {
+      if (isLocalBlob) {
+        URL.revokeObjectURL(urlToDelete)
+      }
+
+      const updatedUrls = previewImagesUrls.filter(
+        (_, index) => index !== currentImgIndex
+      )
+      setPreviewImagesUrls(updatedUrls)
+
+      if (isLocalBlob) {
+        const blobIndex =
+          previewImagesUrls
+            .slice(0, currentImgIndex + 1)
+            .filter((u) => u.startsWith('blob:')).length - 1
+
+        if (blobIndex >= 0) {
+          setImages((prev) => prev.filter((_, idx) => idx !== blobIndex))
+        }
+      }
+
+      setCurrentImgIndex((prev) =>
+        prev >= updatedUrls.length ? Math.max(0, updatedUrls.length - 1) : prev
+      )
+      return
+    }
+
+    const deleted = await fetchExecuteDELETE(() =>
+      deleteCamperImageService(id, urlToDelete, token)
+    )
+    if (deleted) {
+      const updatedUrls = previewImagesUrls.filter(
+        (_, index) => index !== currentImgIndex
+      )
+      setPreviewImagesUrls(updatedUrls)
+      setCurrentImgIndex((prev) =>
+        prev >= updatedUrls.length ? Math.max(0, updatedUrls.length - 1) : prev
+      )
+    }
+  }
+
+  const handleImagesClick = () => {
+    imagesInputRef.current?.click()
+  }
+
+  const handleAddSeason = (newSeason) => {
+    setSeasonalPricing((prev) => [
+      ...prev,
+      {
+        seasonName: newSeason.seasonName.trim(),
+        startDate: newSeason.startDate,
+        endDate: newSeason.endDate,
+        seasonalPricePerDay: Number(newSeason.seasonalPricePerDay)
+      }
+    ])
+  }
+
+  const handleRemoveSeason = (indexToRemove) => {
+    setSeasonalPricing((prev) =>
+      prev.filter((_, index) => index !== indexToRemove)
+    )
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    fetchSetErrorPOSTOrPUT(null)
+
+    const payload = new FormData()
+    Object.entries(formData).forEach(([key, value]) => {
+      payload.append(key, typeof value === 'string' ? value.trim() : value)
+    })
+
+    if (seasonalPricing.length > 0) {
+      payload.append('seasonalPricing', JSON.stringify(seasonalPricing))
+    }
+
+    images.forEach((file) => {
+      payload.append('images', file)
+    })
+
+    const result = await fetchExecutePOSTOrPUT(() =>
+      isEditMode
+        ? updateCamperService(id, payload, token)
+        : createCamperService(payload, token)
+    )
+
+    if (result) {
+      const camperId =
+        id || result?._id || result?.camper?._id || result?.data?._id
+      navigate(camperId ? `/campers/${camperId}` : '/')
+    }
+  }
+
+  const handleDeleteCamper = async (e) => {
+    e.preventDefault()
+    const deleted = await fetchExecuteDELETE(() =>
+      deleteCamperService(id, token)
+    )
+    if (deleted) {
+      navigate(user ? `/profile/${user._id}` : '/')
+    }
+  }
+
+  if (fetchLoadingGET) return <Spinner />
+  if (fetchErrorGET || fetchErrorDELETE) {
+    return (
+      <ErrorModal
+        message={fetchErrorGET || fetchErrorDELETE}
+        onRetry={() =>
+          fetchErrorGET
+            ? fetchExecuteGET(() => getCamper(id))
+            : fetchSetErrorDELETE(null)
+        }
+      />
+    )
+  }
+
+  return (
+    <S.CreateCamperContainer>
+      <S.CreateCamperForm onSubmit={handleSubmit}>
+        <S.PreviewsContainer>
+          <S.ImageSliderWrapper>
+            <ImageSlider
+              style={{ position: 'relative' }}
+              images={
+                previewImagesUrls.length > 0
+                  ? previewImagesUrls
+                  : [defaultVanImg]
+              }
+              externalCurrentIndex={currentImgIndex}
+              onIndexChange={setCurrentImgIndex}
+            />
+            <S.ImagesOptionsWrapper>
+              {previewImagesUrls.length > 0 && (
+                <S.DeleteImageBtn type='button' onClick={handleDeleteImage}>
+                  <img src={binIcon} alt='Delete image icon' />
+                </S.DeleteImageBtn>
+              )}
+              <p>{previewImagesUrls.length}/8</p>
+            </S.ImagesOptionsWrapper>
+            <S.FormField>
+              <label htmlFor='images'>
+                {t('camperEditor.form.labels.images')}
+              </label>
+              <input
+                ref={imagesInputRef}
+                id='images'
+                name='images'
+                type='file'
+                accept='.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'
+                multiple
+                onChange={handleImagesChange}
+                style={{ display: 'none' }}
+              />
+              <S.FakeInputWrapper>
+                <S.ImagesFakeInput
+                  type='button'
+                  onClick={handleImagesClick}
+                  disabled={previewImagesUrls.length === 8}
+                  $disabled={previewImagesUrls.length === 8}
+                >
+                  {previewImagesUrls.length === 8
+                    ? t('camperEditor.form.fakeInputBtn.full')
+                    : previewImagesUrls.length > 0
+                      ? t('camperEditor.form.fakeInputBtn.some')
+                      : t('camperEditor.form.fakeInputBtn.empty')}
+                </S.ImagesFakeInput>
+                <p>{previewImagesUrls.length}/8</p>
+              </S.FakeInputWrapper>
+            </S.FormField>
+          </S.ImageSliderWrapper>
+          <S.PreviewValuesWrapper>
+            {Object.entries(formData).map(([key, value]) => (
+              <S.PreviewField key={key}>
+                <p>{t(`camperEditor.form.labels.${key}`)}</p>
+                <span>{value || '—'}</span>
+              </S.PreviewField>
+            ))}
+          </S.PreviewValuesWrapper>
+        </S.PreviewsContainer>
+
+        <S.InputsContainer>
+          <S.Title>
+            {isEditMode
+              ? t('camperEditor.title.edit')
+              : t('camperEditor.title.create')}
+          </S.Title>
+          {Object.entries(formData).map(([key, value]) => {
+            return (
+              <S.FormField key={key}>
+                <label htmlFor={key}>
+                  {t(`camperEditor.form.labels.${key}`)}
+                </label>
+                {key === 'description' ? (
+                  <textarea
+                    id={key}
+                    name={key}
+                    value={value}
+                    onChange={handleChange}
+                    required
+                    rows={4}
+                    maxLength={700}
+                  />
+                ) : (
+                  <input
+                    id={key}
+                    name={key}
+                    value={value}
+                    onChange={handleChange}
+                    required
+                    {...getInputProps(key)}
+                  />
+                )}
+              </S.FormField>
+            )
+          })}
+
+          <S.FormField>
+            <label>{t('camperEditor.form.labels.seasonalPricings')}</label>
+
+            {seasonalPricing.length > 0 && (
+              <S.SeasonsList>
+                <p>
+                  {t('camperEditor.form.seasonalPricingsListLabel')} (
+                  {seasonalPricing.length}):
+                </p>
+                <span>
+                  {[
+                    ...new Set(
+                      seasonalPricing.map((season) => season.seasonName)
+                    )
+                  ].join(', ')}
+                </span>
+              </S.SeasonsList>
+            )}
+
+            <S.SeasonalPricingsBtn
+              type='button'
+              onClick={() =>
+                openSeasonalPricingsModal({
+                  seasonalPricing,
+                  onAddSeason: handleAddSeason,
+                  onRemoveSeason: handleRemoveSeason
+                })
+              }
+            >
+              {seasonalPricing.length > 0
+                ? t('camperEditor.form.seasonalPricingsBtn.dynamicModifyPrefix')
+                : t('camperEditor.form.seasonalPricingsBtn.dynamicAddPrefix')}
+              {t('camperEditor.form.seasonalPricingsBtn.CTA')}
+            </S.SeasonalPricingsBtn>
+          </S.FormField>
+
+          {fetchErrorPOSTOrPUT ? (
+            <ErrorModal message={fetchErrorPOSTOrPUT} onRetry={handleSubmit} />
+          ) : (
+            <>
+              <S.SubmitBtn
+                type='submit'
+                disabled={fetchLoadingPOSTOrPUT || fetchLoadingDELETE}
+              >
+                {fetchLoadingPOSTOrPUT
+                  ? isEditMode
+                    ? t('camperEditor.form.submitBtn.edit.loading')
+                    : t('camperEditor.form.submitBtn.create.loading')
+                  : isEditMode
+                    ? t('camperEditor.form.submitBtn.edit.changes')
+                    : t('camperEditor.form.submitBtn.create.submit')}
+              </S.SubmitBtn>
+
+              {isEditMode && (
+                <S.DeleteBtn
+                  variant='cancel'
+                  type='button'
+                  onClick={handleDeleteCamper}
+                  disabled={fetchLoadingPOSTOrPUT || fetchLoadingDELETE}
+                >
+                  {fetchLoadingDELETE
+                    ? t('camperEditor.form.deleteBtn.loading')
+                    : t('camperEditor.form.deleteBtn.delete')}
+                </S.DeleteBtn>
+              )}
+            </>
+          )}
+        </S.InputsContainer>
+      </S.CreateCamperForm>
+    </S.CreateCamperContainer>
+  )
+}

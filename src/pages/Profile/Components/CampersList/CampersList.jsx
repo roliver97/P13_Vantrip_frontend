@@ -7,7 +7,13 @@ export const CampersList = ({ user, isOwnProfile }) => {
   const lang = localStorage.getItem('vantrip_lang')
 
   const postedCampersList = (user?.postedCampers || []).map((camper) => {
-    return <CamperListItem camper={camper} key={camper._id || camper.id} />
+    return (
+      <CamperListItem
+        camper={camper}
+        key={camper._id || camper.id}
+        isOwnProfile={isOwnProfile}
+      />
+    )
   })
 
   const favoritesCampersList = (user?.favorites || []).map((camper) => {

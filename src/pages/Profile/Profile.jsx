@@ -16,17 +16,18 @@ export const Profile = () => {
   const { data, loading, error, executeFetch } = useFetch()
 
   const isOwnProfile = Boolean(user?._id === id)
+  const fetchedUser = data?.user ?? data
 
   useEffect(() => {
-    if (isAuthLoading) return
-    if (!isOwnProfile) {
-      executeFetch(() => getUser(id))
-    }
+    if (isAuthLoading || !id) return
+    executeFetch(() => getUser(id))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, isOwnProfile, isAuthLoading])
+  }, [id, isAuthLoading])
 
-  if (!isOwnProfile && (loading || !data)) return <Spinner />
-  if (!isOwnProfile && error) {
+  const profileUser = fetchedUser || (isOwnProfile ? user : null)
+
+  if (loading) return <Spinner />
+  if (!profileUser && error) {
     return (
       <ErrorModal
         message={error}
@@ -35,7 +36,6 @@ export const Profile = () => {
     )
   }
 
-  const profileUser = isOwnProfile ? user : (data?.user ?? data)
   return (
     <PageContainer>
       <S.ContentContainer>

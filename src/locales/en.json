@@ -102,14 +102,15 @@
     "totalPrice": "TOTAL"
   },
   "bookingBox": {
-    "title": "Book Your Camper",
+    "title": "Book Camper",
     "nav": { "dates": "DATES", "details": "DETAILS", "summary": "SUMMARY" },
     "calendarStep": {
       "title": "Select the dates of your travel",
       "chooseBtn": "CHOOSE YOUR DATES",
       "applyBtn": "APPLY",
       "nextBtn": "NEXT",
-      "changesBtn": "APPLY CHANGES"
+      "changesBtn": "APPLY CHANGES",
+      "ownCamperErrorBtn": "YOU CANNOT BOOK YOUR OWN CAMPER"
     },
     "detailsStep": {
       "title": "Fill in all fields",
@@ -165,7 +166,7 @@
         "emptyList": "There are no campers available in this section yet."
       },
       "favoriteCampers": {
-        "title": "Saved campers",
+        "title": "Your favorite campers",
         "emptyList": "You have no favorite campers yet."
       }
     }
@@ -201,8 +202,11 @@
       }
     }
   },
-  "createCamper": {
-    "title": "Create your ad",
+  "camperEditor": {
+    "title": {
+      "create": "Create your ad",
+      "edit": "Edit camper"
+    },
     "form": {
       "labels": {
         "title": "Ad title",
@@ -228,8 +232,16 @@
         "full": "You have reached the image limit"
       },
       "submitBtn": {
-        "create": "Publish camper",
-        "loading": "Publishing..."
+        "create": { "submit": "Publish camper", "loading": "Publishing..." },
+        "edit": {
+          "submit": "Edit camper",
+          "changes": "Save changes",
+          "loading": "Saving..."
+        }
+      },
+      "deleteBtn": {
+        "delete": "Delete this camper",
+        "loading": "Deleting..."
       }
     }
   }

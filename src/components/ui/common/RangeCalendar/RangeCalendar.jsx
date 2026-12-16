@@ -13,7 +13,8 @@ export const RangeCalendar = ({
   variant,
   disabledDates = [],
   title,
-  maxDate = null
+  maxDate = null,
+  isDisabled = false
 }) => {
   const [selectionRange, setSelectionRange] = useState({
     startDate: initialDates?.startDate
@@ -44,6 +45,7 @@ export const RangeCalendar = ({
   )
 
   const handleSelection = (ranges) => {
+    if (isDisabled) return
     const { startDate, endDate } = ranges.selection
     setSelectionRange(ranges.selection)
     if (variant !== 'modal' && onConfirm) {
@@ -52,6 +54,7 @@ export const RangeCalendar = ({
   }
 
   const handleConfirm = () => {
+    if (isDisabled) return
     const { startDate, endDate } = selectionRange
     onConfirm(startDate, endDate)
     onClose()
@@ -60,6 +63,7 @@ export const RangeCalendar = ({
   const handleClear = (e) => {
     e.preventDefault()
     e.stopPropagation()
+    if (isDisabled) return
 
     const today = new Date()
     setSelectionRange({
@@ -73,11 +77,11 @@ export const RangeCalendar = ({
   }
 
   return (
-    <S.CalendarContentWrapper>
+    <S.CalendarContentWrapper $disabled={isDisabled}>
       <S.CalendarTitle>{calendarTitle}</S.CalendarTitle>
 
       <DateRange
-        editableDateInputs={true}
+        editableDateInputs={!isDisabled}
         onChange={handleSelection}
         moveRangeOnFirstSelection={false}
         ranges={[selectionRange]}
