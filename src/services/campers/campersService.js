@@ -102,7 +102,7 @@ export const deleteCamperService = async (id, token) => {
       throw new Error(data.message || 'Error deleting camper')
     }
 
-    return data.camper
+    return data
   } catch (error) {
     console.error('Error in deleteCamper service:', error.message)
     throw error

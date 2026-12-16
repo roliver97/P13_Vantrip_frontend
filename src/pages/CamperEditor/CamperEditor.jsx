@@ -15,9 +15,9 @@ import {
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { ImageSlider } from '../../components/ui/common/ImageSlider/ImageSlider'
 import { Spinner } from '../../components/ui/common/Spinner/Spinner'
-
 import binIcon from '../../assets/icons/bin-icon.svg'
 import defaultVanImg from '../../assets/images/default_van_error_1.jpg'
+import { LocationAutocompleteInput } from '../../components/ui/common/LocationAutocompleteInput/LocationAutocompleteInput'
 
 const INITIAL_FORM = {
   title: '',
@@ -56,6 +56,11 @@ export const CamperEditor = () => {
   const { user, token } = useAuthContext()
 
   const [formData, setFormData] = useState(INITIAL_FORM)
+  const [locationMeta, setLocationMeta] = useState({
+    cityName: '',
+    province: '',
+    coordinates: null
+  })
   const [seasonalPricing, setSeasonalPricing] = useState([])
 
   const [images, setImages] = useState([])
@@ -87,6 +92,11 @@ export const CamperEditor = () => {
 
       setSeasonalPricing(camper.seasonalPricing || [])
       setPreviewImagesUrls(camper.images || [])
+      setLocationMeta({
+        cityName: camper.location || '',
+        province: camper.province || '',
+        coordinates: camper.coordinates || null
+      })
     }
 
     loadCamperData()
@@ -196,13 +206,34 @@ export const CamperEditor = () => {
     )
   }
 
+  const handleLocationDataChange = ({
+    inputValue,
+    location,
+    province,
+    coordinates
+  }) => {
+    setFormData((prev) => ({ ...prev, location: inputValue }))
+    setLocationMeta({
+      cityName: location,
+      province: province || '',
+      coordinates
+    })
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     fetchSetErrorPOSTOrPUT(null)
 
     const payload = new FormData()
     Object.entries(formData).forEach(([key, value]) => {
-      payload.append(key, typeof value === 'string' ? value.trim() : value)
+      const valueToSend =
+        key === 'location'
+          ? (locationMeta.cityName || value || '').trim()
+          : typeof value === 'string'
+            ? value.trim()
+            : value
+
+      payload.append(key, valueToSend)
     })
 
     if (seasonalPricing.length > 0) {
@@ -212,6 +243,13 @@ export const CamperEditor = () => {
     images.forEach((file) => {
       payload.append('images', file)
     })
+
+    if (locationMeta.province) {
+      payload.append('province', locationMeta.province)
+    }
+    if (Array.isArray(locationMeta.coordinates)) {
+      payload.append('coordinates', JSON.stringify(locationMeta.coordinates))
+    }
 
     const result = await fetchExecutePOSTOrPUT(() =>
       isEditMode
@@ -231,8 +269,9 @@ export const CamperEditor = () => {
     const deleted = await fetchExecuteDELETE(() =>
       deleteCamperService(id, token)
     )
+
     if (deleted) {
-      navigate(user ? `/profile/${user._id}` : '/')
+      navigate(user ? `/users/${user._id}` : '/')
     }
   }
 
@@ -335,6 +374,14 @@ export const CamperEditor = () => {
                     required
                     rows={4}
                     maxLength={700}
+                  />
+                ) : key === 'location' ? (
+                  <LocationAutocompleteInput
+                    id={key}
+                    name={key}
+                    value={value}
+                    onLocationChange={handleLocationDataChange}
+                    required
                   />
                 ) : (
                   <input
