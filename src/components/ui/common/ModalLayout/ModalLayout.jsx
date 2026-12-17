@@ -6,7 +6,7 @@ export const ModalLayout = ({
   isOpen,
   onClose,
   title,
-  zIndexOverlay = 100,
+  zIndexOverlay = 1000,
   placement = 'x-center y-center',
   autoHeight = false,
   fullWidth = false,

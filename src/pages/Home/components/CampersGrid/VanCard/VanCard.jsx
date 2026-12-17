@@ -1,6 +1,6 @@
 import * as S from './VanCard.styles'
 import { calculateVanPricing } from '../../../../../utils/priceCalculations'
-import { ImageSlider } from '../../../../../components/ui/common/ImageSlider/ImageSlider'
+import { ItemsSlider } from '../../../../../components/ui/common/ItemsSlider/ItemsSlider'
 import { FavoriteButton } from '../../../../../components/ui/common/FavoriteButton/FavoriteButton'
 
 export const VanCardItem = ({ van, filters, t }) => {
@@ -29,7 +29,7 @@ export const VanCardItem = ({ van, filters, t }) => {
         to={`/campers/${van._id}`}
         state={{ filters }}
       >
-        <ImageSlider images={images} enableLightbox={false} />
+        <ItemsSlider items={images} enableLightboxForImages={false} />
         <S.VanInfo>
           <h2>{van.title}</h2>
           <p>

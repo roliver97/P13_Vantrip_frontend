@@ -13,7 +13,7 @@ import {
   updateCamperService
 } from '../../services/campers/campersService'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { ImageSlider } from '../../components/ui/common/ImageSlider/ImageSlider'
+import { ItemsSlider } from '../../components/ui/common/ItemsSlider/ItemsSlider'
 import { Spinner } from '../../components/ui/common/Spinner/Spinner'
 import binIcon from '../../assets/icons/bin-icon.svg'
 import defaultVanImg from '../../assets/images/default_van_error_1.jpg'
@@ -294,9 +294,9 @@ export const CamperEditor = () => {
       <S.CreateCamperForm onSubmit={handleSubmit}>
         <S.PreviewsContainer>
           <S.ImageSliderWrapper>
-            <ImageSlider
+            <ItemsSlider
               style={{ position: 'relative' }}
-              images={
+              items={
                 previewImagesUrls.length > 0
                   ? previewImagesUrls
                   : [defaultVanImg]

@@ -1,4 +1,4 @@
-import { ImageSlider } from '../../../../components/ui/common/ImageSlider/ImageSlider'
+import { ItemsSlider } from '../../../../components/ui/common/ItemsSlider/ItemsSlider'
 import * as S from './CamperDetails.styles'
 import { calculateVanPricing } from '../../../../utils/priceCalculations'
 import { useTranslation } from 'react-i18next'
@@ -36,7 +36,7 @@ export const CamperDetails = () => {
             <S.EditIcon src={editIcon} alt='Edit camper icon link' />
           </S.DetailsLink>
         )}
-        <ImageSlider images={images} variant={'detail'}></ImageSlider>
+        <ItemsSlider items={images} variant={'detail'}></ItemsSlider>
       </S.DetailsHeader>
 
       <S.DetailInfo>

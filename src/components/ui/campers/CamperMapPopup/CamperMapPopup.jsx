@@ -1,0 +1,68 @@
+import { Link } from 'react-router-dom'
+import { ItemsSlider } from '../../common/ItemsSlider/ItemsSlider'
+import defaultImageError from '../../../../assets/images/default_van_error_1.jpg'
+import * as S from './CamperMapPopup.styles'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+const CURRENCY_SYMBOLS = {
+  eur: '€',
+  usd: '$',
+  gbp: '£'
+}
+
+export const CamperMapPopup = ({ campers = [] }) => {
+  const [localIndex, setLocalIndex] = useState(0)
+  const { t } = useTranslation()
+
+  const currentCurrency = localStorage.getItem('vantrip_currency') || 'eur'
+  const currencySymbol = CURRENCY_SYMBOLS[currentCurrency] ?? '€'
+
+  const safeIndex = localIndex % campers.length
+  const currentCamper = campers[safeIndex]
+
+  if (!campers.length) return null
+
+  const handleUpdateLocalIndex = (index) => {
+    setLocalIndex(index)
+  }
+
+  return (
+    <div>
+      <S.IndexCount>
+        Camper {safeIndex + 1} / {campers.length}{' '}
+        {t('interactiveMap.camperMapPopup.indexCountPreposition')}{' '}
+        {currentCamper.location}
+      </S.IndexCount>
+
+      <ItemsSlider
+        items={campers}
+        itemsAreImages={false}
+        externalCurrentIndex={localIndex}
+        onIndexChange={handleUpdateLocalIndex}
+        renderItem={(camper) => {
+          const camperImages = camper.images?.length
+            ? camper.images
+            : [defaultImageError]
+
+          return (
+            <div>
+              <ItemsSlider items={camperImages} itemsAreImages={true} />
+              <S.InfoWrapper>
+                <h4>{camper.title}</h4>
+                <p>
+                  {camper.defaultPricePerDay}
+                  {currencySymbol}{' '}
+                  {t('interactiveMap.camperMapPopup.priceSuffix')}
+                </p>
+                <Link to={`/campers/${camper._id}`}>
+                  {t('interactiveMap.camperMapPopup.linkCTA')}
+                </Link>
+              </S.InfoWrapper>
+            </div>
+          )
+        }}
+      />
+    </div>
+  )
+}

@@ -65,6 +65,13 @@
     "placeholders": { "seasonName": "ej. Temporada de verano" },
     "buttons": { "addSeason": "Añadir temporada" }
   },
+  "interactiveMap": {
+    "camperMapPopup": {
+      "priceSuffix": "/ día",
+      "linkCTA": "Ver camper",
+      "indexCountPreposition": "en"
+    }
+  },
   "hero": {
     "title1": "Encuentra la",
     "title2": "que mejor se adapte a tu"

@@ -1,21 +1,19 @@
 import styled, { css } from 'styled-components'
 import { DefaultButton } from '../DefaultButton/DefaultButton'
 
-export const VanImagesWrapper = styled.div`
+export const ItemsWrapper = styled.div`
   display: flex;
   width: 100%;
-  aspect-ratio: 16 / 9;
   position: relative;
   align-items: center;
   overflow: hidden;
   box-shadow: var(--vantrip-box-shadow-lighter);
 
-  ${({ $variant }) => {
-    switch ($variant) {
-      case 'detail':
-        return css`
-          aspect-ratio: 16 / 10;
-        `
+  ${({ $variant, $isImages = true }) => {
+    if ($isImages) {
+      return css`
+        aspect-ratio: ${$variant === 'detail' ? '16 / 10' : '16 / 9'};
+      `
     }
   }}
 `
@@ -28,12 +26,22 @@ export const SliderTrack = styled.div`
   transform: translateX(${(props) => props.$translateIndex * -100}%);
 `
 
-export const VanImg = styled.div`
+export const ItemImage = styled.div`
   min-width: 100%;
   height: 100%;
+  width: 100%;
+  flex-shrink: 0;
   background-image: url(${(props) => props.$image});
   background-size: cover;
   background-position: center;
+`
+
+export const Item = styled.div`
+  min-width: 100%;
+  height: 100%;
+  width: 100%;
+  flex-shrink: 0;
+  padding:;
 `
 
 export const SliderButton = styled(DefaultButton)`

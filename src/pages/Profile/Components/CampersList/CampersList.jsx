@@ -1,12 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import * as S from './CampersList.styles'
 import { CamperListItem } from './CamperListItem/CamperListItem'
+import { InteractiveMap } from '../../../../components/ui/common/InteractiveMap/InteractiveMap'
+import { CamperMapPopup } from '../../../../components/ui/campers/CamperMapPopup/CamperMapPopup'
 
 export const CampersList = ({ user, isOwnProfile }) => {
   const { t } = useTranslation()
   const lang = localStorage.getItem('vantrip_lang')
 
-  const postedCampersList = (user?.postedCampers || []).map((camper) => {
+  const postedCampers = user?.postedCampers || []
+  const favoritesCampers = user?.favorites || []
+
+  const postedCampersList = postedCampers.map((camper) => {
     return (
       <CamperListItem
         camper={camper}
@@ -16,7 +21,7 @@ export const CampersList = ({ user, isOwnProfile }) => {
     )
   })
 
-  const favoritesCampersList = (user?.favorites || []).map((camper) => {
+  const favoritesCampersList = favoritesCampers.map((camper) => {
     return (
       <CamperListItem
         camper={camper}
@@ -49,6 +54,14 @@ export const CampersList = ({ user, isOwnProfile }) => {
             >
               {t('profile.campersList.postedCampers.emptyList')}
             </p>
+          )}
+          {postedCampers.length > 0 && (
+            <InteractiveMap
+              items={postedCampers}
+              renderItemPopup={(postedCampers) => (
+                <CamperMapPopup campers={postedCampers} />
+              )}
+            />
           )}
         </S.ListContent>
       </S.CampersList>

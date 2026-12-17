@@ -7,8 +7,6 @@ export const UserDetails = ({ user }) => {
   const lang = localStorage.getItem('vantrip_lang')
   const provincesList = [...new Set(user.postedCampers.map((c) => c.province))]
 
-  console.log(user)
-
   return (
     <S.DetailsContainer>
       <S.AvatarWrapper>

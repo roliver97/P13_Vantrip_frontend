@@ -18,8 +18,6 @@ export const getLocationsService = async (query, signal) => {
   const data = await response.json()
   const features = Array.isArray(data?.features) ? data.features : []
 
-  console.log(features)
-
   return features
     .map((feature, index) => {
       const props = feature?.properties || {}

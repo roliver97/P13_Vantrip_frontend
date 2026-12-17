@@ -12,10 +12,12 @@
   "dependencies": {
     "date-fns": "^4.4.0",
     "i18next": "^26.5.11",
+    "leaflet": "^1.9.4",
     "react": "^19.2.8",
     "react-date-range": "^2.0.1",
     "react-dom": "^19.2.8",
     "react-i18next": "^17.1.9",
+    "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.18.4",
     "styled-components": "^6.6.0"
   },

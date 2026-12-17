@@ -1,4 +1,4 @@
-import { ImageSlider } from '../../../../../components/ui/common/ImageSlider/ImageSlider'
+import { ItemsSlider } from '../../../../../components/ui/common/ItemsSlider/ItemsSlider'
 import * as S from './CamperListItem.styles'
 import editIcon from '../../../../../assets/icons/edit-icon.svg'
 
@@ -7,7 +7,7 @@ export const CamperListItem = ({ camper, isFavoritesItem, isOwnProfile }) => {
     <S.ListVan>
       <S.VanLink to={`/campers/${camper._id}`}>
         <S.VanImgWrapper>
-          <ImageSlider images={camper.images} />
+          <ItemsSlider items={camper.images} />
         </S.VanImgWrapper>
         <S.VanContentWrapper>
           <S.VanTitle>{camper.title}</S.VanTitle>
