@@ -39,10 +39,10 @@ export const ListContent = styled.div`
       : css`
           display: grid;
           align-items: stretch;
-          justify-content: start;
+          justify-content: center;
         `}
 
-  grid-template-columns: 1fr;
+  grid-template-columns:  repeat(auto-fit, minmax(min(100%, 300px), 1fr))
   min-height: 0;
   padding: var(--space-s);
   flex-direction: column;
@@ -63,16 +63,12 @@ export const ListContent = styled.div`
     border: 3px solid var(--vantrip-secondary);
   }
 
-  ${device.mobileL} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   ${device.tablet} {
     grid-template-columns: 1fr;
   }
 
   ${device.laptop} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   }
 
   ${device.desktop} {

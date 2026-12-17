@@ -1,13 +1,17 @@
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 import { device } from '../../../../../styles/breakpoints'
+import { FavoriteButton } from '../../../common/FavoriteButton/FavoriteButton'
 
 export const ListVan = styled.div``
 
 export const VanLink = styled(Link)`
   display: flex;
+  position: relative;
   flex-direction: column;
   width: 100%;
+  min-width: 295px;
+  height: auto;
   color: var(--vantrip-white);
   border-radius: var(--radius-m);
   box-shadow: var(--vantrip-box-shadow);
@@ -95,39 +99,64 @@ export const VanTitle = styled.h4`
 `
 
 export const VanOptionsWrapper = styled.div`
-  width: 100%;
-  background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
-  transition: all 0.2s ease;
   display: flex;
-  justify-content: center;
-  border-radius: 0 0 var(--radius-m) var(--radius-m);
-  overflow: hidden;
+  position: absolute;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xs);
+
+  width: 100%;
+  height: 60px;
+  flex-direction: row;
 
   ${device.tablet} {
-    width: 50px;
-    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+    width: 40px;
+    height: 100%;
+    flex-direction: column;
+    right: 0;
   }
 
   ${device.laptop} {
     width: 100%;
-    border-radius: 0 0 var(--radius-m) var(--radius-m);
+    height: 60px;
+    flex-direction: row;
   }
 
   ${device.desktop} {
-    width: 50px;
-    border-radius: 0 var(--radius-m) var(--radius-m) 0;
-  }
-
-  &:hover {
-    background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
-    box-shadow: var(--vantrip-box-shadow-highlight);
-    transform: scale(1.05);
+    width: 40px;
+    height: 100%;
+    flex-direction: column;
   }
 `
 
 export const VanInternalLink = styled(Link)`
-  width: 100%;
-  height: 100%;
+  width: 30px;
+  height: 30px;
+
+  border-radius: 100%;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
+    box-shadow: var(--vantrip-box-shadow-lighter);
+    transform: scale(1.05);
+  }
+`
+
+export const VanFavoriteButton = styled(FavoriteButton)`
+  position: relative;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+
+  img {
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
 `
 
 export const VanOwnerAvatar = styled.img`
@@ -138,8 +167,8 @@ export const VanOwnerAvatar = styled.img`
 `
 
 export const VanOptionsIcon = styled.img`
-  width: 30px;
-  height: 100%;
+  width: 100%;
+  padding: var(--space-xs);
   object-fit: contain;
   object-position: center;
 `

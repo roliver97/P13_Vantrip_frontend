@@ -35,13 +35,16 @@ export const CamperListItem = ({
           </div>
         </S.VanContentWrapper>
 
-        {showOwnerAvatar && camper.owner && (
+        {camper.owner && (
           <S.VanOptionsWrapper>
+            <S.VanFavoriteButton camperId={camper._id} />
             <S.VanInternalLink to={`/users/${camper.owner._id}`}>
-              <S.VanOwnerAvatar
-                src={camper.owner.avatar || ''}
-                alt="Camper's owner avatar"
-              />
+              {showOwnerAvatar && (
+                <S.VanOwnerAvatar
+                  src={camper.owner.avatar || ''}
+                  alt="Camper's owner avatar"
+                />
+              )}
             </S.VanInternalLink>
           </S.VanOptionsWrapper>
         )}

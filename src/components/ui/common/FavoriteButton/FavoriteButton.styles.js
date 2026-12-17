@@ -4,6 +4,9 @@ export const FavoriteButton = styled.button`
   width: 30px;
   height: 30px;
   position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   top: 10px;
   right: 10px;
   z-index: 100;
