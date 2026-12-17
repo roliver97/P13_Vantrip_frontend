@@ -7,13 +7,6 @@ import {
 import { device } from '../../styles/breakpoints'
 import { DefaultButton } from '../../components/ui/common/DefaultButton/DefaultButton'
 
-export const CreateCamperContainer = styled.div`
-  display: flex;
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-`
-
 export const CreateCamperForm = styled.form`
   width: 100%;
   padding: var(--space-m) var(--space-3xl);

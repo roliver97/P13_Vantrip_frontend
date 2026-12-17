@@ -8,6 +8,7 @@ import { ScrollToTopOnPathChange } from './utils/ScrollToTop/ScrollToTopOnPathCh
 import { Profile } from './pages/Profile/Profile'
 import { Settings } from './pages/Settings/Settings'
 import { CamperEditor } from './pages/CamperEditor/CamperEditor'
+import { Favorites } from './pages/Favorites/Favorites'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -28,6 +29,7 @@ const App = () => {
           <Route path='/create' element={<CamperEditor key='create' />} />
           {/* We use `key` to reset internal `useState`s. */}
           <Route path='/edit/:id' element={<CamperEditor key='edit' />} />
+          <Route path='/favorites' element={<Favorites />} />
         </Routes>
       </MainLayout>
     </>

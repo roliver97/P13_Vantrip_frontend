@@ -1,0 +1,145 @@
+import { Link } from 'react-router-dom'
+import styled from 'styled-components'
+import { device } from '../../../../../styles/breakpoints'
+
+export const ListVan = styled.div``
+
+export const VanLink = styled(Link)`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--vantrip-white);
+  border-radius: var(--radius-m);
+  box-shadow: var(--vantrip-box-shadow);
+  background-color: var(--vantrip-primary);
+  transition: transform 0.1s ease;
+
+  &:hover {
+    transform: scale(1.01);
+  }
+
+  ${device.tablet} {
+    flex-direction: row;
+  }
+
+  ${device.laptop} {
+    flex-direction: column;
+  }
+
+  ${device.desktop} {
+    flex-direction: row;
+  }
+
+  &:active {
+    color: var(--vantrip-white);
+  }
+`
+
+export const VanImgWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  overflow: hidden;
+
+  ${device.tablet} {
+    width: 200px;
+    border-radius: var(--radius-m) 0 0 var(--radius-m);
+  }
+
+  ${device.laptop} {
+    width: 100%;
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+  }
+
+  ${device.desktop} {
+    width: 200px;
+    border-radius: var(--radius-m) 0 0 var(--radius-m);
+  }
+`
+
+export const VanContentWrapper = styled.div`
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-s);
+  gap: var(--space-s);
+  text-align: center;
+
+  div {
+    display: flex;
+    flex: 1;
+    gap: var(--space-xs);
+    align-items: center;
+
+    img {
+      width: 1rem;
+    }
+
+    p {
+      font-size: 0.85rem;
+      ${device.desktop} {
+        font-size: 1rem;
+      }
+    }
+  }
+`
+
+export const VanTitle = styled.h4`
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  ${device.desktop} {
+    font-size: 1.1rem;
+  }
+`
+
+export const VanOptionsWrapper = styled.div`
+  width: 100%;
+  background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+  overflow: hidden;
+
+  ${device.tablet} {
+    width: 50px;
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  }
+
+  ${device.laptop} {
+    width: 100%;
+    border-radius: 0 0 var(--radius-m) var(--radius-m);
+  }
+
+  ${device.desktop} {
+    width: 50px;
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
+    box-shadow: var(--vantrip-box-shadow-highlight);
+    transform: scale(1.05);
+  }
+`
+
+export const VanInternalLink = styled(Link)`
+  width: 100%;
+  height: 100%;
+`
+
+export const VanOwnerAvatar = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+`
+
+export const VanOptionsIcon = styled.img`
+  width: 30px;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+`

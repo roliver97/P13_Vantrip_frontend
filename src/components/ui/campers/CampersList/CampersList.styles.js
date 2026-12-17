@@ -1,15 +1,9 @@
-import styled from 'styled-components'
-
-export const CampersContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  max-height: 100%;
-  flex: 1;
-  gap: var(--space-m);
-`
+import styled, { css } from 'styled-components'
+import { device } from '../../../../styles/breakpoints'
 
 export const CampersList = styled.div`
   display: flex;
+  width: 100%;
   flex-direction: column;
   background-color: var(--vantrip-secondary);
   border-radius: var(--radius-m);
@@ -33,15 +27,26 @@ export const ListTitle = styled.h4`
 `
 
 export const ListContent = styled.div`
-  display: flex;
-  flex: 1;
+  ${({ $isListEmpty }) =>
+    $isListEmpty
+      ? css`
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          text-align: center;
+        `
+      : css`
+          display: grid;
+          align-items: stretch;
+          justify-content: start;
+        `}
+
+  grid-template-columns: 1fr;
   min-height: 0;
   padding: var(--space-s);
   flex-direction: column;
-  align-items: center;
-
   gap: var(--space-m);
-
   overflow-y: auto;
 
   &::-webkit-scrollbar {
@@ -56,5 +61,21 @@ export const ListContent = styled.div`
 
   &::-webkit-scrollbar-thumb {
     border: 3px solid var(--vantrip-secondary);
+  }
+
+  ${device.mobileL} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  ${device.tablet} {
+    grid-template-columns: 1fr;
+  }
+
+  ${device.laptop} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  ${device.desktop} {
+    grid-template-columns: 1fr;
   }
 `

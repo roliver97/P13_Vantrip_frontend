@@ -44,15 +44,9 @@ export const InteractiveMap = ({
 
   const groupedItems = Object.values(groupedByCoords)
 
-  const rawInitialCoordinates = groupedItems[0].coordinates
-  const parsedInitialCoordinates = [
-    rawInitialCoordinates[1],
-    rawInitialCoordinates[0]
-  ]
-
   return (
     <MapContainer
-      center={parsedInitialCoordinates || center}
+      center={center}
       zoom={zoom}
       style={{
         width,

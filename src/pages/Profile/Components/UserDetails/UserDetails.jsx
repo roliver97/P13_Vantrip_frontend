@@ -9,12 +9,14 @@ export const UserDetails = ({ user }) => {
 
   return (
     <S.DetailsContainer>
-      <S.AvatarWrapper>
-        <img src={user.avatar} alt='User Avatar' />
-      </S.AvatarWrapper>
-      <S.TitleWrapper>
-        {user.firstName} {user.lastName}
-      </S.TitleWrapper>
+      <S.HeaderDetails>
+        <S.AvatarWrapper>
+          <img src={user.avatar} alt='User Avatar' />
+        </S.AvatarWrapper>
+        <S.TitleWrapper>
+          {user.firstName} {user.lastName}
+        </S.TitleWrapper>
+      </S.HeaderDetails>
 
       <S.ContentContainer>
         <S.InfoWrapper>

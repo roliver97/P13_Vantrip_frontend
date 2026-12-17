@@ -6,7 +6,6 @@ export const StyledMarker = styled(Marker)`
 `
 
 export const StyledPopup = styled(Popup)`
-  max-width: 250px;
   .leaflet-popup-content {
     padding: 0;
     margin: 0;

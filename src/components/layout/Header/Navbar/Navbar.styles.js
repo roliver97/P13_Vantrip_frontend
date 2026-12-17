@@ -49,7 +49,7 @@ export const HamburgerButton = styled.button`
   background: none;
   border: none;
   font-size: 1.5rem;
-  ${device.tablet} {
+  ${device.laptop} {
     display: none;
   }
 `
@@ -78,7 +78,7 @@ export const LinksContainer = styled.div`
     $isOpen ? 'translateX(0)' : 'translateX(100%)'};
   transition: transform 0.1s ease-in-out;
 
-  ${device.tablet} {
+  ${device.laptop} {
     border-left: none;
     position: static;
     flex-direction: row;
@@ -117,7 +117,7 @@ export const LinksWrapper = styled.div`
     }
   }
 
-  ${device.tablet} {
+  ${device.laptop} {
     flex: 1;
     justify-content: center;
     flex-direction: row;
@@ -179,6 +179,7 @@ export const LanguageButton = styled.button`
   align-items: center;
   gap: 6px;
   transition: border-color 0.2s ease;
+  text-wrap: nowrap;
 
   &:hover {
     border-color: var(--vantrip-white);

@@ -8,15 +8,17 @@ import { Spinner } from '../../components/ui/common/Spinner/Spinner'
 import { ErrorModal } from '../../components/ui/common/ErrorModal/ErrorModal'
 import { UserDetails } from './Components/UserDetails/UserDetails'
 import * as S from './Profile.styles'
-import { CampersList } from './Components/CampersList/CampersList'
+import { CampersList } from '../../components/ui/campers/CampersList/CampersList'
+import { useTranslation } from 'react-i18next'
+import { InteractiveMap } from '../../components/ui/common/InteractiveMap/InteractiveMap'
+import { CamperMapPopup } from '../../components/ui/campers/CamperMapPopup/CamperMapPopup'
 
 export const Profile = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
+  const lang = localStorage.getItem('vantrip_lang')
   const { user, isAuthLoading } = useAuthContext()
   const { data, loading, error, executeFetch } = useFetch()
-
-  const isOwnProfile = Boolean(user?._id === id)
-  const fetchedUser = data?.user ?? data
 
   useEffect(() => {
     if (isAuthLoading || !id) return
@@ -24,7 +26,18 @@ export const Profile = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, isAuthLoading])
 
+  const isOwnProfile = Boolean(user?._id === id)
+  const fetchedUser = data?.user ?? data
   const profileUser = fetchedUser || (isOwnProfile ? user : null)
+
+  const postedCampers = profileUser?.postedCampers || []
+  console.log(postedCampers)
+
+  const postedTitle = isOwnProfile
+    ? t('profile.campersList.postedCampers.titleSelf')
+    : lang === 'en'
+      ? `${profileUser?.firstName}${t('profile.campersList.postedCampers.title')}`
+      : `${t('profile.campersList.postedCampers.title')} ${profileUser?.firstName}`
 
   if (loading) return <Spinner />
   if (!profileUser && error) {
@@ -40,7 +53,24 @@ export const Profile = () => {
     <PageContainer>
       <S.ContentContainer>
         <UserDetails user={profileUser} />
-        <CampersList user={profileUser} isOwnProfile={isOwnProfile} />
+
+        <S.CampersDetails>
+          <CampersList
+            campers={postedCampers}
+            title={postedTitle}
+            emptyMessage={t('profile.campersList.postedCampers.emptyList')}
+            showEditButton={isOwnProfile}
+          />
+
+          <S.MapWrapper>
+            <InteractiveMap
+              items={postedCampers}
+              renderItemPopup={(groupedCampers) => (
+                <CamperMapPopup campers={groupedCampers} />
+              )}
+            />
+          </S.MapWrapper>
+        </S.CampersDetails>
       </S.ContentContainer>
     </PageContainer>
   )
