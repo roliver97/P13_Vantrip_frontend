@@ -83,7 +83,7 @@ export const IconOverlay = styled.div`
   transition: opacity 0.2s ease;
 
   background-color: color-mix(in srgb, var(--vantrip-dark) 45%, transparent);
-  background-image: url('/src/assets/icons/edit-icon.svg');
+  background-image: url('/src/assets/icons/pencil-icon.svg');
   background-repeat: no-repeat;
   background-position: center;
   background-size: 48px 48px;
