@@ -1,21 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
-import { getLocationsService } from '../../../../services/location/locationService'
-import * as S from './LocationAutocompleteInput.styles'
+import * as S from './AutocompleteInput.styles'
 
-export const LocationAutocompleteInput = ({
-  id = 'location',
-  name = 'location',
-  value,
-  onLocationChange,
-  required = true
+export const AutocompleteInput = ({
+  id,
+  name,
+  value = '',
+  onChange,
+  onSelect,
+  fetchSuggestions,
+  getOptionKey = (item) => item.id,
+  getOptionLabel = (item) => item.label,
+  minChars = 2,
+  debounceMs = 300,
+  required = false,
+  placeholder,
+  disabled = false
 }) => {
   const [suggestions, setSuggestions] = useState([])
   const [showDropdown, setShowDropdown] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
   const skipNextSearchRef = useRef(false)
 
-  const trimmedQuery = value?.trim() || ''
-  const hasValidQuery = trimmedQuery.length >= 2
+  const trimmedQuery = value.trim()
+  const hasValidQuery = trimmedQuery.length >= minChars
 
   useEffect(() => {
     if (skipNextSearchRef.current) {
@@ -23,52 +30,46 @@ export const LocationAutocompleteInput = ({
       return
     }
 
-    if (!hasValidQuery || !isFocused) return
+    if (!hasValidQuery || !isFocused || !fetchSuggestions || disabled) return
 
     const controller = new AbortController()
     const timer = setTimeout(async () => {
       try {
-        const results = await getLocationsService(
-          trimmedQuery,
-          controller.signal
-        )
-        setSuggestions(results)
+        const results = await fetchSuggestions(trimmedQuery, controller.signal)
+        setSuggestions(Array.isArray(results) ? results : [])
         setShowDropdown(true)
       } catch (err) {
-        if (err.name !== 'AbortError') setSuggestions([])
+        if (err?.name !== 'AbortError') setSuggestions([])
       }
-    }, 300)
+    }, debounceMs)
 
     return () => {
       clearTimeout(timer)
       controller.abort()
     }
-  }, [trimmedQuery, hasValidQuery, isFocused])
+  }, [
+    trimmedQuery,
+    hasValidQuery,
+    isFocused,
+    fetchSuggestions,
+    debounceMs,
+    disabled
+  ])
 
   const handleInputChange = (e) => {
-    const hardcodedValue = e.target.value
-    if (hardcodedValue.trim().length < 2) {
+    const nextValue = e.target.value
+    if (nextValue.trim().length < minChars) {
       setShowDropdown(false)
     }
-    onLocationChange({
-      inputValue: hardcodedValue,
-      location: hardcodedValue,
-      province: '',
-      coordinates: null
-    })
+    onChange?.(nextValue)
   }
 
-  const handleSelect = (item) => {
+  const handleSelectItem = (item) => {
     skipNextSearchRef.current = true
-    onLocationChange({
-      inputValue: item.label,
-      location: item.location,
-      province: '',
-      coordinates: item.coordinates
-    })
     setSuggestions([])
     setShowDropdown(false)
     setIsFocused(false)
+    onSelect?.(item)
   }
 
   return (
@@ -78,6 +79,8 @@ export const LocationAutocompleteInput = ({
         name={name}
         type='text'
         value={value}
+        placeholder={placeholder}
+        disabled={disabled}
         onChange={handleInputChange}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
@@ -88,11 +91,14 @@ export const LocationAutocompleteInput = ({
         <S.SuggestionsDropdown>
           {suggestions.map((item) => (
             <button
-              key={item.id}
+              key={getOptionKey(item)}
               type='button'
-              onMouseDown={() => handleSelect(item)}
+              onMouseDown={(e) => {
+                e.preventDefault()
+                handleSelectItem(item)
+              }}
             >
-              {item.label}
+              {getOptionLabel(item)}
             </button>
           ))}
         </S.SuggestionsDropdown>

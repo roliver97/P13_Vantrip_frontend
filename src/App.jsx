@@ -9,6 +9,7 @@ import { Profile } from './pages/Profile/Profile'
 import { Settings } from './pages/Settings/Settings'
 import { CamperEditor } from './pages/CamperEditor/CamperEditor'
 import { Favorites } from './pages/Favorites/Favorites'
+import { Locations } from './pages/Locations/Locations'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -30,6 +31,7 @@ const App = () => {
           {/* We use `key` to reset internal `useState`s. */}
           <Route path='/edit/:id' element={<CamperEditor key='edit' />} />
           <Route path='/favorites' element={<Favorites />} />
+          <Route path='/locations' element={<Locations />} />
         </Routes>
       </MainLayout>
     </>
