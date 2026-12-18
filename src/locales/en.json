@@ -47,7 +47,8 @@
     "profile": "Profile",
     "logout": "Log out",
     "settings": "Account Settings",
-    "create": "Post your camper"
+    "create": "Post your camper",
+    "favorites": "Favorite campers"
   },
   "seasonalModal": {
     "texts": {
@@ -102,11 +103,12 @@
   },
   "camperDetails": {
     "pricePerNight": {
-      "title": "Price per night",
+      "title": "BASE PRICE",
       "sufix": "/ night"
     },
     "nightsCountSufix": "nights",
-    "totalPrice": "TOTAL"
+    "totalPrice": "TOTAL",
+    "discountAppliedSpan": "(Weekly discount applied)"
   },
   "bookingBox": {
     "title": "Book Camper",
@@ -167,6 +169,10 @@
       }
     },
     "campersList": {
+      "searchInput": {
+        "placeholder": "Filter by model, brand, or city...",
+        "emptyListMsg": "There are no matching campers."
+      },
       "postedCampers": {
         "title": "'s campers",
         "titleSelf": "Posted campers",

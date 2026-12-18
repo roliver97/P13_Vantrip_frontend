@@ -2,6 +2,8 @@ import * as S from './CampersList.styles'
 import { CamperListItem } from './CamperListItem/CamperListItem'
 import { InteractiveMap } from '../../../../components/ui/common/InteractiveMap/InteractiveMap'
 import { CamperMapPopup } from '../../../../components/ui/campers/CamperMapPopup/CamperMapPopup'
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export const CampersList = ({
   campers = [],
@@ -9,41 +11,79 @@ export const CampersList = ({
   emptyMessage,
   showMap = false,
   showOwnerAvatar = false,
-  showEditButton = false
+  showEditButton = false,
+  showFavoriteButton = false
 }) => {
-  const isListEmpty = campers.length <= 0
+  const { t } = useTranslation()
+  const [query, setQuery] = useState('')
+
+  const filteredCampers = useMemo(() => {
+    const formattedQuery = query.trim().toLowerCase()
+    if (!formattedQuery) return campers
+
+    return campers.filter((camper) => {
+      const searchableText = [
+        camper.title,
+        camper.brand,
+        camper.modelName,
+        camper.location
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+
+      return searchableText.includes(formattedQuery)
+    })
+  }, [campers, query])
+
+  const hasInitialCampers = campers.length > 0
+  const hasFilteredCampers = filteredCampers.length > 0
+  const isListEmpty = !hasFilteredCampers || !hasInitialCampers
 
   return (
     <S.CampersList>
-      {title && <S.ListTitle>{title}</S.ListTitle>}
+      <S.ListHeader>{title && <S.ListTitle>{title}</S.ListTitle>}</S.ListHeader>
 
       <S.ListContent $isListEmpty={isListEmpty}>
-        {!isListEmpty
-          ? campers.map((camper) => (
-              <CamperListItem
-                key={camper._id || camper.id}
-                camper={camper}
-                showOwnerAvatar={showOwnerAvatar}
-                showEditButton={showEditButton}
+        {hasInitialCampers ? (
+          <>
+            <S.InputField>
+              <input
+                type='search'
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder='Filtra per model, marca o ciutat...'
+                aria-label='Filtra campers'
               />
-            ))
-          : emptyMessage && (
-              <p
-                style={{
-                  width: '100%'
-                }}
-              >
-                {emptyMessage}
+            </S.InputField>
+
+            {hasFilteredCampers ? (
+              filteredCampers.map((camper) => (
+                <CamperListItem
+                  key={camper._id || camper.id}
+                  camper={camper}
+                  showOwnerAvatar={showOwnerAvatar}
+                  showEditButton={showEditButton}
+                  showFavoriteButton={showFavoriteButton}
+                />
+              ))
+            ) : (
+              <p style={{ width: '100%' }}>
+                {t('profile.campersList.searchInput.emptyListMsg')}
               </p>
             )}
 
-        {showMap && campers.length > 0 && (
-          <InteractiveMap
-            items={campers}
-            renderItemPopup={(groupedCampers) => (
-              <CamperMapPopup campers={groupedCampers} />
+            {showMap && hasFilteredCampers && (
+              <InteractiveMap
+                items={filteredCampers}
+                renderItemPopup={(groupedCampers) => (
+                  <CamperMapPopup campers={groupedCampers} />
+                )}
+              />
             )}
-          />
+          </>
+        ) : (
+          emptyMessage && <p style={{ width: '100%' }}>{emptyMessage}</p>
         )}
       </S.ListContent>
     </S.CampersList>

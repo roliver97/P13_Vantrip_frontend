@@ -3,6 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../../hooks/useAuthContext'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
 import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
+
+import postIcon from '../../../assets/icons/pencil-icon-green.svg'
+import settingsIcon from '../../../assets/icons/settings-icon-green.svg'
+import emptyHeartIcon from '../../../assets/icons/empty-heart-icon-green.svg'
 import * as S from './UserModal.styles'
 
 export const UserModal = () => {
@@ -22,16 +26,21 @@ export const UserModal = () => {
     }
   }
 
+  const handleCreateNav = () => {
+    closeOverlay()
+    navigate(`/create`)
+  }
+
+  const handleFavoritesNav = () => {
+    closeOverlay()
+    navigate(`/favorites`)
+  }
+
   const handleSettingsNav = () => {
     closeOverlay()
     if (userId) {
       navigate(`/settings/${userId}`)
     }
-  }
-
-  const handleCreateNav = () => {
-    closeOverlay()
-    navigate(`/create`)
   }
 
   const handleLogout = async () => {
@@ -62,8 +71,17 @@ export const UserModal = () => {
             variant={'userDropdown'}
             onClick={handleCreateNav}
           >
-            <img src='/src/assets/icons/post-icon.svg' />
+            <img src={postIcon} />
             <p>{t('userDropdown.create')}</p>
+          </S.MenuButton>
+
+          <S.MenuButton
+            type='button'
+            variant={'userDropdown'}
+            onClick={handleFavoritesNav}
+          >
+            <img src={emptyHeartIcon} />
+            <p>{t('userDropdown.favorites')}</p>
           </S.MenuButton>
 
           <S.MenuButton
@@ -71,7 +89,7 @@ export const UserModal = () => {
             variant={'userDropdown'}
             onClick={handleSettingsNav}
           >
-            <img src='/src/assets/icons/settings-icon.svg' />
+            <img src={settingsIcon} />
             <p>{t('userDropdown.settings')}</p>
           </S.MenuButton>
 

@@ -1,17 +1,13 @@
 import styled from 'styled-components'
 import { device } from '../../styles/breakpoints'
 
-export const ContentContainer = styled.div`
+export const PageContentContainer = styled.div`
   display: flex;
   gap: var(--space-m);
   padding: var(--space-m);
   width: 100%;
   min-height: 100%;
-
-  width: 100%;
-  display: flex;
   flex-direction: column;
-  gap: var(--space-m);
 
   ${device.laptop} {
     flex-direction: row;

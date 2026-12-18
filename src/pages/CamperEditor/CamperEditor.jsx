@@ -17,7 +17,7 @@ import { ItemsSlider } from '../../components/ui/common/ItemsSlider/ItemsSlider'
 import { Spinner } from '../../components/ui/common/Spinner/Spinner'
 import binIcon from '../../assets/icons/bin-icon.svg'
 import defaultVanImg from '../../assets/images/default_van_error_1.jpg'
-import { LocationAutocompleteInput } from '../../components/ui/common/LocationAutocompleteInput/LocationAutocompleteInput'
+import { LocationAutocompleteInput } from '../../components/ui/locations/LocationAutocompleteInput/LocationAutocompleteInput'
 import { PageContainer } from '../../components/ui/common/PageContainer/PageContainer'
 
 const INITIAL_FORM = {

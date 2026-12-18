@@ -31,7 +31,6 @@ export const Profile = () => {
   const profileUser = fetchedUser || (isOwnProfile ? user : null)
 
   const postedCampers = profileUser?.postedCampers || []
-  console.log(postedCampers)
 
   const postedTitle = isOwnProfile
     ? t('profile.campersList.postedCampers.titleSelf')
@@ -60,6 +59,7 @@ export const Profile = () => {
             title={postedTitle}
             emptyMessage={t('profile.campersList.postedCampers.emptyList')}
             showEditButton={isOwnProfile}
+            showFavoriteButton={!isOwnProfile}
           />
 
           <S.MapWrapper>

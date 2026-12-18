@@ -14,16 +14,15 @@ export const Favorites = () => {
 
   const favoritesCampers = user?.favorites || []
 
-  console.log(user)
-
   return (
     <PageContainer>
-      <S.ContentContainer>
+      <S.PageContentContainer>
         <CampersList
           campers={favoritesCampers}
           title={t('profile.campersList.favoriteCampers.title')}
           emptyMessage={t('profile.campersList.favoriteCampers.emptyList')}
           showOwnerAvatar={true}
+          showFavoriteButton={true}
         />
 
         <S.MapWrapper>
@@ -34,7 +33,7 @@ export const Favorites = () => {
             )}
           />
         </S.MapWrapper>
-      </S.ContentContainer>
+      </S.PageContentContainer>
     </PageContainer>
   )
 }

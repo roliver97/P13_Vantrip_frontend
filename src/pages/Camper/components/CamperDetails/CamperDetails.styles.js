@@ -68,7 +68,7 @@ export const DetailInfo = styled.div`
   flex: 1;
 `
 
-export const InfoWrapper = styled.div`
+export const InfoField = styled.div`
   padding: var(--space-m);
   width: 100%;
   display: flex;
@@ -113,30 +113,58 @@ export const InfoWrapper = styled.div`
           text-align: center;
           flex: 1;
           background-color: var(--vantrip-primary);
+
           border-radius: var(--radius-l);
           border: 10px solid var(--vantrip-secondary);
 
           div {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            height: 100%;
-            justify-content: center;
-            gap: var(--space-s);
           }
         `
     }
   }}
 `
 
+export const FieldContentContainer = styled.div`
+  display: flex;
+  gap: var(--space-s);
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+`
+
+export const FieldTitlesWrapper = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--vantrip-lighter);
+
+  span {
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--vantrip-light);
+  }
+`
+
+export const FieldContentWrapper = styled.div`
+  flex: 1;
+`
+
 export const PricesSpan = styled.span`
   font-size: 1.4rem;
   font-weight: 600;
+  display: flex;
+  flex: 1;
+  height: 100%;
+  align-items: center;
 `
 
 export const NightsSpan = styled.span`
   font-size: 1rem;
   color: var(--vantrip-lighter);
+  margin-left: 10px;
 `
 
 export const CapacityWrapper = styled.div`

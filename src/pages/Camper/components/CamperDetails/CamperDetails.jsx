@@ -4,7 +4,7 @@ import { calculateVanPricing } from '../../../../utils/priceCalculations'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../hooks/useCamperContext'
 import { FavoriteButton } from '../../../../components/ui/common/FavoriteButton/FavoriteButton'
-import editIcon from '../../../../assets/icons/edit-icon.svg'
+import editIcon from '../../../../assets/icons/pencil-icon.svg'
 
 export const CamperDetails = () => {
   const { t } = useTranslation()
@@ -18,11 +18,8 @@ export const CamperDetails = () => {
       ? camper.images
       : [defaultImgErrorSrc]
 
-  const { pricePerDay, totalPrice, nights } = calculateVanPricing(
-    camper,
-    bookingData.startDate,
-    bookingData.endDate
-  )
+  const { pricePerDay, totalPrice, nights, hasWeeklyDiscount } =
+    calculateVanPricing(camper, bookingData.startDate, bookingData.endDate)
 
   return (
     <S.DetailContainer>
@@ -40,10 +37,11 @@ export const CamperDetails = () => {
       </S.DetailsHeader>
 
       <S.DetailInfo>
-        <S.InfoWrapper $variant={'title'}>
+        <S.InfoField $variant={'title'}>
           <h2>{camper.title}</h2>
-        </S.InfoWrapper>
-        <S.InfoWrapper $variant={'subtitle'}>
+        </S.InfoField>
+
+        <S.InfoField $variant={'subtitle'}>
           <h4>
             <span>{camper.brand}</span> - <span>{camper.modelName}</span>
           </h4>
@@ -52,31 +50,45 @@ export const CamperDetails = () => {
             <img src='/src/assets/icons/person_icon.svg' alt='Person Icon' />{' '}
             <span>{camper.capacity}</span>
           </S.CapacityWrapper>
-        </S.InfoWrapper>
-        <S.InfoWrapper $variant={'info'}>
+        </S.InfoField>
+
+        <S.InfoField $variant={'info'}>
           <p>{camper.description}</p>
           <p>
             📍{camper.location} <span>({camper.province})</span>
           </p>
-        </S.InfoWrapper>
-        <S.InfoWrapper $variant={'price'}>
-          <div>
-            <p>{t('camperDetails.pricePerNight.title')}</p>{' '}
-            <S.PricesSpan>
-              {pricePerDay.formatted}
-              {t('camperDetails.pricePerNight.sufix')}
-            </S.PricesSpan>
-          </div>
-          <div>
-            <p>{t('camperDetails.totalPrice')}</p>
-            <div style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <S.PricesSpan>{totalPrice.formatted}</S.PricesSpan>{' '}
-              <S.NightsSpan>
-                {nights} {t('camperDetails.nightsCountSufix')}
-              </S.NightsSpan>
-            </div>
-          </div>
-        </S.InfoWrapper>
+        </S.InfoField>
+
+        <S.InfoField $variant={'price'}>
+          <S.FieldContentContainer>
+            <S.FieldTitlesWrapper>
+              <p>{t('camperDetails.pricePerNight.title')}</p>
+            </S.FieldTitlesWrapper>
+            <S.FieldContentWrapper>
+              <S.PricesSpan>
+                {pricePerDay.formatted}
+                {t('camperDetails.pricePerNight.sufix')}
+              </S.PricesSpan>
+            </S.FieldContentWrapper>
+          </S.FieldContentContainer>
+          <S.FieldContentContainer>
+            <S.FieldTitlesWrapper>
+              <p>{t('camperDetails.totalPrice')} </p>
+              {hasWeeklyDiscount && (
+                <span>{t('camperDetails.discountAppliedSpan')}</span>
+              )}
+            </S.FieldTitlesWrapper>
+            <S.FieldContentWrapper>
+              <S.PricesSpan>
+                {totalPrice.formatted}
+
+                <S.NightsSpan>
+                  {nights} {t('camperDetails.nightsCountSufix')}
+                </S.NightsSpan>
+              </S.PricesSpan>
+            </S.FieldContentWrapper>
+          </S.FieldContentContainer>
+        </S.InfoField>
       </S.DetailInfo>
     </S.DetailContainer>
   )

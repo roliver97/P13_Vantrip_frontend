@@ -47,7 +47,8 @@
     "profile": "Perfil",
     "logout": "Cerrar sesión",
     "settings": "Configuración de cuenta",
-    "create": "Publica tu camper"
+    "create": "Publica tu camper",
+    "favorites": "Campers favoritas"
   },
   "seasonalModal": {
     "texts": {
@@ -102,11 +103,12 @@
   },
   "camperDetails": {
     "pricePerNight": {
-      "title": "Precio por noche",
+      "title": "PRECIO BASE",
       "sufix": "/ noche"
     },
     "nightsCountSufix": "noches",
-    "totalPrice": "TOTAL"
+    "totalPrice": "TOTAL",
+    "discountAppliedSpan": "(Descuento semanal aplicado)"
   },
   "bookingBox": {
     "title": "Reservar Camper",
@@ -167,6 +169,10 @@
       }
     },
     "campersList": {
+      "searchInput": {
+        "placeholder": "Filtrar por modelo, marca o ciudad...",
+        "emptyListMsg": "No hay resultados que coincidan."
+      },
       "postedCampers": {
         "title": "Campers de",
         "titleSelf": "Campers publicadas",

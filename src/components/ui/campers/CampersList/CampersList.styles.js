@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components'
 import { device } from '../../../../styles/breakpoints'
+import { formFieldStyles } from '../../../../styles/common/form.styles'
 
 export const CampersList = styled.div`
   display: flex;
@@ -13,6 +14,20 @@ export const CampersList = styled.div`
 
   overflow: hidden;
   min-height: 0;
+`
+
+export const ListHeader = styled.div``
+
+export const InputField = styled.div`
+  ${formFieldStyles}
+  padding: 0;
+  input {
+    border: 3px solid var(--vantrip-lighter);
+
+    &:focus {
+      border-color: var(--vantrip-light);
+    }
+  }
 `
 
 export const ListTitle = styled.h4`
@@ -33,16 +48,19 @@ export const ListContent = styled.div`
           display: flex;
           align-items: center;
           justify-content: center;
-
+          flex: 1;
           text-align: center;
         `
       : css`
           display: grid;
           align-items: stretch;
           justify-content: center;
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 300px), 1fr)
+          );
         `}
 
-  grid-template-columns:  repeat(auto-fit, minmax(min(100%, 300px), 1fr))
   min-height: 0;
   padding: var(--space-s);
   flex-direction: column;
