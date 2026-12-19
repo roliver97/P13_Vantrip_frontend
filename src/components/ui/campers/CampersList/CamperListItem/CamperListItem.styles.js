@@ -159,13 +159,6 @@ export const VanFavoriteButton = styled(FavoriteButton)`
   }
 `
 
-export const VanOwnerAvatar = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-`
-
 export const VanOptionsIcon = styled.img`
   width: 100%;
   padding: var(--space-xs);

@@ -2,6 +2,7 @@ import { ItemsSlider } from '../../../../../components/ui/common/ItemsSlider/Ite
 import * as S from './CamperListItem.styles'
 import editIcon from '../../../../../assets/icons/pencil-icon.svg'
 import personIcon from '../../../../../assets/icons/person_icon.svg'
+import { VanOwnerLink } from '../../../common/VanOwnerLink/VanOwnerLink'
 
 export const CamperListItem = ({
   camper,
@@ -41,14 +42,7 @@ export const CamperListItem = ({
             {showFavoriteButton && (
               <S.VanFavoriteButton camperId={camper._id} />
             )}
-            <S.VanInternalLink to={`/users/${camper.owner._id}`}>
-              {showOwnerAvatar && (
-                <S.VanOwnerAvatar
-                  src={camper.owner.avatar || ''}
-                  alt="Camper's owner avatar"
-                />
-              )}
-            </S.VanInternalLink>
+            {showOwnerAvatar && <VanOwnerLink camper={camper} />}
           </S.VanOptionsWrapper>
         )}
 

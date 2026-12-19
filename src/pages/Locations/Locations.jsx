@@ -34,8 +34,11 @@ export const Locations = () => {
         <S.MapWrapper>
           <InteractiveMap
             items={data.campers}
-            renderItemPopup={(groupedCampers) => (
-              <CamperMapPopup campers={groupedCampers} />
+            renderItemPopup={(groupedCampersBySameLocation) => (
+              <CamperMapPopup
+                campers={groupedCampersBySameLocation}
+                showVanOwner={true}
+              />
             )}
           />
         </S.MapWrapper>

@@ -4,6 +4,7 @@ import defaultImageError from '../../../../assets/images/default_van_error_1.jpg
 import * as S from './CamperMapPopup.styles'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { VanOwnerLink } from '../../common/VanOwnerLink/VanOwnerLink'
 
 const CURRENCY_SYMBOLS = {
   eur: '€',
@@ -11,7 +12,7 @@ const CURRENCY_SYMBOLS = {
   gbp: '£'
 }
 
-export const CamperMapPopup = ({ campers = [] }) => {
+export const CamperMapPopup = ({ campers = [], showVanOwner = false }) => {
   const [localIndex, setLocalIndex] = useState(0)
   const { t } = useTranslation()
 
@@ -55,9 +56,13 @@ export const CamperMapPopup = ({ campers = [] }) => {
                   {currencySymbol}{' '}
                   {t('interactiveMap.camperMapPopup.priceSuffix')}
                 </p>
-                <Link to={`/campers/${camper._id}`}>
-                  {t('interactiveMap.camperMapPopup.linkCTA')}
-                </Link>
+                <S.LinksWrapper>
+                  <Link to={`/campers/${camper._id}`}>
+                    {t('interactiveMap.camperMapPopup.linkCTA')}
+                  </Link>
+
+                  {showVanOwner && <VanOwnerLink camper={camper} />}
+                </S.LinksWrapper>
               </S.InfoWrapper>
             </div>
           )
