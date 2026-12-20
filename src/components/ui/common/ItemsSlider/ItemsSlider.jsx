@@ -68,6 +68,7 @@ export const ItemsSlider = ({
         <>
           <S.SliderButton
             variant={'slider'}
+            $variant={variant}
             $direction='prev'
             onClick={handlePrevItem}
           >
@@ -75,6 +76,7 @@ export const ItemsSlider = ({
           </S.SliderButton>
           <S.SliderButton
             variant={'slider'}
+            $variant={variant}
             $direction='next'
             onClick={handleNextItem}
           >

@@ -45,14 +45,9 @@ export const CamperMapPopup = ({
 
   return (
     <div>
-      <S.IndexCount>
-        Camper {safeIndex + 1} / {campers.length}{' '}
-        {t('interactiveMap.camperMapPopup.indexCountPreposition')}{' '}
-        {currentCamper.location}
-      </S.IndexCount>
-
       <ItemsSlider
         items={campers}
+        variant={'campersMapPopup'}
         itemsAreImages={false}
         externalCurrentIndex={localIndex}
         onIndexChange={handleUpdateLocalIndex}
@@ -63,6 +58,11 @@ export const CamperMapPopup = ({
 
           return (
             <div>
+              <S.IndexCount>
+                Camper {safeIndex + 1} / {campers.length}{' '}
+                {t('interactiveMap.camperMapPopup.indexCountPreposition')}{' '}
+                {currentCamper.location}
+              </S.IndexCount>
               <ItemsSlider items={camperImages} itemsAreImages={true} />
               <S.InfoWrapper>
                 <h4>{camper.title}</h4>

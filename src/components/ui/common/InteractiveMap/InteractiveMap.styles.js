@@ -19,6 +19,9 @@ export const StyledPopup = styled(Popup)`
   }
 
   .leaflet-popup-content {
+    width: 100% !important;
+    min-width: 0;
+    padding: 0;
     margin: 0;
   }
 `

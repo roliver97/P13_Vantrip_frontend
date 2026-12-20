@@ -68,7 +68,7 @@ export const InfoField = styled.div`
 export const MapWrapper = styled.div`
   width: 100%;
   flex: 1;
-  min-height: 350px;
+  min-height: 450px;
   flex-shrink: 0;
 
   ${device.tablet} {

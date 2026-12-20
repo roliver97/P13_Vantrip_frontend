@@ -4,6 +4,7 @@ import { DefaultButton } from '../DefaultButton/DefaultButton'
 export const ItemsWrapper = styled.div`
   display: flex;
   width: 100%;
+
   position: relative;
   align-items: center;
   overflow: hidden;
@@ -13,6 +14,12 @@ export const ItemsWrapper = styled.div`
     if ($isImages) {
       return css`
         aspect-ratio: ${$variant === 'detail' ? '16 / 10' : '16 / 9'};
+      `
+    }
+
+    if ($variant === 'campersMapPopup') {
+      return css`
+        width: 250px;
       `
     }
   }}
@@ -41,11 +48,16 @@ export const Item = styled.div`
   height: 100%;
   width: 100%;
   flex-shrink: 0;
-  padding:;
 `
 
 export const SliderButton = styled(DefaultButton)`
   position: absolute;
+
+  ${({ $variant }) =>
+    $variant === 'campersMapPopup' &&
+    css`
+      top: 30px;
+    `}
 
   ${({ $direction }) =>
     $direction === 'prev' &&
