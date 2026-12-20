@@ -20,7 +20,8 @@ export const InteractiveMap = ({
   zoom = 7,
   width = '100%',
   height = '100%',
-  renderItemPopup
+  renderItemPopup,
+  onPopupClose
 }) => {
   const validItems = items.filter(
     (item) => Array.isArray(item.coordinates) && item.coordinates.length === 2
@@ -64,7 +65,13 @@ export const InteractiveMap = ({
         const key = `${lon},${lat}`
 
         return (
-          <S.StyledMarker key={key} position={[lat, lon]}>
+          <S.StyledMarker
+            key={key}
+            position={[lat, lon]}
+            eventHandlers={{
+              popupclose: () => onPopupClose?.()
+            }}
+          >
             {(renderItemPopup || group.items[0]?.title) && (
               <S.StyledPopup>
                 {renderItemPopup ? (

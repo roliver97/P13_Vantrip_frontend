@@ -258,5 +258,21 @@
         "loading": "Eliminando..."
       }
     }
+  },
+  "locations": {
+    "camperInfoBox": {
+      "emptyMsg": "Selecciona cualquier marcador en el mapa para ver la tarjeta de información.",
+      "labels": {
+        "title": "Título",
+        "brand": "Marca del vehículo",
+        "modelName": "Modelo del vehículo",
+        "location": "Ubicación",
+        "capacity": "Capacidad",
+        "defaultPricePerDay": "Precio base por día"
+      },
+      "suffixes": {
+        "capacity": "plazas"
+      }
+    }
   }
 }

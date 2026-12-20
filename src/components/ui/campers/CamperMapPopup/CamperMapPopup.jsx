@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ItemsSlider } from '../../common/ItemsSlider/ItemsSlider'
 import defaultImageError from '../../../../assets/images/default_van_error_1.jpg'
 import * as S from './CamperMapPopup.styles'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { VanOwnerLink } from '../../common/VanOwnerLink/VanOwnerLink'
 
@@ -12,7 +12,11 @@ const CURRENCY_SYMBOLS = {
   gbp: '£'
 }
 
-export const CamperMapPopup = ({ campers = [], showVanOwner = false }) => {
+export const CamperMapPopup = ({
+  campers = [],
+  showVanOwner = false,
+  onFocusCamper
+}) => {
   const [localIndex, setLocalIndex] = useState(0)
   const { t } = useTranslation()
 
@@ -21,6 +25,17 @@ export const CamperMapPopup = ({ campers = [], showVanOwner = false }) => {
 
   const safeIndex = localIndex % campers.length
   const currentCamper = campers[safeIndex]
+
+  useEffect(() => {
+    if (!currentCamper) return
+    onFocusCamper?.(currentCamper)
+  }, [currentCamper, onFocusCamper])
+
+  useEffect(() => {
+    return () => {
+      onFocusCamper?.(null)
+    }
+  }, [onFocusCamper])
 
   if (!campers.length) return null
 
