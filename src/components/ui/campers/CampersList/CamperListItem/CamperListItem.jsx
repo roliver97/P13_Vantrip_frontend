@@ -1,6 +1,5 @@
 import { ItemsSlider } from '../../../../../components/ui/common/ItemsSlider/ItemsSlider'
 import * as S from './CamperListItem.styles'
-import editIcon from '../../../../../assets/icons/pencil-icon.svg'
 import personIcon from '../../../../../assets/icons/person_icon.svg'
 import { VanOwnerLink } from '../../../common/VanOwnerLink/VanOwnerLink'
 
@@ -11,7 +10,7 @@ export const CamperListItem = ({
   showFavoriteButton = false
 }) => {
   return (
-    <>
+    <S.VanCard>
       <S.VanLink to={`/campers/${camper._id}`}>
         <S.VanImgWrapper>
           <ItemsSlider items={camper.images} />
@@ -36,24 +35,20 @@ export const CamperListItem = ({
             </div>
           </div>
         </S.VanContentWrapper>
+      </S.VanLink>
 
-        {camper.owner && (
+      {camper.owner &&
+        (showFavoriteButton || showOwnerAvatar || showEditButton) && (
           <S.VanOptionsWrapper>
             {showFavoriteButton && (
               <S.VanFavoriteButton camperId={camper._id} />
             )}
+            {showEditButton && (
+              <S.VanEditButton linkTo={`/edit/${camper._id}`} />
+            )}
             {showOwnerAvatar && <VanOwnerLink camper={camper} />}
           </S.VanOptionsWrapper>
         )}
-
-        {showEditButton && (
-          <S.VanOptionsWrapper>
-            <S.VanInternalLink to={`/edit/${camper._id}`}>
-              <S.VanOptionsIcon src={editIcon} alt='Edit icon' />
-            </S.VanInternalLink>
-          </S.VanOptionsWrapper>
-        )}
-      </S.VanLink>
-    </>
+    </S.VanCard>
   )
 }

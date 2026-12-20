@@ -5,6 +5,7 @@ import { formFieldStyles } from '../../../../styles/common/form.styles'
 export const CampersList = styled.div`
   display: flex;
   width: 100%;
+
   flex-direction: column;
   background-color: var(--vantrip-secondary);
   border-radius: var(--radius-m);
@@ -13,7 +14,7 @@ export const CampersList = styled.div`
   flex: 1;
 
   overflow: hidden;
-  min-height: 0;
+  min-height: 300px;
 `
 
 export const ListHeader = styled.div``
@@ -21,6 +22,8 @@ export const ListHeader = styled.div``
 export const InputField = styled.div`
   ${formFieldStyles}
   padding: 0;
+  width: 100%;
+
   input {
     border: 3px solid var(--vantrip-lighter);
 

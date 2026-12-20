@@ -2,8 +2,11 @@ import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 import { device } from '../../../../../styles/breakpoints'
 import { FavoriteButton } from '../../../common/FavoriteButton/FavoriteButton'
+import { EditButton } from '../../../common/EditButton/EditButton'
 
-export const ListVan = styled.div``
+export const VanCard = styled.div`
+  position: relative;
+`
 
 export const VanLink = styled(Link)`
   display: flex;
@@ -101,6 +104,8 @@ export const VanTitle = styled.h4`
 export const VanOptionsWrapper = styled.div`
   display: flex;
   position: absolute;
+  top: 0;
+
   justify-content: space-between;
   align-items: center;
   padding: var(--space-xs);
@@ -110,8 +115,9 @@ export const VanOptionsWrapper = styled.div`
   flex-direction: row;
 
   ${device.tablet} {
-    width: 40px;
+    width: 45px;
     height: 100%;
+
     flex-direction: column;
     right: 0;
   }
@@ -123,21 +129,15 @@ export const VanOptionsWrapper = styled.div`
   }
 
   ${device.desktop} {
-    width: 40px;
+    width: 45px;
     height: 100%;
     flex-direction: column;
   }
 `
 
-export const VanInternalLink = styled(Link)`
-  width: 30px;
-  height: 30px;
-
-  border-radius: 100%;
-  overflow: hidden;
-  justify-content: center;
-  align-items: center;
-
+export const VanEditButton = styled(EditButton)`
+  position: relative;
+  right: 0px;
   &:hover {
     background: color-mix(in srgb, var(--vantrip-white) 20%, transparent);
     box-shadow: var(--vantrip-box-shadow-lighter);
@@ -148,7 +148,7 @@ export const VanInternalLink = styled(Link)`
 export const VanFavoriteButton = styled(FavoriteButton)`
   position: relative;
   right: 0;
-  top: 0;
+  top: 5px;
   width: 30px;
   height: 30px;
 
