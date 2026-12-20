@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { device } from '../../../../styles/breakpoints'
+import { EditButton } from '../../../../components/ui/common/EditButton/EditButton'
 
 export const DetailsContainer = styled.div`
   display: flex;
@@ -36,6 +37,7 @@ export const AvatarWrapper = styled.div`
   width: 100%;
   border-radius: var(--radius-m) 0 0 0;
   overflow: hidden;
+  position: relative;
 
   img {
     width: 100%;
@@ -46,6 +48,10 @@ export const AvatarWrapper = styled.div`
   ${device.laptop} {
     border-radius: var(--radius-m) var(--radius-m) 0 0;
   }
+`
+
+export const ProfileEditButton = styled(EditButton)`
+  position: absolute;
 `
 
 export const TitleWrapper = styled.div`

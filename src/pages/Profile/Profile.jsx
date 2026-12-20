@@ -26,7 +26,11 @@ export const Profile = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, isAuthLoading])
 
+  console.log(user)
+
   const isOwnProfile = Boolean(user?._id === id)
+  const isAdmin = Boolean(user?.role === 'admin')
+  const isOwnProfileOrAdmin = isOwnProfile || isAdmin
   const fetchedUser = data?.user ?? data
   const profileUser = fetchedUser || (isOwnProfile ? user : null)
 
@@ -51,14 +55,17 @@ export const Profile = () => {
   return (
     <PageContainer>
       <S.ContentContainer>
-        <UserDetails user={profileUser} />
+        <UserDetails
+          userToShow={profileUser}
+          showEditButton={isOwnProfileOrAdmin}
+        />
 
         <S.CampersDetails>
           <CampersList
             campers={postedCampers}
             title={postedTitle}
             emptyMessage={t('profile.campersList.postedCampers.emptyList')}
-            showEditButton={isOwnProfile}
+            showEditButton={isOwnProfileOrAdmin}
             showFavoriteButton={!isOwnProfile}
           />
 

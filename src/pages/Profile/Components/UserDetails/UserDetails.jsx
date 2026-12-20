@@ -1,20 +1,26 @@
 import { useTranslation } from 'react-i18next'
 import * as S from './UserDetails.styles'
 import { formatDate } from '../../../../utils/dateFormat'
+import { EditButton } from '../../../../components/ui/common/EditButton/EditButton'
 
-export const UserDetails = ({ user }) => {
+export const UserDetails = ({ userToShow, showEditButton = false }) => {
   const { t } = useTranslation()
   const lang = localStorage.getItem('vantrip_lang')
-  const provincesList = [...new Set(user.postedCampers.map((c) => c.province))]
+  const provincesList = [
+    ...new Set(userToShow.postedCampers.map((c) => c.province))
+  ]
 
   return (
     <S.DetailsContainer>
       <S.HeaderDetails>
         <S.AvatarWrapper>
-          <img src={user.avatar} alt='User Avatar' />
+          {showEditButton && (
+            <EditButton linkTo={`/settings/${userToShow._id}`} />
+          )}
+          <img src={userToShow.avatar} alt='User Avatar' />
         </S.AvatarWrapper>
         <S.TitleWrapper>
-          {user.firstName} {user.lastName}
+          {userToShow.firstName} {userToShow.lastName}
         </S.TitleWrapper>
       </S.HeaderDetails>
 
@@ -22,7 +28,7 @@ export const UserDetails = ({ user }) => {
         <S.InfoWrapper>
           <S.InfoField>
             {t('profile.userDetails.infoFields.campersCount')}
-            <div>{user.postedCampers.length}</div>
+            <div>{userToShow.postedCampers.length}</div>
           </S.InfoField>
           <S.InfoField>
             {t('profile.userDetails.infoFields.zones')}{' '}
@@ -37,25 +43,26 @@ export const UserDetails = ({ user }) => {
           <S.InfoField>
             {t('profile.userDetails.infoFields.memberSince')}{' '}
             <div>
-              <p>{formatDate(user.createdAt, lang)}</p>
+              <p>{formatDate(userToShow.createdAt, lang)}</p>
             </div>
           </S.InfoField>
           <S.InfoField>
             {t('profile.userDetails.infoFields.profileBadge')}
             <div>
               <p>
-                {user.postedCampers.length >= 1
+                {userToShow.postedCampers.length >= 1
                   ? 'Campers Owner'
                   : 'Vantrip User'}
               </p>
 
-              {user?.role === 'admin' ? <span>Vantrip Admin</span> : ''}
+              {userToShow?.role === 'admin' ? <span>Vantrip Admin</span> : ''}
             </div>
           </S.InfoField>
           <S.InfoField>
-            {t('profile.userDetails.infoFields.contactLabel')} {user.firstName}:
+            {t('profile.userDetails.infoFields.contactLabel')}{' '}
+            {userToShow.firstName}:
             <div>
-              <p>{user.email}</p>
+              <p>{userToShow.email}</p>
             </div>
           </S.InfoField>
         </S.InfoWrapper>
