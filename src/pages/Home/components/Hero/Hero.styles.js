@@ -29,7 +29,7 @@ export const HeroTitle = styled(TitleComponent)`
   height: 280px;
   flex-direction: column;
 
-  ${device.tablet} {
+  ${device.laptop} {
     height: 160px;
     justify-content: space-between;
 

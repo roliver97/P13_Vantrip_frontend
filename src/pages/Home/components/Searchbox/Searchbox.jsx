@@ -30,59 +30,61 @@ export const SearchBox = ({
   return (
     <S.SearchContainer direction='row'>
       <S.SearchForm onSubmit={onSubmit}>
-        <S.TextInputWrapper>
-          <S.TextInput
-            type='text'
-            placeholder={t('searchBox.placeholder')}
-            value={filters.searchTerm}
-            onChange={(e) => {
-              const searchTermValue = e.target.value
-              setFilters((prev) => {
-                return { ...prev, searchTerm: searchTermValue }
-              })
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                onSubmit(e)
-              }
-            }}
-          />
-          {filters.searchTerm && (
-            <S.ClearButton
-              variant='clear'
-              type='button'
-              onClick={(e) => handleClear(e, 'term')}
-            >
-              X
-            </S.ClearButton>
-          )}
-        </S.TextInputWrapper>
-
-        <S.DateSplitWrapper>
-          <S.DateButton type='button' onClick={onOpenCalendarModal}>
-            {!filters.checkInFilter ? (
-              <div>
-                <p>📅 {t('searchBox.btnTitle')}</p>
-              </div>
-            ) : (
-              <div>
-                {t('searchBox.btnSpanFrom')}
-                <span>{filters.checkInFilter.toLocaleDateString()}</span>
-                {t('searchBox.btnSpanTo')}
-                <span>{filters.checkOutFilter.toLocaleDateString()}</span>
-                <S.ClearButton
-                  variant='clear'
-                  type='button'
-                  onClick={(e) => {
-                    handleClear(e, 'dates')
-                  }}
-                >
-                  X
-                </S.ClearButton>
-              </div>
+        <S.InputsContainer>
+          <S.TextInputWrapper>
+            <S.TextInput
+              type='text'
+              placeholder={t('searchBox.placeholder')}
+              value={filters.searchTerm}
+              onChange={(e) => {
+                const searchTermValue = e.target.value
+                setFilters((prev) => {
+                  return { ...prev, searchTerm: searchTermValue }
+                })
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  onSubmit(e)
+                }
+              }}
+            />
+            {filters.searchTerm && (
+              <S.ClearButton
+                variant='clear'
+                type='button'
+                onClick={(e) => handleClear(e, 'term')}
+              >
+                X
+              </S.ClearButton>
             )}
-          </S.DateButton>
-        </S.DateSplitWrapper>
+          </S.TextInputWrapper>
+
+          <S.DateSplitWrapper>
+            <S.DateButton type='button' onClick={onOpenCalendarModal}>
+              {!filters.checkInFilter ? (
+                <div>
+                  <p>📅 {t('searchBox.btnTitle')}</p>
+                </div>
+              ) : (
+                <div>
+                  {t('searchBox.btnSpanFrom')}
+                  <span>{filters.checkInFilter.toLocaleDateString()}</span>
+                  {t('searchBox.btnSpanTo')}
+                  <span>{filters.checkOutFilter.toLocaleDateString()}</span>
+                  <S.ClearButton
+                    variant='clear'
+                    type='button'
+                    onClick={(e) => {
+                      handleClear(e, 'dates')
+                    }}
+                  >
+                    X
+                  </S.ClearButton>
+                </div>
+              )}
+            </S.DateButton>
+          </S.DateSplitWrapper>
+        </S.InputsContainer>
         <S.SubmitButton fullWidth={true} type='submit'>
           {t('searchBox.submitBtn')}
         </S.SubmitButton>

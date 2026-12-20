@@ -1,4 +1,5 @@
 import styled, { keyframes } from 'styled-components'
+import { device } from '../../../../styles/breakpoints'
 
 export const GridSection = styled.section`
   background: transparent;
@@ -8,8 +9,13 @@ export const GridSection = styled.section`
   justify-content: center;
 
   padding: var(--space-xxl);
+  padding-top: 190px; /* Ajusta aquest valor a l'alçada real del SearchBox en mòbil + una mica d'aire */
   min-height: calc(100svh - 62px);
   scroll-margin-top: 62px;
+
+  ${device.laptop} {
+    padding-top: var(--space-xxl);
+  }
 `
 
 const fadeIn = keyframes`

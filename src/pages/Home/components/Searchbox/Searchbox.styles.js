@@ -8,30 +8,77 @@ export const SearchContainer = styled(FlexContainer)`
   z-index: 100;
 
   margin-top: -50svh;
-  margin-bottom: 50svh;
+  margin-bottom: 35svh;
   position: sticky;
   top: 72px;
+
+  ${device.laptop} {
+    margin-bottom: 50svh;
+  }
 `
 
-export const SearchForm = styled.form`
+export const InputsContainer = styled.div`
+  flex: 4;
   display: flex;
   flex-direction: column;
-  width: 80%;
+  border: 2px solid var(--vantrip-secondary);
+  border-bottom: none;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
 
-  ${device.tablet} {
+  ${device.laptop} {
+    border-radius: var(--radius-l) 0 0 var(--radius-l);
+    border: 2px solid var(--vantrip-secondary);
+    border-right: none;
     flex-direction: row;
   }
 `
 
+export const SubmitButton = styled(DefaultButton)`
+  flex: 1;
+  transition: all 0.2s ease;
+  border: 2px solid var(--vantrip-secondary);
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+  background-color: var(--vantrip-secondary);
+  opacity: 0.9;
+
+  ${device.laptop} {
+    border-radius: 0 var(--radius-l) var(--radius-l) 0;
+  }
+
+  &:hover {
+    border-color: var(--vantrip-light);
+    background-color: var(--vantrip-light);
+  }
+`
+
+export const SearchForm = styled.form`
+  display: flex;
+  flex-direction: row;
+  width: 80%;
+  flex-direction: column;
+
+  ${device.laptop} {
+    flex-direction: row;
+  }
+
+  &:has(${SubmitButton}:hover) ${InputsContainer} {
+    border-color: var(--vantrip-light);
+  }
+`
+
 export const TextInputWrapper = styled.div`
-  flex: 5;
-  padding: 0 var(--space-m);
-  border-radius: var(--radius-l) 0 0 var(--radius-l);
+  flex: 1;
+  padding: var(--space-s) var(--space-m);
   display: flex;
   overflow: hidden;
   background-color: var(--vantrip-white);
+  border-radius: var(--radius-l) 0 0 0;
 
-  border: 2px solid var(--vantrip-secondary);
+  ${device.laptop} {
+    border-radius: var(--radius-l) 0 0 var(--radius-l);
+  }
 
   color: var(--vantrip-secondary);
 
@@ -75,21 +122,21 @@ export const TextInput = styled.input`
 `
 
 export const DateSplitWrapper = styled.div`
-  flex: 3;
+  flex: 1;
   display: flex;
-  border-radius: 0;
   outline: none;
   text-align: center;
-  border: 2px solid var(--vantrip-secondary);
-  border-right: none;
-  border-left: none;
+  border-radius: 0;
 
-  overflow: hidden;
+  ${device.laptop} {
+    border-radius: 0;
+  }
 `
 
 export const DateButton = styled.button`
   width: 100%;
   display: flex;
+  padding: var(--space-s) var(--space-m);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -99,7 +146,9 @@ export const DateButton = styled.button`
   color: var(--vantrip-gray);
   border-radius: 0;
 
-  padding: 0 var(--space-m);
+  ${device.laptop} {
+    border-radius: 0;
+  }
 
   div {
     width: 100%;
@@ -126,17 +175,6 @@ export const DateButton = styled.button`
 
   &:active {
     transform: none;
-  }
-`
-
-export const SubmitButton = styled(DefaultButton)`
-  flex: 1;
-  border-radius: 0 var(--radius-l) var(--radius-l) 0;
-  transition: background-color 0.2s ease;
-  border: 2px solid var(--vantrip-secondary);
-
-  &:hover {
-    background-color: var(--vantrip-secondary);
   }
 `
 
