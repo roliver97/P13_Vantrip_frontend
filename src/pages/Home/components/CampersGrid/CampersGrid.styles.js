@@ -2,19 +2,19 @@ import styled, { keyframes } from 'styled-components'
 import { device } from '../../../../styles/breakpoints'
 
 export const GridSection = styled.section`
-  background: transparent;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  padding: var(--space-xxl);
-  padding-top: 190px; /* Ajusta aquest valor a l'alçada real del SearchBox en mòbil + una mica d'aire */
+  padding: var(--space-xxl) 0;
+  padding-top: 150px;
   min-height: calc(100svh - 62px);
-  scroll-margin-top: 62px;
+  scroll-margin-top: 82px;
 
   ${device.laptop} {
-    padding-top: var(--space-xxl);
+    scroll-margin-top: 92px;
+    padding-top: 40px;
   }
 `
 
@@ -31,15 +31,11 @@ const fadeIn = keyframes`
 
 export const Grid = styled.div`
   display: grid;
-  padding: var(--space-m);
-  grid-template-columns: repeat(auto-fit, 300px);
-
-  gap: var(--space-l);
-  width: 100%;
-  max-width: 1500px;
+  width: 80%;
   margin: 0 auto;
-
-  justify-content: center;
+  padding: var(--space-m) 0;
+  gap: var(--space-l);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 
   animation: ${fadeIn} 0.4s ease-out forwards;
 `

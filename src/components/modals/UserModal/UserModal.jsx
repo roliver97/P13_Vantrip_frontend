@@ -7,6 +7,7 @@ import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 import postIcon from '../../../assets/icons/pencil-icon-green.svg'
 import settingsIcon from '../../../assets/icons/settings-icon-green.svg'
 import emptyHeartIcon from '../../../assets/icons/empty-heart-icon-green.svg'
+import campersIcon from '../../../assets/icons/vantrip_logo_green.svg'
 import * as S from './UserModal.styles'
 
 export const UserModal = () => {
@@ -17,6 +18,7 @@ export const UserModal = () => {
 
   const isOpen = activeOverlay === 'user'
   const userId = user?._id || user?.id
+  const isAdmin = user?.role === 'admin'
 
   const handleProfileNav = () => {
     closeOverlay()
@@ -40,6 +42,13 @@ export const UserModal = () => {
     closeOverlay()
     if (userId) {
       navigate(`/settings/${userId}`)
+    }
+  }
+
+  const handleCampersStatusNav = () => {
+    closeOverlay()
+    if (isAdmin) {
+      navigate(`/campers-status`)
     }
   }
 
@@ -93,7 +102,25 @@ export const UserModal = () => {
             <p>{t('userDropdown.settings')}</p>
           </S.MenuButton>
 
-          <S.MenuButton type='button' variant={'cancel'} onClick={handleLogout}>
+          {isAdmin && (
+            <S.AdminButtonsWrapper>
+              <S.MenuButton
+                type='button'
+                variant={'userDropdown'}
+                onClick={handleCampersStatusNav}
+              >
+                <img src={campersIcon} />
+                <p>{t('userDropdown.campersStatus')}</p>
+              </S.MenuButton>
+            </S.AdminButtonsWrapper>
+          )}
+
+          <S.MenuButton
+            type='button'
+            variant={'cancel'}
+            $variant={'logout'}
+            onClick={handleLogout}
+          >
             {t('userDropdown.logout', 'Log out')}
           </S.MenuButton>
         </S.MenuContainer>

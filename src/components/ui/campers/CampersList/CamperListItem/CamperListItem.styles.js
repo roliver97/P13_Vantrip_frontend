@@ -1,11 +1,38 @@
 import { Link } from 'react-router-dom'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import { device } from '../../../../../styles/breakpoints'
 import { FavoriteButton } from '../../../common/FavoriteButton/FavoriteButton'
 import { EditButton } from '../../../common/EditButton/EditButton'
+import { DefaultButton } from '../../../common/DefaultButton/DefaultButton'
 
 export const VanCard = styled.div`
   position: relative;
+  display: flex;
+  gap: var(--space-s);
+  flex-direction: column;
+
+  ${({ $fixedFlexDirection }) => {
+    if ($fixedFlexDirection) {
+      return css`
+        flex-direction: column;
+        gap: var(--space-xs);
+      `
+    } else {
+      return css`
+        ${device.tablet} {
+          flex-direction: row;
+        }
+
+        ${device.laptop} {
+          flex-direction: column;
+        }
+
+        ${device.desktop} {
+          flex-direction: row;
+        }
+      `
+    }
+  }}
 `
 
 export const VanLink = styled(Link)`
@@ -164,4 +191,106 @@ export const VanOptionsIcon = styled.img`
   padding: var(--space-xs);
   object-fit: contain;
   object-position: center;
+`
+
+export const VanStatusOptionsWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-m);
+  flex-direction: row;
+  min-width: 250px;
+
+  ${device.tablet} {
+    flex-direction: column;
+    justify-content: start;
+  }
+
+  ${device.laptop} {
+    flex-direction: row;
+  }
+
+  ${device.desktop} {
+    flex-direction: column;
+    justify-content: start;
+  }
+`
+
+export const StatusSelect = styled.select`
+  text-align: center;
+  outline: none;
+  border: none;
+  color: var(--vantrip-primary);
+  font-weight: 500;
+  padding: var(--space-xs) 0;
+
+  ${({ $variant }) => {
+    switch ($variant) {
+      case 'approved':
+        return css`
+          background-color: var(--vantrip-light);
+        `
+      case 'pending':
+        return css`
+          background-color: orange;
+          color: #973c00;
+        `
+      case 'rejected':
+        return css`
+          background-color: #f75e3f;
+          color: #910000;
+        `
+      case 'workshop':
+        return css`
+          background-color: #c7c7c7;
+          color: #8b8b8b;
+        `
+      case 'discontinued':
+        return css`
+          background-color: #424242;
+          color: var(--vantrip-white);
+        `
+      case 'disabled':
+        return css`
+          &:hover {
+            cursor: not-allowed;
+          }
+        `
+    }
+  }}
+
+  ${({ $disabled }) => {
+    if ($disabled)
+      return css`
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        &:hover {
+          cursor: not-allowed;
+        }
+      `
+  }}
+
+  flex:1;
+
+  ${device.tablet} {
+    flex: none;
+  }
+
+  ${device.laptop} {
+    flex: 1;
+  }
+
+  ${device.desktop} {
+    flex: none;
+  }
+
+  option {
+    background-color: white;
+    color: black;
+  }
+`
+
+export const SubmitStatusButton = styled(DefaultButton)`
+  padding: var(--space-xs) var(--space-m);
 `

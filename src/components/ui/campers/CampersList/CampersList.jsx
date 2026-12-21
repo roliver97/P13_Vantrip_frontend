@@ -12,7 +12,10 @@ export const CampersList = ({
   showMap = false,
   showOwnerAvatar = false,
   showEditButton = false,
-  showFavoriteButton = false
+  showFavoriteButton = false,
+  showStatus = false,
+  showManageStatus = false,
+  onStatusChange
 }) => {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
@@ -65,6 +68,9 @@ export const CampersList = ({
                   showOwnerAvatar={showOwnerAvatar}
                   showEditButton={showEditButton}
                   showFavoriteButton={showFavoriteButton}
+                  showManageStatus={showManageStatus}
+                  showStatus={showStatus}
+                  onStatusChange={onStatusChange}
                 />
               ))
             ) : (

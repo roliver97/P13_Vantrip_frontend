@@ -48,7 +48,8 @@
     "logout": "Log out",
     "settings": "Account Settings",
     "create": "Post your camper",
-    "favorites": "Favorite campers"
+    "favorites": "Favorite campers",
+    "campersStatus": "Manage Campers Status"
   },
   "seasonalModal": {
     "texts": {
@@ -319,5 +320,24 @@
       }
     },
     "cta": "Explore campers"
+  },
+  "manageCampersStatus": {
+    "filters": {
+      "all": "All",
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "workshop": "In the workshop",
+      "discontinued": "Discontinued"
+    },
+    "campersList": {
+      "title": "Modify the status of a camper",
+      "emptyMessage": "No campers match the selected filter"
+    },
+    "rejectionModal": {
+      "title": "Rejection reason",
+      "label": "Explain why you are rejecting this camper:",
+      "placeholder": "e.g., Interior photos are missing..."
+    }
   }
 }

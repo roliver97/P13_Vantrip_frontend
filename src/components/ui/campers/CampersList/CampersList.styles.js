@@ -23,6 +23,7 @@ export const InputField = styled.div`
   ${formFieldStyles}
   padding: 0;
   width: 100%;
+  grid-column: 1 / -1;
 
   input {
     border: 3px solid var(--vantrip-lighter);

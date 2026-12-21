@@ -77,7 +77,7 @@ export const CamperEditor = () => {
     if (!isEditMode) return
 
     const loadCamperData = async () => {
-      const response = await fetchExecuteGET(() => getCamper(id))
+      const response = await fetchExecuteGET(() => getCamper(id, token))
       const camper = response?.camper ?? response
       if (!camper) return
 
@@ -283,7 +283,7 @@ export const CamperEditor = () => {
         message={fetchErrorGET || fetchErrorDELETE}
         onRetry={() =>
           fetchErrorGET
-            ? fetchExecuteGET(() => getCamper(id))
+            ? fetchExecuteGET(() => getCamper(id, token))
             : fetchSetErrorDELETE(null)
         }
       />

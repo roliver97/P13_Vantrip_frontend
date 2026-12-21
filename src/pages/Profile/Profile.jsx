@@ -67,6 +67,7 @@ export const Profile = () => {
             emptyMessage={t('profile.campersList.postedCampers.emptyList')}
             showEditButton={isOwnProfileOrAdmin}
             showFavoriteButton={!isOwnProfile}
+            showStatus={isOwnProfile}
           />
 
           <S.MapWrapper>

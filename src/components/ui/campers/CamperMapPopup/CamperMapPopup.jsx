@@ -44,7 +44,7 @@ export const CamperMapPopup = ({
   }
 
   return (
-    <div>
+    <S.PopupContent>
       <ItemsSlider
         items={campers}
         variant={'campersMapPopup'}
@@ -65,12 +65,14 @@ export const CamperMapPopup = ({
               </S.IndexCount>
               <ItemsSlider items={camperImages} itemsAreImages={true} />
               <S.InfoWrapper>
-                <h4>{camper.title}</h4>
-                <p>
-                  {camper.defaultPricePerDay}
-                  {currencySymbol}{' '}
-                  {t('interactiveMap.camperMapPopup.priceSuffix')}
-                </p>
+                <S.TextWrapper>
+                  <h4>{camper.title}</h4>
+                  <p>
+                    {camper.defaultPricePerDay}
+                    {currencySymbol}{' '}
+                    {t('interactiveMap.camperMapPopup.priceSuffix')}
+                  </p>
+                </S.TextWrapper>
                 <S.LinksWrapper>
                   <Link to={`/campers/${camper._id}`}>
                     {t('interactiveMap.camperMapPopup.linkCTA')}
@@ -83,6 +85,6 @@ export const CamperMapPopup = ({
           )
         }}
       />
-    </div>
+    </S.PopupContent>
   )
 }

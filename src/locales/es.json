@@ -48,7 +48,8 @@
     "logout": "Cerrar sesión",
     "settings": "Configuración de cuenta",
     "create": "Publica tu camper",
-    "favorites": "Campers favoritas"
+    "favorites": "Campers favoritas",
+    "campersStatus": "Gestionar Estado Campers"
   },
   "seasonalModal": {
     "texts": {
@@ -320,5 +321,24 @@
       }
     },
     "cta": "Explorar campers"
+  },
+  "manageCampersStatus": {
+    "filters": {
+      "all": "Todas",
+      "approved": "Aprobada",
+      "pending": "Pendiente",
+      "rejected": "Rechazada",
+      "workshop": "En el taller",
+      "discontinued": "Descatalogada"
+    },
+    "campersList": {
+      "title": "Modificar estado de una camper",
+      "emptyMessage": "Ninguna camper coincide con el filtro seleccionado"
+    },
+    "rejectionModal": {
+      "title": "Motivo del rechazo",
+      "label": "Explica por qué rechazas esta camper:",
+      "placeholder": "Ej.: Faltan fotos del interior..."
+    }
   }
 }

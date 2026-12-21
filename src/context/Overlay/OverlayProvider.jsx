@@ -38,6 +38,11 @@ export const OverlayProvider = ({ children }) => {
     setActiveOverlay('seasonal')
   }
 
+  const openInputModal = (props = {}) => {
+    setOverlayProps(props)
+    setActiveOverlay('input')
+  }
+
   const closeOverlay = () => {
     setActiveOverlay(null)
     setOverlayProps({})
@@ -57,6 +62,7 @@ export const OverlayProvider = ({ children }) => {
         openImageModal,
         openPasswordModal,
         openSeasonalPricingsModal,
+        openInputModal,
         closeOverlay
       }}
     >

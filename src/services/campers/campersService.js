@@ -1,6 +1,6 @@
 import { API_URL } from '../../utils/constants/constants'
 
-export const getCampers = async (filters = {}) => {
+export const getCampers = async (filters = {}, token = null) => {
   try {
     const params = new URLSearchParams()
 
@@ -10,7 +10,12 @@ export const getCampers = async (filters = {}) => {
     if (filters.location) params.append('location', filters.location)
     if (filters.capacity) params.append('capacity', filters.capacity)
 
-    const response = await fetch(`${API_URL}/campers?${params.toString()}`)
+    const headers = {}
+    if (token) headers.Authorization = `Bearer ${token}`
+
+    const response = await fetch(`${API_URL}/campers?${params.toString()}`, {
+      headers
+    })
 
     if (!response.ok) {
       const errorData = await response.json()
@@ -25,9 +30,14 @@ export const getCampers = async (filters = {}) => {
   }
 }
 
-export const getCamper = async (id) => {
+export const getCamper = async (id, token = null) => {
   try {
-    const response = await fetch(`${API_URL}/campers/${id}`)
+    const headers = {}
+    if (token) headers.Authorization = `Bearer ${token}`
+
+    const response = await fetch(`${API_URL}/campers/${id}`, {
+      headers
+    })
 
     if (!response.ok) {
       const errorData = await response.json()
@@ -84,6 +94,33 @@ export const updateCamperService = async (id, formData, token) => {
     return data.camper
   } catch (error) {
     console.error('Error in updateCamper service:', error.message)
+    throw error
+  }
+}
+
+export const updateCamperStatusService = async (
+  id,
+  { status, rejectionReason = '' },
+  token
+) => {
+  try {
+    const response = await fetch(`${API_URL}/campers/${id}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ status, rejectionReason })
+    })
+
+    const data = await response.json()
+    if (!response.ok) {
+      throw new Error(data.message || 'Error updating camper status')
+    }
+
+    return data
+  } catch (error) {
+    console.error('Error in updateCamperStatus service:', error.message)
     throw error
   }
 }

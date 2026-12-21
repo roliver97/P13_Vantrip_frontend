@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import { DefaultButton } from '../../ui/common/DefaultButton/DefaultButton'
 import { device } from '../../../styles/breakpoints'
 
@@ -54,7 +54,7 @@ export const MenuContainer = styled.div`
 
 export const MenuButton = styled(DefaultButton)`
   width: 100%;
-  max-width: 250px;
+  max-width: 100%;
   border: none;
   padding: var(--space-xs) var(--space-s);
   display: flex;
@@ -63,22 +63,25 @@ export const MenuButton = styled(DefaultButton)`
   align-self: center;
   align-items: end;
 
-  ${device.tablet} {
-    max-width: 100%;
-  }
-
   p {
     flex: 1;
   }
 
   img {
-    max-width: 20px;
+    width: 20px;
+    height: 20px;
   }
 
-  &:last-child {
-    font-weight: 600;
-    font-size: 1rem;
-    padding: var(--space-s) var(--space-m);
-    margin-top: var(--space-l);
-  }
+  ${({ $variant }) =>
+    $variant === 'logout' &&
+    css`
+      font-weight: 600;
+      font-size: 1rem;
+      padding: var(--space-s) var(--space-m);
+      margin-top: var(--space-l);
+    `}
+`
+
+export const AdminButtonsWrapper = styled.div`
+  margin-top: var(--space-l);
 `

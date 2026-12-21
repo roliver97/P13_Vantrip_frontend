@@ -12,6 +12,7 @@ import { Favorites } from './pages/Favorites/Favorites'
 import { Locations } from './pages/Locations/Locations'
 import { HowItWorks } from './pages/HowItWorks/HowItWorks'
 import { AboutUs } from './pages/AboutUs/AboutUs'
+import { ManageCampersStatus } from './pages/ManageCampersStatus/ManageCampersStatus'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -36,6 +37,7 @@ const App = () => {
           <Route path='/locations' element={<Locations />} />
           <Route path='/how-it-works' element={<HowItWorks />} />
           <Route path='/about-us' element={<AboutUs />} />
+          <Route path='/campers-status' element={<ManageCampersStatus />} />
         </Routes>
       </MainLayout>
     </>
