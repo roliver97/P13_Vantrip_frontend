@@ -273,5 +273,28 @@
         "capacity": "places"
       }
     }
+  },
+  "howItWorks": {
+    "title": "How does Vantrip work?",
+    "subtitle": "Rent your camper in 4 simple steps and hit the road hassle-free:",
+    "steps": {
+      "search": {
+        "title": "Find your ideal camper",
+        "desc": "Browse our catalog by location and dates, and filter by your travel style and number of travelers."
+      },
+      "box": {
+        "title": "Choose and request your booking",
+        "desc": "Check all vehicle details, review the included equipment, and confirm your dates quickly and securely."
+      },
+      "pickup": {
+        "title": "Pick up the keys and hit the road",
+        "desc": "Meet the owner at the agreed location, do a quick walkthrough of the camper, and enjoy your trip!"
+      },
+      "return": {
+        "title": "Return the camper and repeat",
+        "desc": "When your adventure ends, return the vehicle at the agreed time and place, in the same condition you received it."
+      }
+    },
+    "cta": "Explore campers"
   }
 }

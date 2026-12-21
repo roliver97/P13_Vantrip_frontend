@@ -274,5 +274,28 @@
         "capacity": "plazas"
       }
     }
+  },
+  "howItWorks": {
+    "title": "¿Cómo funciona Vantrip?",
+    "subtitle": "Alquila tu camper en 4 sencillos pasos y empieza tu ruta sin complicaciones:",
+    "steps": {
+      "search": {
+        "title": "Encuentra tu camper ideal",
+        "desc": "Explora nuestro catálogo por ubicación y fechas, y filtra según tu estilo de viaje y el número de viajeros."
+      },
+      "box": {
+        "title": "Elige y solicita tu reserva",
+        "desc": "Consulta todos los detalles del vehículo, revisa el equipamiento incluido y confirma tus fechas de forma rápida y segura."
+      },
+      "pickup": {
+        "title": "Recoge las llaves y sal a la carretera",
+        "desc": "Queda con el propietario en el punto acordado, haced una rápida revisión de la camper y ¡a disfrutar del viaje!"
+      },
+      "return": {
+        "title": "Devuelve la camper y repite",
+        "desc": "Al terminar tu aventura, devuelve el vehículo en el lugar y hora pactados, en las mismas condiciones en que lo recibiste."
+      }
+    },
+    "cta": "Explorar campers"
   }
 }

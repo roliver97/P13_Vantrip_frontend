@@ -102,7 +102,7 @@ export const Navbar = () => {
             {t('nav.locations')}
           </Link>
           <Link
-            to='/instructions'
+            to='/how-it-works'
             onClick={() => {
               closeMenu()
               closeOverlay()

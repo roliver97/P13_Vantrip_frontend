@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { DefaultButton } from '../../ui/common/DefaultButton/DefaultButton'
+import { device } from '../../../styles/breakpoints'
 
 export const UserHeader = styled.div`
   display: flex;
@@ -46,17 +47,27 @@ export const MenuContainer = styled.div`
   flex-direction: column;
   background-color: var(--vantrip-white);
   gap: var(--space-m);
-  padding: 0 var(--space-3xl);
+  padding: 0 var(--space-xs);
+
+  ${device.tablet} {
+    padding: 0 var(--space-3xl);
+  }
 `
 
 export const MenuButton = styled(DefaultButton)`
   width: 100%;
+  max-width: 250px;
   border: none;
   padding: var(--space-xs) var(--space-s);
   display: flex;
   gap: var(--space-xs);
   justify-content: center;
+  align-self: center;
   align-items: center;
+
+  ${device.tablet} {
+    max-width: 100%;
+  }
 
   p {
     flex: 1;
