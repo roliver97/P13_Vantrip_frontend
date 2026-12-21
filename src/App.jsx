@@ -11,6 +11,7 @@ import { CamperEditor } from './pages/CamperEditor/CamperEditor'
 import { Favorites } from './pages/Favorites/Favorites'
 import { Locations } from './pages/Locations/Locations'
 import { HowItWorks } from './pages/HowItWorks/HowItWorks'
+import { AboutUs } from './pages/AboutUs/AboutUs'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -34,6 +35,7 @@ const App = () => {
           <Route path='/favorites' element={<Favorites />} />
           <Route path='/locations' element={<Locations />} />
           <Route path='/how-it-works' element={<HowItWorks />} />
+          <Route path='/about-us' element={<AboutUs />} />
         </Routes>
       </MainLayout>
     </>

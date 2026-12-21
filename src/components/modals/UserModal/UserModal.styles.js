@@ -45,13 +45,11 @@ export const UserHeader = styled.div`
 export const MenuContainer = styled.div`
   display: flex;
   flex-direction: column;
-  background-color: var(--vantrip-white);
-  gap: var(--space-m);
-  padding: 0 var(--space-xs);
 
-  ${device.tablet} {
-    padding: 0 var(--space-3xl);
-  }
+  gap: var(--space-m);
+  padding: var(--space-m);
+  padding-top: 0;
+  margin-top: var(--space-l);
 `
 
 export const MenuButton = styled(DefaultButton)`
@@ -63,7 +61,7 @@ export const MenuButton = styled(DefaultButton)`
   gap: var(--space-xs);
   justify-content: center;
   align-self: center;
-  align-items: center;
+  align-items: end;
 
   ${device.tablet} {
     max-width: 100%;
@@ -81,5 +79,6 @@ export const MenuButton = styled(DefaultButton)`
     font-weight: 600;
     font-size: 1rem;
     padding: var(--space-s) var(--space-m);
+    margin-top: var(--space-l);
   }
 `

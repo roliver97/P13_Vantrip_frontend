@@ -8,6 +8,10 @@ export const StepsList = styled.div`
   flex-direction: column;
   padding: var(--space-m);
   gap: var(--space-l);
+
+  ${device.tablet} {
+    padding: var(--space-m) var(--space-3xl);
+  }
 `
 
 export const HowItWorksHeader = styled.div`
@@ -59,17 +63,19 @@ export const StepCard = styled.div`
 `
 
 export const CtaBar = styled(DefaultButton)`
-  background-color: var(--vantrip-secondary);
-  color: var(--vantrip-lighter);
+  background: none;
+  color: var(--vantrip-secondary);
   text-align: center;
+  max-width: 300px;
+  align-self: center;
 
   &:visited,
   &:active {
-    color: var(--vantrip-lighter);
+    color: var(--vantrip-secondary);
   }
 
   &:hover {
     background-color: var(--vantrip-light);
-    color: var(--vantrip-primary);
+    color: var(--vantrip-dark);
   }
 `

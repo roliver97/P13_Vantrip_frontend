@@ -297,5 +297,28 @@
       }
     },
     "cta": "Explorar campers"
+  },
+  "aboutUs": {
+    "title": "Sobre nosotros",
+    "subtitle": "En Vantrip creemos que viajar en camper debería ser sencillo, transparente y accesible para todos.",
+    "mission": {
+      "title": "Nuestra misión",
+      "desc": "Conectamos a viajeros con propietarios de confianza para que puedas descubrir cada rincón a tu propio ritmo, sin ataduras ni complicaciones."
+    },
+    "values": {
+      "trust": {
+        "title": "Confianza y verificación",
+        "desc": "Cada vehículo y perfil está revisado para que reserves con total tranquilidad desde el primer momento."
+      },
+      "freedom": {
+        "title": "Libertad de ruta",
+        "desc": "Desde escapadas de fin de semana hasta grandes viajes por la península: tú decides el destino."
+      },
+      "clarity": {
+        "title": "Transparencia total",
+        "desc": "Sin sorpresas ni letra pequeña. Precios claros, equipamiento detallado y comunicación directa."
+      }
+    },
+    "cta": "Explorar campers"
   }
 }

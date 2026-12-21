@@ -3,7 +3,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import * as S from './InteractiveMap.styles'
 
-import markerIcon from 'leaflet/dist/images/marker-icon.png'
+import markerIcon from '../../../../assets/icons/marker_icon_secondary.svg'
 import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 
 const DefaultIcon = L.icon({
