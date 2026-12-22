@@ -8,28 +8,28 @@ import { DefaultButton } from '../../../common/DefaultButton/DefaultButton'
 const STATUS_PALETTE = {
   approved: {
     bg: 'var(--vantrip-primary)',
-    color: 'var(--vantrip-light)',
-    mixPercent: '0%'
+    border: '#3c9256',
+    color: 'var(--vantrip-light)'
   },
   pending: {
     bg: 'orange',
-    color: '#973c00',
-    mixPercent: '20%'
+    border: 'orange',
+    color: '#973c00'
   },
   rejected: {
     bg: '#f75e3f',
-    color: '#770000',
-    mixPercent: '20%'
+    border: '#f75e3f',
+    color: '#770000'
   },
   workshop: {
     bg: '#c7c7c7',
-    color: '#2e2e2e',
-    mixPercent: '40%'
+    border: '#c7c7c7',
+    color: '#2e2e2e'
   },
   discontinued: {
     bg: '#424242',
-    color: 'var(--vantrip-white)',
-    mixPercent: '0%'
+    border: '#8b8b8b',
+    color: 'var(--vantrip-white)'
   }
 }
 
@@ -48,11 +48,8 @@ const getLinkStatusStyles = ($status) => {
   if (!theme) return null
 
   return css`
-    background-color: color-mix(
-      in srgb,
-      var(--vantrip-primary) ${theme.mixPercent},
-      ${theme.bg}
-    );
+    border: 1px solid white;
+    border-color: ${theme.border};
   `
 }
 

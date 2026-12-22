@@ -56,24 +56,16 @@ export const CamperListItem = ({
     onStatusChange?.(camper._id, localStatus)
   }
 
-  const isDiscontinued = camper.status === 'discontinued'
-
   return (
     <S.VanCard $fixedFlexDirection={Boolean(showStatus)}>
       <S.VanLink
-        to={
-          isDiscontinued
-            ? '#'
-            : camper.status === 'approved'
-              ? `/campers/${camper._id}`
-              : `/edit/${camper._id}`
-        }
-        $disabled={isDiscontinued}
-        aria-disabled={isDiscontinued}
+        to={camper.status === 'approved' ? `/campers/${camper._id}` : ``}
+        $disabled={camper.status !== 'approved'}
+        aria-disabled={camper.status !== 'approved'}
         onClick={(e) => {
-          if (isDiscontinued) e.preventDefault()
+          if (camper.status !== 'approved') e.preventDefault()
         }}
-        $status={camper.status}
+        $status={showManageStatus && camper.status}
       >
         <S.VanImgWrapper>
           <ItemsSlider items={camper.images} />
@@ -113,7 +105,7 @@ export const CamperListItem = ({
           </S.VanOptionsWrapper>
         )}
 
-      {showStatus && (
+      {showStatus && camper.status !== 'approved' && (
         <S.VanStatusOptionsWrapper>
           <S.StatusSelect
             $status={camper.status}

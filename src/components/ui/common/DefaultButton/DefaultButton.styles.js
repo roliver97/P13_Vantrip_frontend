@@ -26,7 +26,11 @@ export const StyledButton = styled.button`
           background-color: #bd5548;
           color: var(--vantrip-white);
         `
-
+      case 'delete':
+        return css`
+          background-color: #bd5548;
+          color: var(--vantrip-white);
+        `
       case 'slider':
         return css`
           padding: 5px 10px;
