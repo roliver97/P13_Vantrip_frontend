@@ -51,3 +51,31 @@ export const getCamperUnavailableDates = async (camper) => {
     throw error
   }
 }
+
+export const getMyBookings = async (token) => {
+  if (!token) {
+    throw new Error('Missing auth token to fetch bookings')
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/bookings/me`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json()
+      throw new Error(
+        errorData.message || 'Error getting your bookings from the server'
+      )
+    }
+
+    const data = await response.json()
+    return data
+  } catch (error) {
+    console.error('Error in getMyBookings service:', error.message)
+    throw error
+  }
+}

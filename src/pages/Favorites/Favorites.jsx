@@ -5,12 +5,15 @@ import { PageContainer } from '../../components/ui/common/PageContainer/PageCont
 import * as S from './Favorites.styles'
 import { InteractiveMap } from '../../components/ui/common/InteractiveMap/InteractiveMap'
 import { CamperMapPopup } from '../../components/ui/campers/CamperMapPopup/CamperMapPopup'
+import { ErrorModal } from '../../components/ui/common/ErrorModal/ErrorModal'
+import { useNavigate } from 'react-router-dom'
 
 export const Favorites = () => {
   const { t } = useTranslation()
   const { user } = useAuthContext()
+  const navigate = useNavigate()
 
-  if (!user) return
+  if (!user) return <ErrorModal onRetry={() => navigate(`/`)} />
 
   const favoritesCampers = user?.favorites || []
 

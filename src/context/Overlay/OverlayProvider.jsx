@@ -6,8 +6,9 @@ export const OverlayProvider = ({ children }) => {
   const [authModalTab, setAuthModalTab] = useState('login')
   const [overlayProps, setOverlayProps] = useState({})
 
-  const openAuthModal = (tab = 'login') => {
+  const openAuthModal = (tab = 'login', props = {}) => {
     setAuthModalTab(tab)
+    setOverlayProps(props)
     setActiveOverlay('auth')
   }
 

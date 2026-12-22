@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ScrollToTopByClick } from '../../../utils/ScrollToTop/ScrollToTopByClick/ScrollToTopByClick'
 import { AuthModal } from '../../modals/AuthModal/AuthModal'
 import { CalendarModal } from '../../modals/CalendarModal/CalendarModal'
@@ -13,10 +14,15 @@ import { PasswordModal } from '../../modals/PasswordModal/PasswordModal'
 import { SeasonalPricingsModal } from '../../modals/SeasonalPricingsModal/SeasonalPricingsModal'
 import { InputModal } from '../../modals/InputModal/InputModal'
 import { ConfirmationModal } from '../../modals/ConfirmationModal/ConfirmationModal'
+import { useTranslation } from 'react-i18next'
 
 export const MainLayout = ({ children }) => {
-  const { activeOverlay } = useOverlayContext()
+  const { activeOverlay, openAuthModal, openConfirmationModal } =
+    useOverlayContext()
+  const { t } = useTranslation()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +35,49 @@ export const MainLayout = ({ children }) => {
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
+
+  const lastHandledKeyRef = useRef(null)
+
+  useEffect(() => {
+    if (lastHandledKeyRef.current === location.key) return
+
+    lastHandledKeyRef.current = location.key
+    const from = location.state?.from || '/'
+
+    const openLogin = location.state?.openLogin
+    const showRoleAlert = location.state?.showRoleAlert
+
+    if (openLogin) {
+      openConfirmationModal({
+        label: t('protectedRoutes.defaultLabelsForModal.needToLogin'),
+        onConfirm: () => {
+          openAuthModal('login', {
+            onLogin: () => navigate(from, { replace: true })
+          })
+        }
+      })
+    }
+
+    if (showRoleAlert) {
+      openConfirmationModal({
+        title: t('protectedRoutes.titlesForModal.roleAlert'),
+        label: t('protectedRoutes.labelsForModal.roleAlert'),
+        variant: 'cancel',
+        submitLabel: t('protectedRoutes.submitLabelsForModal.roleAlert')
+      })
+    }
+
+    return
+  }, [
+    location.key,
+    location.state?.openLogin,
+    location.state?.showRoleAlert,
+    location.state?.from,
+    openConfirmationModal,
+    openAuthModal,
+    navigate,
+    t
+  ])
 
   return (
     <S.LayoutContainer>

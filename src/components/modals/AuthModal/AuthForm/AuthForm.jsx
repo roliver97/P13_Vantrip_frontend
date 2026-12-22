@@ -6,7 +6,7 @@ import { useOverlayContext } from '../../../../hooks/useOverlayContext'
 
 export const AuthForm = () => {
   const { login, register } = useAuthContext()
-  const { authModalTab, closeOverlay } = useOverlayContext()
+  const { authModalTab, overlayProps, closeOverlay } = useOverlayContext()
   const { t } = useTranslation()
   const [formData, setFormData] = useState({
     firstName: '',
@@ -59,7 +59,9 @@ export const AuthForm = () => {
       }
 
       setError(null)
+      const onLogin = overlayProps?.onLogin
       closeOverlay()
+      onLogin?.()
     } catch (error) {
       setError(error.message)
     } finally {

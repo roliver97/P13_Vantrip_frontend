@@ -4,6 +4,7 @@ import { useAuthContext } from '../../../hooks/useAuthContext'
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
 import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 
+import myBookingsIcon from '../../../assets/icons/mybookings-icon-green.svg'
 import postIcon from '../../../assets/icons/pencil-icon-green.svg'
 import settingsIcon from '../../../assets/icons/settings-icon-green.svg'
 import emptyHeartIcon from '../../../assets/icons/empty-heart-icon-green.svg'
@@ -26,6 +27,11 @@ export const UserModal = () => {
     if (userId) {
       navigate(`/users/${userId}`)
     }
+  }
+
+  const handleMyBookingsNav = () => {
+    closeOverlay()
+    navigate(`/bookings/me`)
   }
 
   const handleCreateNav = () => {
@@ -75,6 +81,15 @@ export const UserModal = () => {
           </S.UserHeader>
         )}
         <S.MenuContainer onClick={(e) => e.stopPropagation()}>
+          <S.MenuButton
+            type='button'
+            variant={'userDropdown'}
+            onClick={handleMyBookingsNav}
+          >
+            <img src={myBookingsIcon} />
+            <p>{t('userDropdown.myBookings')}</p>
+          </S.MenuButton>
+
           <S.MenuButton
             type='button'
             variant={'userDropdown'}

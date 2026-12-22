@@ -13,6 +13,8 @@ import { Locations } from './pages/Locations/Locations'
 import { HowItWorks } from './pages/HowItWorks/HowItWorks'
 import { AboutUs } from './pages/AboutUs/AboutUs'
 import { ManageCampersStatus } from './pages/ManageCampersStatus/ManageCampersStatus'
+import { MyBookings } from './pages/MyBookings/MyBookings'
+import { ProtectedRoute } from './components/routing/ProtectedRoute'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -29,15 +31,58 @@ const App = () => {
           <Route path='/' element={<Home />} />
           <Route path='/campers/:id' element={<Camper />} />
           <Route path='/users/:id' element={<Profile />} />
-          <Route path='/settings/:id' element={<Settings />} />
-          <Route path='/create' element={<CamperEditor key='create' />} />
-          {/* We use `key` to reset internal `useState`s. */}
-          <Route path='/edit/:id' element={<CamperEditor key='edit' />} />
-          <Route path='/favorites' element={<Favorites />} />
           <Route path='/locations' element={<Locations />} />
           <Route path='/how-it-works' element={<HowItWorks />} />
           <Route path='/about-us' element={<AboutUs />} />
-          <Route path='/campers-status' element={<ManageCampersStatus />} />
+          <Route
+            path='/settings/:id'
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/create'
+            element={
+              <ProtectedRoute>
+                <CamperEditor key='create' />
+              </ProtectedRoute>
+            }
+          />
+          {/* We use `key` to reset internal `useState`s. */}
+          <Route
+            path='/edit/:id'
+            element={
+              <ProtectedRoute>
+                <CamperEditor key='edit' />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/favorites'
+            element={
+              <ProtectedRoute>
+                <Favorites />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/campers-status'
+            element={
+              <ProtectedRoute adminsOnly={true}>
+                <ManageCampersStatus />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/bookings/me'
+            element={
+              <ProtectedRoute>
+                <MyBookings />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </MainLayout>
     </>

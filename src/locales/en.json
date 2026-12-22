@@ -14,6 +14,18 @@
     "instructions": "How It Works",
     "about": "About"
   },
+  "protectedRoutes": {
+    "titlesForModal": {
+      "roleAlert": "RESTRICTED ACCESS"
+    },
+    "labelsForModal": {
+      "needToLogin": "You must log in before you can access the route.",
+      "roleAlert": "Access to this page is restricted to administrators"
+    },
+    "submitLabelsForModal": {
+      "roleAlert": "Agreed"
+    }
+  },
   "calendarModal": {
     "title": "Select the dates of your travel"
   },
@@ -43,11 +55,15 @@
       }
     }
   },
+  "confirmationModal": {
+    "defaultSubmitLabel": "Proceed"
+  },
   "userDropdown": {
     "profile": "Profile",
     "logout": "Log out",
     "settings": "Account Settings",
-    "create": "Post your camper",
+    "myBookings": "My Bookings",
+    "create": "Create a new camper",
     "favorites": "Favorite campers",
     "campersStatus": "Manage Campers Status"
   },
