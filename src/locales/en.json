@@ -38,7 +38,7 @@
   },
   "authModal": {
     "register": "Register",
-    "login": "Login",
+    "login": "Log in",
     "form": {
       "labels": {
         "name": "Name",
@@ -129,6 +129,7 @@
   },
   "bookingBox": {
     "title": "Book Camper",
+    "loginRequiredMsg": "Log in or create an account to make a reservation",
     "nav": { "dates": "DATES", "details": "DETAILS", "summary": "SUMMARY" },
     "calendarStep": {
       "title": "Select the dates of your travel",
@@ -157,7 +158,9 @@
     },
     "summaryStep": {
       "intro": "Your booking summary is ready:",
-      "success": "Thank you for your booking. In a production environment, a confirmation email with all the details would be sent to your inbox.",
+      "success": "Thank you for your booking. The booking will remain on hold. You will receive an email once the camper owner confirms your booking. ",
+      "successSpan": "In a production environment, a confirmation email with all the details would be sent to your inbox.",
+      "detailsSpan": "However, you can review the booking details in the 'My bookings' tab in the menu.",
       "nightsSufix": "nights",
       "detailsLabels": {
         "name": "Full name:",

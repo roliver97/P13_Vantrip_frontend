@@ -47,8 +47,6 @@ export const Locations = () => {
 
   const fetchedCampers = data?.campers
 
-  console.log(focusedCamper)
-
   if (loading) return <Spinner />
   if (error) {
     return (

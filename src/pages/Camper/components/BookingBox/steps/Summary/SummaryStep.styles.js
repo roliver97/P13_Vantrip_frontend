@@ -77,10 +77,16 @@ export const SuccessContainer = styled.div`
   border-radius: var(--radius-m);
   display: flex;
   flex-direction: column;
-  gap: var(--space-l);
+  gap: var(--space-xl);
   flex: 1;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: var(--space-xl);
+`
+
+export const NoteSpan = styled.span`
+  color: var(--vantrip-light);
 `
 
 export const BackHomeBtn = styled(DefaultButton)`

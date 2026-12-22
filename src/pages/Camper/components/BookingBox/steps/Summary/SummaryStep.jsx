@@ -11,11 +11,13 @@ import { Spinner } from '../../../../../../components/ui/common/Spinner/Spinner'
 import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 import { formatDate } from '../../../../../../utils/dateFormat'
 import { useEffect } from 'react'
+import { useAuthContext } from '../../../../../../hooks/useAuthContext'
 
 export const SummaryStep = () => {
   const { t, i18n } = useTranslation()
   const { bookingData, camper, resetBookingData, setIsBookingCompleted } =
     useCamperContext()
+  const { token } = useAuthContext()
   const navigate = useNavigate()
   const { data, loading, error, executeFetch, simulateFetch } = useFetch(800)
 
@@ -61,7 +63,7 @@ export const SummaryStep = () => {
       endDate: bookingData.endDate
     }
 
-    await executeFetch(() => createBooking(payload))
+    await executeFetch(() => createBooking(payload, token))
   }
 
   const formattedStartDate = formatDate(bookingData.startDate, i18n.language)
@@ -82,9 +84,13 @@ export const SummaryStep = () => {
       <StyledSteps.BaseStepContainer>
         <S.SuccessContainer>
           <p>{t('bookingBox.summaryStep.success')}</p>
+
           <span>
             ID: <strong>{createdBooking._id}</strong>
           </span>
+
+          <S.NoteSpan>{t('bookingBox.summaryStep.successSpan')}</S.NoteSpan>
+          <S.NoteSpan>{t('bookingBox.summaryStep.detailsSpan')}</S.NoteSpan>
           <S.BackHomeBtn
             type='button'
             disabled={loading}

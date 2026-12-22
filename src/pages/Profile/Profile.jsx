@@ -26,8 +26,6 @@ export const Profile = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, isAuthLoading])
 
-  console.log(user)
-
   const isOwnProfile = Boolean(user?._id === id)
   const isAdmin = Boolean(user?.role === 'admin')
   const isOwnProfileOrAdmin = isOwnProfile || isAdmin

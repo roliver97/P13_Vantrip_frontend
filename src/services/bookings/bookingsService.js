@@ -1,11 +1,16 @@
 import { API_URL } from '../../utils/constants/constants'
 
-export const createBooking = async (payload) => {
+export const createBooking = async (payload, token) => {
+  if (!token) {
+    throw new Error('Missing auth token to create booking')
+  }
+
   try {
     const response = await fetch(`${API_URL}/bookings`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
       },
       body: JSON.stringify(payload)
     })
@@ -76,6 +81,37 @@ export const getMyBookings = async (token) => {
     return data
   } catch (error) {
     console.error('Error in getMyBookings service:', error.message)
+    throw error
+  }
+}
+
+export const cancelBooking = async (bookingId, token) => {
+  if (!bookingId) {
+    throw new Error('Missing bookingId to cancel booking')
+  }
+  if (!token) {
+    throw new Error('Missing auth token to cancel booking')
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/bookings/${bookingId}`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      throw new Error(
+        errorData.message || 'Error cancelling this booking on server'
+      )
+    }
+
+    const data = await response.json()
+    return data
+  } catch (error) {
+    console.error('Error in cancelBooking service:', error.message)
     throw error
   }
 }

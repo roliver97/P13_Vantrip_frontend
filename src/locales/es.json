@@ -129,6 +129,7 @@
   },
   "bookingBox": {
     "title": "Reservar Camper",
+    "loginRequiredMsg": "Inicia sesión o crea una cuenta para realizar una reserva",
     "nav": { "dates": "FECHAS", "details": "DATOS", "summary": "RESUMEN" },
     "calendarStep": {
       "title": "Selecciona las fechas de tu viaje",
@@ -157,7 +158,9 @@
     },
     "summaryStep": {
       "intro": "El resumen de tu reserva está listo:",
-      "success": "Gracias por su reserva. En un entorno de producción, recibirías un correo electrónico con los detalles de la confirmación.",
+      "success": "Gracias por su reserva. La reserva permanecerá en espera. Recibirás un correo electrónico una vez que el propietario de la autocaravana confirme tu reserva.",
+      "successSpan": "En un entorno de producción, recibirías un correo electrónico con los detalles de la confirmación.",
+      "detailsSpan": "No obstante, puedes revisar los detalles de la reserva en la pestaña 'Mis reservas' del menú.",
       "nightsSufix": "noches",
       "detailsLabels": {
         "name": "Nombre completo:",
@@ -361,6 +364,23 @@
       "title": "Motivo del rechazo",
       "label": "Explica por qué rechazas esta camper:",
       "placeholder": "Ej.: Faltan fotos del interior..."
+    }
+  },
+  "myBookings": {
+    "title": "Mis reservas",
+    "emptyMsg": "Todavía no tienes ninguna reserva.",
+    "bookingCard": {
+      "total": "Total",
+      "cancelBtn": "Cancelar reserva",
+      "spinnerMsg": "Cargando tus reservas...",
+      "status": {
+        "statusPrefix": "Estado",
+        "statusTypes": {
+          "pending": "Pendiente",
+          "confirmed": "Confirmada",
+          "cancelled": "Cancelada"
+        }
+      }
     }
   }
 }

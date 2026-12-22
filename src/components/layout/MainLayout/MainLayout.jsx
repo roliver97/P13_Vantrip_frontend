@@ -15,10 +15,12 @@ import { SeasonalPricingsModal } from '../../modals/SeasonalPricingsModal/Season
 import { InputModal } from '../../modals/InputModal/InputModal'
 import { ConfirmationModal } from '../../modals/ConfirmationModal/ConfirmationModal'
 import { useTranslation } from 'react-i18next'
+import { useAuthContext } from '../../../hooks/useAuthContext'
 
 export const MainLayout = ({ children }) => {
   const { activeOverlay, openAuthModal, openConfirmationModal } =
     useOverlayContext()
+  const { user, token } = useAuthContext()
   const { t } = useTranslation()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
   const location = useLocation()
@@ -37,19 +39,24 @@ export const MainLayout = ({ children }) => {
   }, [])
 
   const lastHandledKeyRef = useRef(null)
+  const tRef = useRef(t)
+  useEffect(() => {
+    tRef.current = t
+  }, [t])
 
   useEffect(() => {
     if (lastHandledKeyRef.current === location.key) return
 
-    lastHandledKeyRef.current = location.key
-    const from = location.state?.from || '/'
-
     const openLogin = location.state?.openLogin
     const showRoleAlert = location.state?.showRoleAlert
+    const from = location.state?.from || '/'
 
-    if (openLogin) {
+    if (!openLogin && !showRoleAlert) return
+    lastHandledKeyRef.current = location.key
+
+    if (openLogin && !token && !user) {
       openConfirmationModal({
-        label: t('protectedRoutes.defaultLabelsForModal.needToLogin'),
+        label: tRef.current('protectedRoutes.labelsForModal.needToLogin'),
         onConfirm: () => {
           openAuthModal('login', {
             onLogin: () => navigate(from, { replace: true })
@@ -60,23 +67,27 @@ export const MainLayout = ({ children }) => {
 
     if (showRoleAlert) {
       openConfirmationModal({
-        title: t('protectedRoutes.titlesForModal.roleAlert'),
-        label: t('protectedRoutes.labelsForModal.roleAlert'),
+        title: tRef.current('protectedRoutes.titlesForModal.roleAlert'),
+        label: tRef.current('protectedRoutes.labelsForModal.roleAlert'),
         variant: 'cancel',
-        submitLabel: t('protectedRoutes.submitLabelsForModal.roleAlert')
+        submitLabel: tRef.current(
+          'protectedRoutes.submitLabelsForModal.roleAlert'
+        )
       })
     }
 
-    return
+    navigate(location.pathname, { replace: true, state: {} })
   }, [
     location.key,
+    location.pathname,
     location.state?.openLogin,
     location.state?.showRoleAlert,
     location.state?.from,
+    token,
+    user,
     openConfirmationModal,
     openAuthModal,
-    navigate,
-    t
+    navigate
   ])
 
   return (

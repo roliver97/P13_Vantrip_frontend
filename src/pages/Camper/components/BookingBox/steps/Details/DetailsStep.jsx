@@ -4,6 +4,7 @@ import * as StyledSteps from '../Steps.styles'
 import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../../../hooks/useCamperContext'
+import { useAuthContext } from '../../../../../../hooks/useAuthContext'
 
 const EMPTY_DETAILS_FIELDS = {
   name: '',
@@ -14,21 +15,20 @@ const EMPTY_DETAILS_FIELDS = {
 export const DetailsStep = ({ onNext }) => {
   const { t } = useTranslation()
   const { bookingData, updateBookingData } = useCamperContext()
+  const { user } = useAuthContext()
+
+  const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ')
 
   const [values, setValues] = useState({
     camper: bookingData.details?.camper || '',
-    name: bookingData.details?.name || '',
-    email: bookingData.details?.email || '',
+    name: bookingData.details?.name || fullName || '',
+    email: bookingData.details?.email || user.email || '',
     phone: bookingData.details?.phone || ''
   })
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setValues((prev) => ({ ...prev, [name]: value }))
-
-    updateBookingData({
-      details: EMPTY_DETAILS_FIELDS
-    })
   }
 
   const phoneDigitsCount = values.phone.replace(/\D/g, '').length

@@ -1,9 +1,14 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuthContext } from '../../hooks/useAuthContext'
+import { Spinner } from '../ui/common/Spinner/Spinner'
 
 export const ProtectedRoute = ({ children, adminsOnly = false }) => {
-  const { user, token } = useAuthContext()
+  const { user, token, isAuthLoading } = useAuthContext()
   const location = useLocation()
+
+  if (isAuthLoading) {
+    return <Spinner />
+  }
 
   if (!user || !token) {
     return (
