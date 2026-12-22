@@ -223,6 +223,7 @@
       "edit": "Editar camper"
     },
     "form": {
+      "imagesInputSliderSufix": "IMÁGENES SUBIDAS",
       "labels": {
         "title": "Título del anuncio",
         "brand": "Marca del vehículo",
@@ -257,6 +258,11 @@
       "deleteBtn": {
         "delete": "Borrar camper",
         "loading": "Eliminando..."
+      },
+      "deleteModal": {
+        "title": "Eliminar Camper",
+        "label": "¿Estás seguro de que quieres eliminar esta camper? Este proceso no se puede deshacer.",
+        "submitLabel": "Continuar"
       }
     }
   },

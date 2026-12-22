@@ -36,9 +36,9 @@ export const CamperListItem = ({
   const handleStatusSubmit = () => {
     if (localStatus.status === 'rejected') {
       openInputModal({
-        title: 'Motiu del rebuig',
-        label: 'Explica per què rebutges aquesta camper:',
-        placeholder: 'Ex: Falten fotos de l’interior...',
+        title: t(`manageCampersStatus.rejectionModal.title`),
+        label: t(`manageCampersStatus.rejectionModal.label`),
+        placeholder: t(`manageCampersStatus.rejectionModal.placeholder`),
         initialValue: localStatus.rejectionReason,
         inputType: 'textarea',
         onModalSubmit: (payload) => {
@@ -56,14 +56,24 @@ export const CamperListItem = ({
     onStatusChange?.(camper._id, localStatus)
   }
 
+  const isDiscontinued = camper.status === 'discontinued'
+
   return (
     <S.VanCard $fixedFlexDirection={Boolean(showStatus)}>
       <S.VanLink
         to={
-          camper.status === 'approved'
-            ? `/campers/${camper._id}`
-            : `/edit/${camper._id}`
+          isDiscontinued
+            ? '#'
+            : camper.status === 'approved'
+              ? `/campers/${camper._id}`
+              : `/edit/${camper._id}`
         }
+        $disabled={isDiscontinued}
+        aria-disabled={isDiscontinued}
+        onClick={(e) => {
+          if (isDiscontinued) e.preventDefault()
+        }}
+        $status={camper.status}
       >
         <S.VanImgWrapper>
           <ItemsSlider items={camper.images} />
@@ -96,7 +106,7 @@ export const CamperListItem = ({
             {showFavoriteButton && (
               <S.VanFavoriteButton camperId={camper._id} />
             )}
-            {showEditButton && (
+            {showEditButton && camper.status !== 'discontinued' && (
               <S.VanEditButton linkTo={`/edit/${camper._id}`} />
             )}
             {showOwnerAvatar && <VanOwnerLink camper={camper} />}
@@ -106,7 +116,7 @@ export const CamperListItem = ({
       {showStatus && (
         <S.VanStatusOptionsWrapper>
           <S.StatusSelect
-            $variant={camper.status}
+            $status={camper.status}
             disabled={true}
             $disabled={true}
           >
@@ -119,7 +129,7 @@ export const CamperListItem = ({
         <S.VanStatusOptionsWrapper>
           <S.StatusSelect
             value={localStatus.status}
-            $variant={localStatus.status}
+            $status={localStatus.status}
             onChange={(e) =>
               setLocalStatus((prev) => ({ ...prev, status: e.target.value }))
             }

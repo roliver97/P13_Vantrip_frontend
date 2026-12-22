@@ -12,6 +12,7 @@ import { ImageLightboxModal } from '../../modals/ImageLightboxModal/ImageLightbo
 import { PasswordModal } from '../../modals/PasswordModal/PasswordModal'
 import { SeasonalPricingsModal } from '../../modals/SeasonalPricingsModal/SeasonalPricingsModal'
 import { InputModal } from '../../modals/InputModal/InputModal'
+import { ConfirmationModal } from '../../modals/ConfirmationModal/ConfirmationModal'
 
 export const MainLayout = ({ children }) => {
   const { activeOverlay } = useOverlayContext()
@@ -49,6 +50,7 @@ export const MainLayout = ({ children }) => {
       {activeOverlay === 'password' && <PasswordModal />}
       {activeOverlay === 'seasonal' && <SeasonalPricingsModal />}
       {activeOverlay === 'input' && <InputModal />}
+      {activeOverlay === 'confirmation' && <ConfirmationModal />}
     </S.LayoutContainer>
   )
 }

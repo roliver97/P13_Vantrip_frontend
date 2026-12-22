@@ -4,12 +4,18 @@ import {
   formFieldStyles,
   submitBtnStyles
 } from '../../styles/common/form.styles'
+import { device } from '../../styles/breakpoints'
 
 export const SettingsContainer = styled.div`
   display: flex;
   flex: 1;
   position: relative;
   overflow: hidden;
+  flex-direction: column;
+
+  ${device.laptop} {
+    flex-direction: row;
+  }
 `
 export const BlurredBg = styled.img`
   position: absolute;
@@ -30,10 +36,19 @@ export const AvatarWrapper = styled.div`
   flex-direction: column;
   backdrop-filter: brightness(130%);
   gap: var(--space-s);
-  flex: 1;
+  width: 100%;
+  padding: var(--space-s);
+
   justify-content: center;
   align-items: center;
   box-shadow: var(--vantrip-box-shadow);
+
+  ${device.laptop} {
+    max-width: 500px;
+
+    width: auto;
+    flex: 1;
+  }
 `
 
 export const TitleWrapper = styled.div`
@@ -46,11 +61,15 @@ export const TitleWrapper = styled.div`
 
 export const ImageWrapper = styled.div`
   position: relative;
-  width: 95%;
-  max-width: 500px;
+
+  max-width: 200px;
   aspect-ratio: 1 / 1;
   z-index: 1;
   box-shadow: var(--vantrip-box-shadow-lighter);
+
+  ${device.laptop} {
+    max-width: 500px;
+  }
 
   &:hover {
     transform: scale(1.01);
@@ -90,20 +109,26 @@ export const IconOverlay = styled.div`
 `
 
 export const AvatarFakeInput = styled.button`
-  width: 95%;
+  width: 100%;
   text-align: center;
   ${actionButtonStyles}
 `
 
 export const SettingsForm = styled.form`
   display: flex;
-  padding: 0 var(--space-3xl);
+  padding: var(--space-m);
   flex-direction: column;
   flex: 5;
   gap: var(--space-s);
+  width: 100%;
 
   align-self: center;
   justify-content: center;
+
+  ${device.laptop} {
+    padding: 0 var(--space-l);
+    flex: 1;
+  }
 `
 
 export const PasswordBtn = styled.button`

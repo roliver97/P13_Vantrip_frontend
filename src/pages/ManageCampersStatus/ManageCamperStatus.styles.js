@@ -55,7 +55,7 @@ export const FilterButton = styled(DefaultButton)`
         `
       : css`
           background-color: transparent;
-          color: var(--vantrip-secondary);
+          color: var(--vantrip-light);
         `};
 `
 

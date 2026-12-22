@@ -5,6 +5,57 @@ import { FavoriteButton } from '../../../common/FavoriteButton/FavoriteButton'
 import { EditButton } from '../../../common/EditButton/EditButton'
 import { DefaultButton } from '../../../common/DefaultButton/DefaultButton'
 
+const STATUS_PALETTE = {
+  approved: {
+    bg: 'var(--vantrip-primary)',
+    color: 'var(--vantrip-light)',
+    mixPercent: '0%'
+  },
+  pending: {
+    bg: 'orange',
+    color: '#973c00',
+    mixPercent: '20%'
+  },
+  rejected: {
+    bg: '#f75e3f',
+    color: '#770000',
+    mixPercent: '20%'
+  },
+  workshop: {
+    bg: '#c7c7c7',
+    color: '#2e2e2e',
+    mixPercent: '40%'
+  },
+  discontinued: {
+    bg: '#424242',
+    color: 'var(--vantrip-white)',
+    mixPercent: '0%'
+  }
+}
+
+const getSelectVariantStyles = ($status) => {
+  const theme = STATUS_PALETTE[$status]
+  if (!theme) return null
+
+  return css`
+    background-color: ${theme.bg};
+    color: ${theme.color};
+  `
+}
+
+const getLinkStatusStyles = ($status) => {
+  const theme = STATUS_PALETTE[$status]
+  if (!theme) return null
+
+  return css`
+    background-color: color-mix(
+      in srgb,
+      var(--vantrip-primary) ${theme.mixPercent},
+      ${theme.bg}
+    );
+  `
+}
+
 export const VanCard = styled.div`
   position: relative;
   display: flex;
@@ -48,6 +99,8 @@ export const VanLink = styled(Link)`
   background-color: var(--vantrip-primary);
   transition: transform 0.1s ease;
 
+  ${({ $status }) => getLinkStatusStyles($status)}
+
   &:hover {
     transform: scale(1.01);
   }
@@ -67,6 +120,17 @@ export const VanLink = styled(Link)`
   &:active {
     color: var(--vantrip-white);
   }
+
+  ${({ $disabled }) => {
+    if ($disabled) {
+      return css`
+        cursor: default;
+        &:hover {
+          transform: none;
+        }
+      `
+    }
+  }}
 `
 
 export const VanImgWrapper = styled.div`
@@ -224,40 +288,7 @@ export const StatusSelect = styled.select`
   font-weight: 500;
   padding: var(--space-xs) 0;
 
-  ${({ $variant }) => {
-    switch ($variant) {
-      case 'approved':
-        return css`
-          background-color: var(--vantrip-light);
-        `
-      case 'pending':
-        return css`
-          background-color: orange;
-          color: #973c00;
-        `
-      case 'rejected':
-        return css`
-          background-color: #f75e3f;
-          color: #910000;
-        `
-      case 'workshop':
-        return css`
-          background-color: #c7c7c7;
-          color: #8b8b8b;
-        `
-      case 'discontinued':
-        return css`
-          background-color: #424242;
-          color: var(--vantrip-white);
-        `
-      case 'disabled':
-        return css`
-          &:hover {
-            cursor: not-allowed;
-          }
-        `
-    }
-  }}
+  ${({ $status }) => getSelectVariantStyles($status)}
 
   ${({ $disabled }) => {
     if ($disabled)

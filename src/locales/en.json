@@ -222,6 +222,7 @@
       "edit": "Edit camper"
     },
     "form": {
+      "imagesInputSliderSufix": "UPLOADED IMAGES",
       "labels": {
         "title": "Ad title",
         "brand": "Vehicle brand",
@@ -256,6 +257,11 @@
       "deleteBtn": {
         "delete": "Delete this camper",
         "loading": "Deleting..."
+      },
+      "deleteModal": {
+        "title": "Delete Camper",
+        "label": "Are you sure you want to delete this camper? This process cannot be undone.",
+        "submitLabel": "Proceed"
       }
     }
   },

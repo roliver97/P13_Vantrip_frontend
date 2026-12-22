@@ -10,7 +10,8 @@ import {
   deleteCamperImageService,
   deleteCamperService,
   getCamper,
-  updateCamperService
+  updateCamperService,
+  updateCamperStatusService
 } from '../../services/campers/campersService'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { ItemsSlider } from '../../components/ui/common/ItemsSlider/ItemsSlider'
@@ -53,7 +54,8 @@ export const CamperEditor = () => {
     setError: fetchSetErrorDELETE
   } = useFetch(800, false)
 
-  const { openSeasonalPricingsModal } = useOverlayContext()
+  const { openSeasonalPricingsModal, openConfirmationModal } =
+    useOverlayContext()
   const { user, token } = useAuthContext()
 
   const [formData, setFormData] = useState(INITIAL_FORM)
@@ -68,10 +70,13 @@ export const CamperEditor = () => {
   const [currentImgIndex, setCurrentImgIndex] = useState(0)
   const [previewImagesUrls, setPreviewImagesUrls] = useState([])
 
+  const [fetchedCamper, setFetchedCamper] = useState({})
+
   const imagesInputRef = useRef(null)
 
   const { id } = useParams()
   const isEditMode = Boolean(id)
+  const userIsAdmin = user?.role === 'admin'
 
   useEffect(() => {
     if (!isEditMode) return
@@ -80,6 +85,13 @@ export const CamperEditor = () => {
       const response = await fetchExecuteGET(() => getCamper(id, token))
       const camper = response?.camper ?? response
       if (!camper) return
+
+      if (camper.status === 'discontinued') {
+        navigate(user ? `/users/${user._id}` : '/', { replace: true })
+        return
+      }
+
+      setFetchedCamper(camper)
 
       setFormData({
         title: camper.title || '',
@@ -109,7 +121,7 @@ export const CamperEditor = () => {
       case 'defaultPricePerDay':
         return { type: 'number', min: 1 }
       case 'capacity':
-        return { type: 'number', min: 1 }
+        return { type: 'number', min: 1, max: 10, step: 1 }
       default:
         return { type: 'text' }
     }
@@ -267,16 +279,38 @@ export const CamperEditor = () => {
 
   const handleDeleteCamper = async (e) => {
     e.preventDefault()
-    const deleted = await fetchExecuteDELETE(() =>
-      deleteCamperService(id, token)
-    )
 
-    if (deleted) {
-      navigate(user ? `/users/${user._id}` : '/')
-    }
+    openConfirmationModal({
+      title: t('camperEditor.form.deleteModal.title'),
+      label: t('camperEditor.form.deleteModal.label'),
+      submitLabel: t('camperEditor.form.deleteModal.submitLabel'),
+      onConfirm: async () => {
+        if (userIsAdmin) {
+          const deleted = await fetchExecuteDELETE(() =>
+            deleteCamperService(id, token)
+          )
+
+          if (deleted) {
+            navigate(user ? `/users/${user._id}` : '/')
+          }
+          return
+        }
+
+        const discontinued = await updateCamperStatusService(
+          fetchedCamper._id,
+          { status: 'discontinued' },
+          token
+        )
+
+        if (discontinued) {
+          navigate(user ? `/users/${user._id}` : '/', { replace: true })
+        }
+      }
+    })
   }
 
   if (fetchLoadingGET) return <Spinner />
+  if (isEditMode && fetchedCamper?.status === 'discontinued') return null
   if (fetchErrorGET || fetchErrorDELETE) {
     return (
       <ErrorModal
@@ -311,7 +345,10 @@ export const CamperEditor = () => {
                   <img src={binIcon} alt='Delete image icon' />
                 </S.DeleteImageBtn>
               )}
-              <p>{previewImagesUrls.length}/8</p>
+              <p>
+                {previewImagesUrls.length}/8{' '}
+                <span>{t('camperEditor.form.imagesInputSliderSufix')}</span>
+              </p>
             </S.ImagesOptionsWrapper>
             <S.FormField>
               <label htmlFor='images'>

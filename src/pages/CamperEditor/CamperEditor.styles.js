@@ -105,6 +105,11 @@ export const ImagesOptionsWrapper = styled.div`
     font-weight: 600;
     flex: 1;
     text-align: end;
+
+    span {
+      font-weight: 300;
+      font-size: 0.7rem;
+    }
   }
 `
 
