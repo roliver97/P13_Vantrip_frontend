@@ -115,3 +115,65 @@ export const cancelBooking = async (bookingId, token) => {
     throw error
   }
 }
+
+export const getAllBookings = async (token) => {
+  if (!token) {
+    throw new Error('Missing auth token to get all bookings')
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/bookings`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      throw new Error(
+        errorData.message || 'Error getting all bookings from the server'
+      )
+    }
+
+    const data = await response.json()
+    return data
+  } catch (error) {
+    console.error('Error in getAllBookings service:', error.message)
+    throw error
+  }
+}
+
+export const updateBookingStatusService = async (
+  id,
+  { status, rejectionReason = '' },
+  token
+) => {
+  if (!id) {
+    throw new Error('Missing bookingId to moderate booking')
+  }
+  if (!token) {
+    throw new Error('Missing auth token to moderate booking')
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/bookings/${id}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ status, rejectionReason })
+    })
+
+    const data = await response.json()
+    if (!response.ok) {
+      throw new Error(data.message || 'Error moderating booking status')
+    }
+
+    return data
+  } catch (error) {
+    console.error('Error in moderateBooking service:', error.message)
+    throw error
+  }
+}

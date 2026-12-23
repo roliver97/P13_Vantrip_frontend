@@ -284,7 +284,7 @@ export const CamperEditor = () => {
       title: t('camperEditor.form.deleteModal.title'),
       label: t('camperEditor.form.deleteModal.label'),
       submitLabel: t('camperEditor.form.deleteModal.submitLabel'),
-      variant: 'delete',
+      buttonVariant: 'delete',
       onConfirm: async () => {
         if (userIsAdmin) {
           const deleted = await fetchExecuteDELETE(() =>

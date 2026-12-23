@@ -6,8 +6,8 @@ export const PageContentContainer = styled.div`
   gap: var(--space-m);
   padding: var(--space-m);
   width: 100%;
-  min-height: 100%;
   flex-direction: column;
+  height: calc(100svh - 72px);
 
   ${device.laptop} {
     flex-direction: row;
@@ -16,7 +16,6 @@ export const PageContentContainer = styled.div`
   flex-direction: column;
 
   ${device.laptop} {
-    height: calc(100svh - 72px);
     flex-direction: row;
   }
 `
@@ -25,13 +24,9 @@ export const MapWrapper = styled.div`
   width: 100%;
   height: 350px;
   flex-shrink: 0;
-
-  ${device.tablet} {
-    height: 420px;
-  }
+  flex: 1;
 
   ${device.laptop} {
-    flex: 1;
     width: auto;
     height: 100%;
     position: sticky;

@@ -55,8 +55,10 @@ export const CampersList = ({
                 type='search'
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder='Filtra per model, marca o ciutat...'
-                aria-label='Filtra campers'
+                placeholder={t(
+                  'campersList.searchInput.defaultCampersPlaceholder'
+                )}
+                aria-label='Filter campers input'
               />
             </S.InputField>
 

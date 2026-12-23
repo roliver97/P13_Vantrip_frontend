@@ -1,0 +1,157 @@
+import { useTranslation } from 'react-i18next'
+import * as S from './BookingCard.styles'
+import { ItemsSlider } from '../../../common/ItemsSlider/ItemsSlider'
+import { useOverlayContext } from '../../../../../hooks/useOverlayContext'
+import { useState } from 'react'
+
+const STATUS_OPTIONS = ['pending', 'confirmed', 'cancelled', 'rejected']
+
+export const BookingCard = ({
+  booking,
+  onCancel,
+  showManageStatus = false,
+  onStatusChange
+}) => {
+  const { t } = useTranslation()
+  const { openInputModal } = useOverlayContext()
+  const [localStatus, setLocalStatus] = useState({
+    status: booking.status,
+    rejectionReason: booking.rejectionReason || ''
+  })
+
+  const statusHasChanges =
+    localStatus.status !== booking.status ||
+    localStatus.rejectionReason !== (booking.rejectionReason || '')
+
+  const handleStatusSubmit = () => {
+    if (localStatus.status === 'rejected') {
+      openInputModal({
+        title: t('manager.manageBookings.rejectionModal.title'),
+        label: t('manager.manageBookings.rejectionModal.label'),
+        placeholder: t('manager.manageBookings.rejectionModal.placeholder'),
+        initialValue: localStatus.rejectionReason,
+        inputType: 'textarea',
+        onModalSubmit: (payload) => {
+          const reason = typeof payload === 'string' ? payload.trim() : ''
+          const updatedStatus = {
+            status: 'rejected',
+            rejectionReason: reason
+          }
+          setLocalStatus(updatedStatus)
+          onStatusChange?.(booking._id, updatedStatus)
+        }
+      })
+      return
+    }
+
+    const updatedStatus = {
+      status: localStatus.status,
+      rejectionReason: ''
+    }
+    setLocalStatus(updatedStatus)
+    onStatusChange?.(booking._id, updatedStatus)
+  }
+
+  const canUserCancel =
+    !showManageStatus &&
+    onCancel &&
+    booking.status !== 'cancelled' &&
+    booking.status !== 'rejected'
+
+  const camper = booking.camper || {}
+
+  const formattedStart = booking.startDate
+    ? new Date(booking.startDate).toLocaleDateString()
+    : ''
+  const formattedEnd = booking.endDate
+    ? new Date(booking.endDate).toLocaleDateString()
+    : ''
+
+  return (
+    <S.BookingCard>
+      <S.BookingImgWrapper>
+        <ItemsSlider items={booking.camper.images} />
+      </S.BookingImgWrapper>
+      <S.BookingContentWrapper>
+        <S.BookingTitle>{camper.title || 'Camper'}</S.BookingTitle>
+        <p>
+          {t('myBookings.bookingCard.owner')} -{' '}
+          <span>
+            {camper.owner.firstName} {camper.owner.lastName}
+          </span>
+        </p>
+        {camper?.location && <span>{camper.location}</span>}
+        <p>
+          {camper.brand} - {camper.modelName}
+        </p>
+
+        <p>
+          {formattedStart} - {formattedEnd}
+        </p>
+        <p>{booking.totalPrice} €</p>
+
+        {booking.status === 'rejected' && booking.rejectionReason && (
+          <S.RejectionReasonText>
+            {booking.rejectionReason}
+          </S.RejectionReasonText>
+        )}
+      </S.BookingContentWrapper>
+
+      {canUserCancel && (
+        <S.BookingStatusOptionsWrapper>
+          <S.CancelButton
+            type='button'
+            onClick={() => onCancel(booking._id)}
+            variant={'delete'}
+          >
+            {t('myBookings.cancelButton')}
+          </S.CancelButton>
+        </S.BookingStatusOptionsWrapper>
+      )}
+
+      {showManageStatus && (
+        <S.BookingStatusOptionsContainer>
+          <S.BookerInfoWrapper>
+            <h5>BOOKER INFO</h5>
+            <S.BookerInfoField>
+              <span>{booking.name}</span>
+            </S.BookerInfoField>
+            <S.BookerInfoField>
+              <span>{booking.email}</span>
+            </S.BookerInfoField>
+            <S.BookerInfoField>
+              <span>{booking.phone}</span>
+            </S.BookerInfoField>
+          </S.BookerInfoWrapper>
+          <S.StatusOptionsWrapper>
+            <S.StatusSelect
+              value={localStatus.status}
+              $status={localStatus.status}
+              onChange={(e) =>
+                setLocalStatus((prev) => ({
+                  ...prev,
+                  status: e.target.value
+                }))
+              }
+            >
+              {STATUS_OPTIONS.map((status) => (
+                <option key={status} value={status}>
+                  {t(`manager.manageBookings.filters.${status}`)}
+                </option>
+              ))}
+            </S.StatusSelect>
+            {statusHasChanges && (
+              <S.SubmitStatusButton
+                type='button'
+                disabled={!statusHasChanges}
+                onClick={handleStatusSubmit}
+              >
+                SEND
+              </S.SubmitStatusButton>
+            )}
+          </S.StatusOptionsWrapper>
+        </S.BookingStatusOptionsContainer>
+      )}
+    </S.BookingCard>
+  )
+}

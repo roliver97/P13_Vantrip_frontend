@@ -71,9 +71,8 @@ export const CamperListItem = ({
           <ItemsSlider items={camper.images} />
         </S.VanImgWrapper>
         <S.VanContentWrapper>
-          <div>
-            <S.VanTitle>{camper.title}</S.VanTitle>
-          </div>
+          <S.VanTitle>{camper.title}</S.VanTitle>
+
           <div>
             <p>
               {camper.brand} - {camper.modelName}
@@ -112,7 +111,9 @@ export const CamperListItem = ({
             disabled={true}
             $disabled={true}
           >
-            <option>{t(`manageCampersStatus.filters.${camper.status}`)}</option>
+            <option>
+              {t(`manager.manageCampers.filters.${camper.status}`)}
+            </option>
           </S.StatusSelect>
         </S.VanStatusOptionsWrapper>
       )}
@@ -128,7 +129,7 @@ export const CamperListItem = ({
           >
             {STATUS_OPTIONS.map((status) => (
               <option key={status} value={status}>
-                {t(`manageCampersStatus.filters.${status}`)}
+                {t(`manager.manageCampers.filters.${status}`)}
               </option>
             ))}
           </S.StatusSelect>
