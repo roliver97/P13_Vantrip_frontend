@@ -12,9 +12,9 @@ import { Favorites } from './pages/Favorites/Favorites'
 import { Locations } from './pages/Locations/Locations'
 import { HowItWorks } from './pages/HowItWorks/HowItWorks'
 import { AboutUs } from './pages/AboutUs/AboutUs'
-import { ManageCampersStatus } from './pages/ManageCampersStatus/ManageCampersStatus'
 import { MyBookings } from './pages/MyBookings/MyBookings'
 import { ProtectedRoute } from './components/routing/ProtectedRoute'
+import { Manager } from './pages/Manager/Manager'
 
 const App = () => {
   console.log('RENDER APP <App/>')
@@ -71,7 +71,7 @@ const App = () => {
             path='/campers-status'
             element={
               <ProtectedRoute adminsOnly={true}>
-                <ManageCampersStatus />
+                <Manager />
               </ProtectedRoute>
             }
           />

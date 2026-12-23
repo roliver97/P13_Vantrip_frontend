@@ -8,7 +8,7 @@ export const ConfirmationModal = () => {
   const { activeOverlay, closeOverlay, overlayProps } = useOverlayContext()
   const { t } = useTranslation()
 
-  const { onConfirm, title, label, submitLabel, variant } = overlayProps
+  const { onConfirm, title, label, submitLabel, buttonVariant } = overlayProps
 
   const isOpen = activeOverlay === 'confirmation'
 
@@ -33,7 +33,7 @@ export const ConfirmationModal = () => {
       <FlexContainer>
         <S.ConfirmationForm onSubmit={handleSubmit}>
           <label>{label}</label>
-          <S.SubmitBtn type='submit' variant={variant}>
+          <S.SubmitBtn type='submit' variant={buttonVariant}>
             {submitLabel ?? t('confirmationModal.defaultSubmitLabel')}
           </S.SubmitBtn>
         </S.ConfirmationForm>

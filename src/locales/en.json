@@ -178,6 +178,12 @@
       "spinnerMsg": "Loading your booking summary..."
     }
   },
+  "campersList": {
+    "searchInput": {
+      "defaultCampersPlaceholder": "Filter by model, brand, or city...",
+      "defaultEmptyListMsg": "There are no matching campers."
+    }
+  },
   "profile": {
     "userDetails": {
       "infoFields": {
@@ -363,6 +369,68 @@
       "title": "Rejection reason",
       "label": "Explain why you are rejecting this camper:",
       "placeholder": "e.g., Interior photos are missing..."
+    }
+  },
+  "myBookings": {
+    "title": "My bookings",
+    "emptyMsg": "You don't have any bookings yet.",
+    "spinnerMsg": "Loading your bookings...",
+    "bookingCard": {
+      "owner": "Owner",
+      "total": "Total",
+      "cancelBtn": "Cancel booking",
+      "status": {
+        "statusPrefix": "Status",
+        "statusTypes": {
+          "pending": "Pending",
+          "confirmed": "Confirmed",
+          "cancelled": "Cancelled",
+          "rejected": "Rejected"
+        }
+      }
+    },
+    "cancelModal": {
+      "title": "Cancel booking",
+      "label": "Are you sure you want to cancel this booking? This action cannot be undone.",
+      "submitLabel": "Cancel booking",
+      "spinnerMsg": "Cancelling booking..."
+    }
+  },
+  "bookingsList": {
+    "emptyMsg": "There are no bookings yet.",
+    "searchInput": {
+      "defaultPlaceholder": "Filter by camper's owner, model, brand or city...",
+      "defaultEmptyListMsg": "No results match your search."
+    }
+  },
+  "manager": {
+    "categories": { "campers": "Campers", "bookings": "Bookings" },
+    "manageCampers": {
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "rejected": "Rejected",
+        "workshop": "In the workshop",
+        "discontinued": "Discontinued",
+        "approved": "Approved"
+      },
+      "campersList": {
+        "title": "Modify the status of a camper",
+        "emptyMessage": "No campers match the selected filter"
+      }
+    },
+    "manageBookings": {
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled",
+        "confirmed": "Confirmed"
+      },
+      "bookingsList": {
+        "title": "Modify the status of a booking",
+        "emptyMessage": "No bookings match the selected filter"
+      }
     }
   }
 }

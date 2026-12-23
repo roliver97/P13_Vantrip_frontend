@@ -178,6 +178,12 @@
       "spinnerMsg": "Cargando el resumen de tu reserva..."
     }
   },
+  "campersList": {
+    "searchInput": {
+      "defaultCampersPlaceholder": "Filtrar por modelo, marca o ciudad...",
+      "defaultEmptyListMsg": "No existen resultados que coincidan con tu búsqueda."
+    }
+  },
   "profile": {
     "userDetails": {
       "infoFields": {
@@ -191,7 +197,7 @@
     "campersList": {
       "searchInput": {
         "placeholder": "Filtrar por modelo, marca o ciudad...",
-        "emptyListMsg": "No hay resultados que coincidan."
+        "emptyListMsg": "No existen resultados que coincidan con tu búsqueda."
       },
       "postedCampers": {
         "title": "Campers de",
@@ -369,17 +375,62 @@
   "myBookings": {
     "title": "Mis reservas",
     "emptyMsg": "Todavía no tienes ninguna reserva.",
+    "spinnerMsg": "Cargando tus reservas...",
     "bookingCard": {
+      "owner": "Propietario/a",
       "total": "Total",
       "cancelBtn": "Cancelar reserva",
-      "spinnerMsg": "Cargando tus reservas...",
       "status": {
         "statusPrefix": "Estado",
         "statusTypes": {
           "pending": "Pendiente",
           "confirmed": "Confirmada",
-          "cancelled": "Cancelada"
+          "cancelled": "Cancelada",
+          "rejected": "Rechazada"
         }
+      }
+    },
+    "cancelModal": {
+      "title": "Cancelar reserva",
+      "label": "¿Estás seguro de que quieres cancelar esta reserva? Esta acción no se puede deshacer.",
+      "submitLabel": "Cancelar reserva",
+      "spinnerMsg": "Cancelando la reserva..."
+    }
+  },
+  "bookingsList": {
+    "emptyMsg": "Aún no hay ninguna reserva.",
+    "searchInput": {
+      "defaultPlaceholder": "Filtra por propietario, modelo, marca o ciudad de la camper...",
+      "defaultEmptyListMsg": "No hay resultados que coincidan con tu búsqueda."
+    }
+  },
+  "manager": {
+    "categories": { "campers": "Campers", "bookings": "Reservas" },
+    "manageCampers": {
+      "filters": {
+        "all": "Todas",
+        "pending": "Pendientes",
+        "rejected": "Rechazadas",
+        "workshop": "En el taller",
+        "discontinued": "Retiradas",
+        "approved": "Aprobadas"
+      },
+      "campersList": {
+        "title": "Modificar el estado de una camper",
+        "emptyMessage": "No hay campers que coincidan con el filtro seleccionado"
+      }
+    },
+    "manageBookings": {
+      "filters": {
+        "all": "Todas",
+        "pending": "Pendientes",
+        "rejected": "Rechazadas",
+        "cancelled": "Canceladas",
+        "confirmed": "Confirmadas"
+      },
+      "bookingsList": {
+        "title": "Modificar el estado de una reserva",
+        "emptyMessage": "No hay reservas que coincidan con el filtro seleccionado"
       }
     }
   }
