@@ -9,7 +9,7 @@ import { createBooking } from '../../../../../../services/bookings/bookingsServi
 import { ErrorModal } from '../../../../../../components/ui/common/ErrorModal/ErrorModal'
 import { Spinner } from '../../../../../../components/ui/common/Spinner/Spinner'
 import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
-import { formatDate } from '../../../../../../utils/dateFormat'
+import { formatDate, toDateOnly } from '../../../../../../utils/dateFormat'
 import { useEffect } from 'react'
 import { useAuthContext } from '../../../../../../hooks/useAuthContext'
 
@@ -61,8 +61,8 @@ export const SummaryStep = () => {
       name: bookingData.details?.name,
       email: bookingData.details?.email,
       phone: bookingData.details?.phone,
-      startDate: bookingData.startDate,
-      endDate: bookingData.endDate
+      startDate: toDateOnly(bookingData.startDate),
+      endDate: toDateOnly(bookingData.endDate)
     }
 
     await executeFetch(() => createBooking(payload, token))

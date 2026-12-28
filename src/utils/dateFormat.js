@@ -38,3 +38,8 @@ export const getDisabledDatesFromRanges = (ranges = []) => {
 
   return disabledDates
 }
+
+export const toDateOnly = (value) =>
+  typeof value === 'string'
+    ? value.slice(0, 10)
+    : value.toLocaleDateString('sv-SE') // YYYY-MM-DD

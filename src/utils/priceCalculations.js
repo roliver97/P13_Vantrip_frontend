@@ -1,5 +1,6 @@
 import { getStoredRates } from '../services/currencyService'
 import { currencySymbols } from './constants/constants'
+import { toDateOnly } from './dateFormat'
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24
 
@@ -43,8 +44,8 @@ export const calculateVanPricing = (van, checkInDate, checkOutDate) => {
     nights > 0 && Array.isArray(van.seasonalPricing)
       ? van.seasonalPricing.find(
           (season) =>
-            new Date(checkInDate) >= new Date(season.startDate) &&
-            new Date(checkOutDate) <= new Date(season.endDate)
+            toDateOnly(checkInDate) >= toDateOnly(season.startDate) &&
+            toDateOnly(checkOutDate) <= toDateOnly(season.endDate)
         )
       : null
 

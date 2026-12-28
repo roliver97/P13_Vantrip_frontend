@@ -20,6 +20,7 @@ import binIcon from '../../assets/icons/bin-icon.svg'
 import defaultVanImg from '../../assets/images/default_van_error_1.jpg'
 import { LocationAutocompleteInput } from '../../components/ui/locations/LocationAutocompleteInput/LocationAutocompleteInput'
 import { PageContainer } from '../../components/ui/common/PageContainer/PageContainer'
+import { toDateOnly } from '../../utils/dateFormat'
 
 const INITIAL_FORM = {
   title: '',
@@ -206,8 +207,8 @@ export const CamperEditor = () => {
       ...prev,
       {
         seasonName: newSeason.seasonName.trim(),
-        startDate: newSeason.startDate,
-        endDate: newSeason.endDate,
+        startDate: toDateOnly(newSeason.startDate),
+        endDate: toDateOnly(newSeason.endDate),
         seasonalPricePerDay: Number(newSeason.seasonalPricePerDay)
       }
     ])
@@ -249,9 +250,7 @@ export const CamperEditor = () => {
       payload.append(key, valueToSend)
     })
 
-    if (seasonalPricing.length > 0) {
-      payload.append('seasonalPricing', JSON.stringify(seasonalPricing))
-    }
+    payload.append('seasonalPricing', JSON.stringify(seasonalPricing))
 
     images.forEach((file) => {
       payload.append('images', file)
