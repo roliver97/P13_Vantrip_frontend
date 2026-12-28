@@ -4,6 +4,7 @@ import { ModalLayout } from '../../ui/common/ModalLayout/ModalLayout'
 import { useMemo, useState } from 'react'
 import * as S from './SeasonalPricingsModal.styles'
 import { RangeCalendar } from '../../ui/common/RangeCalendar/RangeCalendar'
+import { formatDate } from '../../../utils/dateFormat'
 
 const INITIAL_SEASON = {
   seasonName: '',
@@ -39,7 +40,7 @@ const getDisabledDatesFromSeasons = (seasons = []) => {
 
 export const SeasonalPricingsModal = () => {
   const { activeOverlay, closeOverlay, overlayProps } = useOverlayContext()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const isOpen = activeOverlay === 'seasonal'
 
@@ -155,7 +156,7 @@ export const SeasonalPricingsModal = () => {
           />
           <S.DateSelection>
             {newSeason.startDate && newSeason.endDate
-              ? `${new Date(newSeason.startDate).toLocaleDateString()} — ${new Date(newSeason.endDate).toLocaleDateString()}`
+              ? `${formatDate(newSeason.startDate, i18n.language)} — ${formatDate(newSeason.endDate, i18n.language)}`
               : t('seasonalModal.texts.noDatesSelected')}
           </S.DateSelection>
         </S.FormField>
@@ -191,8 +192,8 @@ export const SeasonalPricingsModal = () => {
                   <S.SeasonsListItem key={`${season.seasonName}-${index}`}>
                     <strong>{season.seasonName}</strong>
                     <span>
-                      {new Date(season.startDate).toLocaleDateString()} -{' '}
-                      {new Date(season.endDate).toLocaleDateString()}
+                      {formatDate(season.startDate, i18n.language)} -{' '}
+                      {formatDate(season.endDate, i18n.language)}
                     </span>
                     <span>
                       {season.seasonalPricePerDay}

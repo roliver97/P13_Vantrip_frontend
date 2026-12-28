@@ -1,3 +1,4 @@
+import { formatDate } from '../../../../utils/dateFormat'
 import * as S from './Searchbox.styles'
 import { useTranslation } from 'react-i18next'
 
@@ -7,7 +8,7 @@ export const SearchBox = ({
   filters,
   setFilters
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const handleClear = (e, inputType) => {
     e.preventDefault()
@@ -68,9 +69,13 @@ export const SearchBox = ({
               ) : (
                 <div>
                   {t('searchBox.btnSpanFrom')}
-                  <span>{filters.checkInFilter.toLocaleDateString()}</span>
+                  <span>
+                    {formatDate(filters.checkInFilter, i18n.language)}
+                  </span>
                   {t('searchBox.btnSpanTo')}
-                  <span>{filters.checkOutFilter.toLocaleDateString()}</span>
+                  <span>
+                    {formatDate(filters.checkOutFilter, i18n.language)}
+                  </span>
                   <S.ClearButton
                     variant='clear'
                     type='button'
