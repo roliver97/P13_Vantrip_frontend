@@ -108,7 +108,7 @@
         "title2": "that best suits your"
       },
       "searchBox": {
-        "placeholder": "Search by location or model... 🔍",
+        "placeholder": "Search by location, model, owner's name... 🔍",
         "submitBtn": "Search",
         "btnTitle": "Choose your dates",
         "btnSpanFrom": "From",

@@ -108,7 +108,7 @@
         "title2": "que mejor se adapte a tu"
       },
       "searchBox": {
-        "placeholder": "Busca por localización o modelo... 🔍",
+        "placeholder": "Busca por localización, modelo, nombre del propietario... 🔍",
         "submitBtn": "Buscar",
         "btnTitle": "Selecciona tus fechas",
         "btnSpanFrom": "Desde",

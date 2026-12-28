@@ -9,7 +9,7 @@ export const ErrorModal = ({
   className
 }) => {
   const { t } = useTranslation()
-  const defaultMessage = t('common.components..defaultMsg')
+  const defaultMessage = t('common.components.error.defaultMsg')
 
   return (
     <S.ErrorWrapper className={className}>

@@ -31,13 +31,9 @@ export const CampersGrid = ({ fetchData, filters, onClear, onRetryFetch }) => {
       ) : (
         <ErrorModal
           onRetry={onClear}
-          buttonCTA={t('pages.home.campersGrid.errorButtonCTA')}
-        >
-          <p>🔍 {t('pages.home.campersGrid.errorMsg')}</p>
-          <S.GridErrorSpan>
-            {t('pages.home.campersGrid.errorCTA')}
-          </S.GridErrorSpan>
-        </ErrorModal>
+          buttonCTAText={t('pages.home.campersGrid.errorButtonCTA')}
+          message={`🔍 ${t('pages.home.campersGrid.errorMsg')}`}
+        />
       )}
     </S.GridSection>
   )

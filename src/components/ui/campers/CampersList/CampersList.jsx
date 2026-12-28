@@ -56,7 +56,7 @@ export const CampersList = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t(
-                  'campersList.searchInput.defaultCampersPlaceholder'
+                  'pages.profile.campersList.searchInput.placeholder'
                 )}
                 aria-label='Filter campers input'
               />
