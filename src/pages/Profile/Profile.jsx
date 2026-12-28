@@ -17,12 +17,12 @@ export const Profile = () => {
   const { t } = useTranslation()
   const { id } = useParams()
   const lang = localStorage.getItem('vantrip_lang')
-  const { user, isAuthLoading } = useAuthContext()
+  const { user, isAuthLoading, token } = useAuthContext()
   const { data, loading, error, executeFetch } = useFetch()
 
   useEffect(() => {
     if (isAuthLoading || !id) return
-    executeFetch(() => getUser(id))
+    executeFetch(() => getUser(id, token))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, isAuthLoading])
 
@@ -45,7 +45,7 @@ export const Profile = () => {
     return (
       <ErrorModal
         message={error}
-        onRetry={() => executeFetch(() => getUser(id))}
+        onRetry={() => executeFetch(() => getUser(id, token))}
       />
     )
   }

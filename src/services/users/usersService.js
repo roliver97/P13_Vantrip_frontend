@@ -1,8 +1,10 @@
 import { API_URL } from '../../utils/constants/constants'
 
-export const getUser = async (id) => {
+export const getUser = async (id, token) => {
   try {
-    const response = await fetch(`${API_URL}/users/${id}`)
+    const response = await fetch(`${API_URL}/users/${id}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    })
 
     if (!response.ok) {
       const errorData = await response.json()
@@ -21,15 +23,12 @@ export const getUser = async (id) => {
 
 export const toggleFavoriteService = async (camperId, token) => {
   try {
-    const response = await fetch(
-      `${import.meta.env.VITE_API_URL}/users/favorites/${camperId}`,
-      {
-        method: 'PATCH',
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+    const response = await fetch(`${API_URL}/users/favorites/${camperId}`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`
       }
-    )
+    })
 
     const data = await response.json()
 
