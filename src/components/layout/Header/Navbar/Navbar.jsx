@@ -90,7 +90,7 @@ export const Navbar = () => {
               closeOverlay()
             }}
           >
-            {t('nav.campers')}
+            {t('common.header.nav.campers')}
           </Link>
           <Link
             to='/locations'
@@ -99,7 +99,7 @@ export const Navbar = () => {
               closeOverlay()
             }}
           >
-            {t('nav.locations')}
+            {t('common.header.nav.locations')}
           </Link>
           <Link
             to='/how-it-works'
@@ -108,7 +108,7 @@ export const Navbar = () => {
               closeOverlay()
             }}
           >
-            {t('nav.instructions')}
+            {t('common.header.nav.instructions')}
           </Link>
           <Link
             to='/about-us'
@@ -117,7 +117,7 @@ export const Navbar = () => {
               closeOverlay()
             }}
           >
-            {t('nav.about')}
+            {t('common.header.nav.about')}
           </Link>
         </S.LinksWrapper>
         <S.ActionsWrapper>

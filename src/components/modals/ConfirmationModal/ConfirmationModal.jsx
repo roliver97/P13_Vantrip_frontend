@@ -34,7 +34,8 @@ export const ConfirmationModal = () => {
         <S.ConfirmationForm onSubmit={handleSubmit}>
           <label>{label}</label>
           <S.SubmitBtn type='submit' variant={buttonVariant}>
-            {submitLabel ?? t('confirmationModal.defaultSubmitLabel')}
+            {submitLabel ??
+              t('common.modals.confirmationModal.defaultSubmitLabel')}
           </S.SubmitBtn>
         </S.ConfirmationForm>
       </FlexContainer>

@@ -12,22 +12,22 @@ export const HowItWorks = () => {
     <PageContainer>
       <S.StepsList>
         <S.HowItWorksHeader>
-          <h1>{t('howItWorks.title')}</h1>
-          <p>{t('howItWorks.subtitle')}</p>
+          <h1>{t('pages.howItWorks.title')}</h1>
+          <p>{t('pages.howItWorks.subtitle')}</p>
         </S.HowItWorksHeader>
 
         <S.StepsGrid>
           {STEPS.map((step, index) => (
             <S.StepCard key={step}>
               <span>0{index + 1}</span>
-              <h2>{t(`howItWorks.steps.${step}.title`)}</h2>
-              <p>{t(`howItWorks.steps.${step}.desc`)}</p>
+              <h2>{t(`pages.howItWorks.steps.${step}.title`)}</h2>
+              <p>{t(`pages.howItWorks.steps.${step}.desc`)}</p>
             </S.StepCard>
           ))}
         </S.StepsGrid>
 
         <S.CtaBar forwardedAs={Link} to='/'>
-          {t('howItWorks.cta')}
+          {t('pages.howItWorks.cta')}
         </S.CtaBar>
       </S.StepsList>
     </PageContainer>

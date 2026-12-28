@@ -37,7 +37,7 @@ export const RangeCalendar = ({
   const { t } = useTranslation()
 
   const calendarTitle =
-    title === null ? null : title || t('rangeCalendar.title')
+    title === null ? null : title || t('common.components.rangeCalendar.title')
   const maxDateAvailable = useMemo(
     () =>
       maxDate ?? new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
@@ -98,16 +98,16 @@ export const RangeCalendar = ({
         $variant={variant}
         onClick={(e) => handleClear(e)}
       >
-        {t('rangeCalendar.clearBtn')}
+        {t('common.components.rangeCalendar.clearBtn')}
       </S.ClearButton>
 
       {variant === 'modal' && (
         <S.ButtonsContainer>
           <DefaultButton type='button' variant='cancel' onClick={onClose}>
-            {t('rangeCalendar.cancelBtn')}
+            {t('common.components.rangeCalendar.cancelBtn')}
           </DefaultButton>
           <DefaultButton type='button' onClick={handleConfirm}>
-            {t('rangeCalendar.applyBtn')}
+            {t('common.components.rangeCalendar.applyBtn')}
           </DefaultButton>
         </S.ButtonsContainer>
       )}

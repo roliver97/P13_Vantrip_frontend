@@ -71,7 +71,7 @@ export const UserModal = () => {
       zIndex={1000}
       placement='x-end y-top'
     >
-      <>
+      <S.UserModalContent>
         {user?.username && (
           <S.UserHeader>
             <button type='button' onClick={handleProfileNav}>
@@ -87,7 +87,7 @@ export const UserModal = () => {
             onClick={handleMyBookingsNav}
           >
             <img src={myBookingsIcon} />
-            <p>{t('userDropdown.myBookings')}</p>
+            <p>{t('common.modals.userDropdown.myBookings')}</p>
           </S.MenuButton>
 
           <S.MenuButton
@@ -96,7 +96,7 @@ export const UserModal = () => {
             onClick={handleCreateNav}
           >
             <img src={postIcon} />
-            <p>{t('userDropdown.create')}</p>
+            <p>{t('common.modals.userDropdown.create')}</p>
           </S.MenuButton>
 
           <S.MenuButton
@@ -105,7 +105,7 @@ export const UserModal = () => {
             onClick={handleFavoritesNav}
           >
             <img src={emptyHeartIcon} />
-            <p>{t('userDropdown.favorites')}</p>
+            <p>{t('common.modals.userDropdown.favorites')}</p>
           </S.MenuButton>
 
           <S.MenuButton
@@ -114,32 +114,32 @@ export const UserModal = () => {
             onClick={handleSettingsNav}
           >
             <img src={settingsIcon} />
-            <p>{t('userDropdown.settings')}</p>
-          </S.MenuButton>
-
-          {isAdmin && (
-            <S.AdminButtonsWrapper>
-              <S.MenuButton
-                type='button'
-                variant={'userDropdown'}
-                onClick={handleCampersStatusNav}
-              >
-                <img src={campersIcon} />
-                <p>{t('userDropdown.campersStatus')}</p>
-              </S.MenuButton>
-            </S.AdminButtonsWrapper>
-          )}
-
-          <S.MenuButton
-            type='button'
-            variant={'cancel'}
-            $variant={'logout'}
-            onClick={handleLogout}
-          >
-            {t('userDropdown.logout', 'Log out')}
+            <p>{t('common.modals.userDropdown.settings')}</p>
           </S.MenuButton>
         </S.MenuContainer>
-      </>
+
+        {isAdmin && (
+          <S.AdminButtonsWrapper>
+            <S.MenuButton
+              type='button'
+              variant={'userDropdown'}
+              onClick={handleCampersStatusNav}
+            >
+              <img src={campersIcon} />
+              <p>{t('common.modals.userDropdown.campersStatus')}</p>
+            </S.MenuButton>
+          </S.AdminButtonsWrapper>
+        )}
+
+        <S.MenuButton
+          type='button'
+          variant={'cancel'}
+          $variant={'logout'}
+          onClick={handleLogout}
+        >
+          {t('common.modals.userDropdown.logout', 'Log out')}
+        </S.MenuButton>
+      </S.UserModalContent>
     </ModalLayout>
   )
 }

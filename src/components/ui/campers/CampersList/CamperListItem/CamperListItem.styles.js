@@ -16,6 +16,7 @@ import {
   listItemSubmitStatusButtonStyles,
   listItemTitleStyles
 } from '../../../../../styles/common/list/listItem.styles'
+import { device } from '../../../../../styles/breakpoints'
 
 export const VanCard = styled.div`
   ${listItemStyles}
@@ -51,6 +52,17 @@ export const VanFavoriteButton = styled(FavoriteButton)`
 
 export const VanStatusOptionsWrapper = styled.div`
   ${listItemStatusOptionsWrapperStyles}
+  ${device.tablet} {
+    flex-direction: column;
+  }
+
+  ${device.laptop} {
+    flex-direction: row;
+  }
+
+  ${device.desktop} {
+    flex-direction: column;
+  }
 `
 
 export const StatusSelect = styled.select`

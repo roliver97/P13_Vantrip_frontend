@@ -281,9 +281,9 @@ export const CamperEditor = () => {
     e.preventDefault()
 
     openConfirmationModal({
-      title: t('camperEditor.form.deleteModal.title'),
-      label: t('camperEditor.form.deleteModal.label'),
-      submitLabel: t('camperEditor.form.deleteModal.submitLabel'),
+      title: t('pages.camperEditor.form.deleteModal.title'),
+      label: t('pages.camperEditor.form.deleteModal.label'),
+      submitLabel: t('pages.camperEditor.form.deleteModal.submitLabel'),
       buttonVariant: 'delete',
       onConfirm: async () => {
         if (userIsAdmin) {
@@ -348,12 +348,14 @@ export const CamperEditor = () => {
               )}
               <p>
                 {previewImagesUrls.length}/8{' '}
-                <span>{t('camperEditor.form.imagesInputSliderSufix')}</span>
+                <span>
+                  {t('pages.camperEditor.form.imagesInputSliderSufix')}
+                </span>
               </p>
             </S.ImagesOptionsWrapper>
             <S.FormField>
               <label htmlFor='images'>
-                {t('camperEditor.form.labels.images')}
+                {t('pages.camperEditor.form.labels.images')}
               </label>
               <input
                 ref={imagesInputRef}
@@ -373,10 +375,10 @@ export const CamperEditor = () => {
                   $disabled={previewImagesUrls.length === 8}
                 >
                   {previewImagesUrls.length === 8
-                    ? t('camperEditor.form.fakeInputBtn.full')
+                    ? t('pages.camperEditor.form.fakeInputBtn.full')
                     : previewImagesUrls.length > 0
-                      ? t('camperEditor.form.fakeInputBtn.some')
-                      : t('camperEditor.form.fakeInputBtn.empty')}
+                      ? t('pages.camperEditor.form.fakeInputBtn.some')
+                      : t('pages.camperEditor.form.fakeInputBtn.empty')}
                 </S.ImagesFakeInput>
                 <p>{previewImagesUrls.length}/8</p>
               </S.FakeInputWrapper>
@@ -385,7 +387,7 @@ export const CamperEditor = () => {
           <S.PreviewValuesWrapper>
             {Object.entries(formData).map(([key, value]) => (
               <S.PreviewField key={key}>
-                <p>{t(`camperEditor.form.labels.${key}`)}</p>
+                <p>{t(`pages.camperEditor.form.labels.${key}`)}</p>
                 <span>{value || '—'}</span>
               </S.PreviewField>
             ))}
@@ -395,14 +397,14 @@ export const CamperEditor = () => {
         <S.InputsContainer>
           <S.Title>
             {isEditMode
-              ? t('camperEditor.title.edit')
-              : t('camperEditor.title.create')}
+              ? t('pages.camperEditor.title.edit')
+              : t('pages.camperEditor.title.create')}
           </S.Title>
           {Object.entries(formData).map(([key, value]) => {
             return (
               <S.FormField key={key}>
                 <label htmlFor={key}>
-                  {t(`camperEditor.form.labels.${key}`)}
+                  {t(`pages.camperEditor.form.labels.${key}`)}
                 </label>
                 {key === 'description' ? (
                   <textarea
@@ -437,12 +439,14 @@ export const CamperEditor = () => {
           })}
 
           <S.FormField>
-            <label>{t('camperEditor.form.labels.seasonalPricings')}</label>
+            <label>
+              {t('pages.camperEditor.form.labels.seasonalPricings')}
+            </label>
 
             {seasonalPricing.length > 0 && (
               <S.SeasonsList>
                 <p>
-                  {t('camperEditor.form.seasonalPricingsListLabel')} (
+                  {t('pages.camperEditor.form.seasonalPricingsListLabel')} (
                   {seasonalPricing.length}):
                 </p>
                 <span>
@@ -466,9 +470,13 @@ export const CamperEditor = () => {
               }
             >
               {seasonalPricing.length > 0
-                ? t('camperEditor.form.seasonalPricingsBtn.dynamicModifyPrefix')
-                : t('camperEditor.form.seasonalPricingsBtn.dynamicAddPrefix')}
-              {t('camperEditor.form.seasonalPricingsBtn.CTA')}
+                ? t(
+                    'pages.camperEditor.form.seasonalPricingsBtn.dynamicModifyPrefix'
+                  )
+                : t(
+                    'pages.camperEditor.form.seasonalPricingsBtn.dynamicAddPrefix'
+                  )}
+              {t('pages.camperEditor.form.seasonalPricingsBtn.CTA')}
             </S.SeasonalPricingsBtn>
           </S.FormField>
 
@@ -482,11 +490,11 @@ export const CamperEditor = () => {
               >
                 {fetchLoadingPOSTOrPUT
                   ? isEditMode
-                    ? t('camperEditor.form.submitBtn.edit.loading')
-                    : t('camperEditor.form.submitBtn.create.loading')
+                    ? t('pages.camperEditor.form.submitBtn.edit.loading')
+                    : t('pages.camperEditor.form.submitBtn.create.loading')
                   : isEditMode
-                    ? t('camperEditor.form.submitBtn.edit.changes')
-                    : t('camperEditor.form.submitBtn.create.submit')}
+                    ? t('pages.camperEditor.form.submitBtn.edit.changes')
+                    : t('pages.camperEditor.form.submitBtn.create.submit')}
               </S.SubmitBtn>
 
               {isEditMode && (
@@ -497,8 +505,8 @@ export const CamperEditor = () => {
                   disabled={fetchLoadingPOSTOrPUT || fetchLoadingDELETE}
                 >
                   {fetchLoadingDELETE
-                    ? t('camperEditor.form.deleteBtn.loading')
-                    : t('camperEditor.form.deleteBtn.delete')}
+                    ? t('pages.camperEditor.form.deleteBtn.loading')
+                    : t('pages.camperEditor.form.deleteBtn.delete')}
                 </S.DeleteBtn>
               )}
             </>

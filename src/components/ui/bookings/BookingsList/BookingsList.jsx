@@ -51,7 +51,9 @@ export const BookingsList = ({
                 type='search'
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={t('bookingsList.searchInput.defaultPlaceholder')}
+                placeholder={t(
+                  'pages.manager.bookings.list.searchInput.defaultPlaceholder'
+                )}
                 aria-label='Filter Bookings Input'
               />
             </S.InputField>
@@ -68,13 +70,17 @@ export const BookingsList = ({
               ))
             ) : (
               <p style={{ width: '100%', height: '100%', flex: 1 }}>
-                {t('bookingsList.searchInput.defaultEmptyListMsg')}
+                {t(
+                  'pages.manager.bookings.list.searchInput.defaultEmptyListMsg'
+                )}
               </p>
             )}
           </>
         ) : (
           <p style={{ width: '100%' }}>
-            {emptyMessage ? emptyMessage : t('bookingsList.emptyMsg')}
+            {emptyMessage
+              ? emptyMessage
+              : t('pages.manager.bookings.list.emptyMessage')}
           </p>
         )}
       </S.BookingsContent>

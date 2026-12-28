@@ -35,10 +35,10 @@ export const Profile = () => {
   const postedCampers = profileUser?.postedCampers || []
 
   const postedTitle = isOwnProfile
-    ? t('profile.campersList.postedCampers.titleSelf')
+    ? t('pages.profile.campersList.postedCampers.titleSelf')
     : lang === 'en'
-      ? `${profileUser?.firstName}${t('profile.campersList.postedCampers.title')}`
-      : `${t('profile.campersList.postedCampers.title')} ${profileUser?.firstName}`
+      ? `${profileUser?.firstName}${t('pages.profile.campersList.postedCampers.title')}`
+      : `${t('pages.profile.campersList.postedCampers.title')} ${profileUser?.firstName}`
 
   if (loading) return <Spinner />
   if (!profileUser && error) {
@@ -62,7 +62,9 @@ export const Profile = () => {
           <CampersList
             campers={postedCampers}
             title={postedTitle}
-            emptyMessage={t('profile.campersList.postedCampers.emptyList')}
+            emptyMessage={t(
+              'pages.profile.campersList.postedCampers.emptyList'
+            )}
             showEditButton={isOwnProfileOrAdmin}
             showFavoriteButton={!isOwnProfile}
             showStatus={isOwnProfile}

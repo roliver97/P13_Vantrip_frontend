@@ -2,9 +2,8 @@ import styled, { css } from 'styled-components'
 import { device } from '../../../../styles/breakpoints'
 import { Link } from 'react-router-dom'
 
-export const DetailContainer = styled.div`
+export const DetailContainer = styled.article`
   display: flex;
-
   flex-direction: column;
   overflow: hidden;
   box-shadow: var(--vantrip-box-shadow);
@@ -12,41 +11,56 @@ export const DetailContainer = styled.div`
   width: 100%;
   border-radius: var(--radius-m);
 
-  ${device.tablet} {
-    width: 600px;
-  }
-
   ${device.laptop} {
-    width: 800px;
+    max-width: 500px;
   }
 `
 
 export const DetailsHeader = styled.div`
   position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 240px;
+  max-height: 440px;
+  img {
+    overflow: hidden;
+  }
 `
 
 export const DetailsLink = styled(Link)`
   width: 40px;
   height: 40px;
   position: absolute;
-
-  z-index: 100;
-  border-radius: 100%;
+  z-index: 10;
+  border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--vantrip-gray);
-  opacity: 50%;
-  transition: all 0.2s ease;
+  opacity: 0.85;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
 
   ${({ $variant }) =>
     $variant === 'edit'
-      ? `left: 10px;  top: 10px; border: none; opacity: 100%;   width: 30px;
-  height: 30px;`
-      : `right: 10px; bottom: 10px; `}
+      ? css`
+          left: 12px;
+          top: 12px;
+          width: 34px;
+          height: 34px;
+          border: none;
+          opacity: 1;
+        `
+      : css`
+          right: 12px;
+          bottom: 12px;
+        `}
 
   &:hover {
     transform: scale(1.05);
     border-color: var(--vantrip-white);
-    opacity: 100%;
+    opacity: 1;
   }
 
   &:active {
@@ -59,13 +73,13 @@ export const OwnerAvatar = styled.img`
   height: 100%;
   object-fit: cover;
   object-position: center;
+  display: block;
 `
 
 export const DetailInfo = styled.div`
   display: flex;
-  align-items: center;
   flex-direction: column;
-  flex: 1;
+  background-color: var(--vantrip-secondary);
 `
 
 export const InfoField = styled.div`
@@ -78,17 +92,20 @@ export const InfoField = styled.div`
 
   img {
     width: 20px;
+    flex-shrink: 0;
   }
 
   ${({ $variant }) => {
     switch ($variant) {
       case 'title':
         return css`
-          padding: var(--space-l);
-          border-bottom: 3px solid var(--vantrip-light);
+          padding: var(--space-l) var(--space-m);
+          border-bottom: 2px solid var(--vantrip-light);
+          text-align: center;
         `
       case 'subtitle':
         return css`
+          flex-wrap: wrap;
           border-bottom: 1px solid var(--vantrip-light);
 
           span {
@@ -98,10 +115,19 @@ export const InfoField = styled.div`
       case 'info':
         return css`
           flex-direction: column;
-          align-items: center;
-          justify-content: space-around;
           text-align: center;
-          flex: 1;
+          gap: var(--space-s);
+
+          max-height: 150px;
+
+          p:first-child {
+            overflow-y: auto;
+            overflow-x: hidden;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            width: 100%;
+            min-width: 0;
+          }
 
           span {
             font-weight: 300;
@@ -109,70 +135,81 @@ export const InfoField = styled.div`
         `
       case 'price':
         return css`
-          gap: var(--space-s);
-          text-align: center;
-          flex: 1;
+          flex-direction: column;
+          gap: var(--space-m);
+          margin: var(--space-s);
+          width: calc(100% - var(--space-s) * 2);
           background-color: var(--vantrip-primary);
+          border-radius: var(--radius-m);
 
-          border-radius: var(--radius-l);
-          border: 10px solid var(--vantrip-secondary);
-
-          div {
+          ${device.tablet} {
+            flex-direction: row;
+            align-items: stretch;
           }
         `
+      default:
+        return null
     }
   }}
 `
 
 export const FieldContentContainer = styled.div`
   display: flex;
-  gap: var(--space-s);
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
   flex: 1;
-  height: 100%;
+  text-align: center;
 `
 
 export const FieldTitlesWrapper = styled.div`
-  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 4px;
   font-weight: 600;
   color: var(--vantrip-lighter);
 
   span {
     font-weight: 300;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--vantrip-light);
   }
 `
 
 export const FieldContentWrapper = styled.div`
-  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `
 
 export const PricesSpan = styled.span`
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  display: flex;
-  flex: 1;
-  height: 100%;
-  align-items: center;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+
+  ${device.laptop} {
+    font-size: 1.4rem;
+  }
 `
 
 export const NightsSpan = styled.span`
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: 400;
   color: var(--vantrip-lighter);
-  margin-left: 10px;
 `
 
 export const CapacityWrapper = styled.div`
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-xs);
 
   span {
-    font-size: 20px;
+    font-size: 1.15rem;
+    font-weight: 500;
   }
 `
 
@@ -181,4 +218,5 @@ export const EditIcon = styled.img`
   height: 100%;
   object-fit: cover;
   object-position: center;
+  display: block;
 `

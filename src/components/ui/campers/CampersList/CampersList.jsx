@@ -77,7 +77,7 @@ export const CampersList = ({
               ))
             ) : (
               <p style={{ width: '100%', height: '100%', flex: 1 }}>
-                {t('profile.campersList.searchInput.emptyListMsg')}
+                {t('pages.profile.campersList.searchInput.emptyListMsg')}
               </p>
             )}
 

@@ -42,15 +42,16 @@ export const VanCardItem = ({ van, filters, t }) => {
           {hasActiveDatesFilter ? (
             <S.TagsWrapper>
               <S.PriceTag>
-                {pricePerDay.formatted} <span>{t('vanCard.priceSuffix')}</span>
+                {pricePerDay.formatted}{' '}
+                <span>{t('pages.home.campersGrid.vanCard.priceSuffix')}</span>
               </S.PriceTag>
               <S.AvailabilityTag>
-                {t('vanCard.availabilityMsg')}
+                {t('pages.home.campersGrid.vanCard.availabilityMsg')}
               </S.AvailabilityTag>
             </S.TagsWrapper>
           ) : searchTerm ? (
             <S.AvailabilityTag $selectDatesTag={true}>
-              {t('vanCard.selectDatesMsg')}
+              {t('pages.home.campersGrid.vanCard.selectDatesMsg')}
             </S.AvailabilityTag>
           ) : (
             ''

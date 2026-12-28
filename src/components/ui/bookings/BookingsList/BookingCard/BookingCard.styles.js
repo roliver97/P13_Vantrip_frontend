@@ -16,6 +16,7 @@ export const BookingCard = styled.article`
 
 export const BookingImgWrapper = styled.div`
   ${listItemImgWrapperStyles}
+  flex:2;
 `
 
 export const BookingTitle = styled.h3`
@@ -26,6 +27,7 @@ export const BookingContentWrapper = styled.div`
   ${listItemContentWrapperStyles}
   align-items:start;
   text-align: start;
+  flex: 2;
 `
 
 export const BookingStatusOptionsContainer = styled.div`

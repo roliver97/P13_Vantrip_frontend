@@ -27,9 +27,9 @@ export const BookingCard = ({
   const handleStatusSubmit = () => {
     if (localStatus.status === 'rejected') {
       openInputModal({
-        title: t('manager.manageBookings.rejectionModal.title'),
-        label: t('manager.manageBookings.rejectionModal.label'),
-        placeholder: t('manager.manageBookings.rejectionModal.placeholder'),
+        title: t('pages.manager.bookings.rejectionModal.title'),
+        label: t('pages.manager.bookings.rejectionModal.label'),
+        placeholder: t('pages.manager.bookings.rejectionModal.placeholder'),
         initialValue: localStatus.rejectionReason,
         inputType: 'textarea',
         onModalSubmit: (payload) => {
@@ -76,7 +76,7 @@ export const BookingCard = ({
       <S.BookingContentWrapper>
         <S.BookingTitle>{camper.title || 'Camper'}</S.BookingTitle>
         <p>
-          {t('myBookings.bookingCard.owner')} -{' '}
+          {t('pages.myBookings.bookingCard.owner')} -{' '}
           <span>
             {camper.owner?.firstName} {camper.owner?.lastName}
           </span>
@@ -125,7 +125,7 @@ export const BookingCard = ({
             >
               {STATUS_OPTIONS.map((status) => (
                 <option key={status} value={status}>
-                  {t(`manager.manageBookings.filters.${status}`)}
+                  {t(`pages.manager.bookings.filters.${status}`)}
                 </option>
               ))}
             </S.StatusSelect>
@@ -135,7 +135,7 @@ export const BookingCard = ({
                 disabled={!statusHasChanges}
                 onClick={handleStatusSubmit}
               >
-                SEND
+                {t('pages.manager.bookings.list.submitBtn')}
               </S.SubmitStatusButton>
             )}
           </S.StatusOptionsWrapper>
@@ -149,7 +149,7 @@ export const BookingCard = ({
               $disabled={true}
             >
               <option>
-                {t(`manager.manageCampers.filters.${booking.status}`)}
+                {t(`pages.manager.bookings.filters.${booking.status}`)}
               </option>
             </S.StatusSelect>
             {canUserCancel && (
@@ -158,7 +158,7 @@ export const BookingCard = ({
                 onClick={() => onCancel(booking._id)}
                 variant={'delete'}
               >
-                {t('myBookings.cancelButton')}
+                {t('pages.myBookings.bookingCard.cancelBtn')}
               </S.CancelButton>
             )}
           </S.StatusOptionsWrapper>

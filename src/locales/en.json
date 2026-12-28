@@ -1,19 +1,428 @@
 {
-  "returnHomeBtn": "Back to home",
-  "spinner": {
-    "defaultMsg": "Loading..."
+  "common": {
+    "header": {
+      "nav": {
+        "campers": "Find Your Camper",
+        "locations": "Locations",
+        "instructions": "How It Works",
+        "about": "About"
+      }
+    },
+    "components": {
+      "spinner": { "defaultMsg": "Loading..." },
+      "error": {
+        "defaultMsg": "❌ Something went wrong",
+        "CTA": "Retry",
+        "returnCTA": "Return"
+      },
+      "interactiveMap": {
+        "camperMapPopup": {
+          "priceSuffix": "/ day",
+          "linkCTA": "View camper",
+          "indexCountPreposition": "in"
+        }
+      },
+      "rangeCalendar": {
+        "title": "Select your dates",
+        "clearBtn": "Clear dates",
+        "cancelBtn": "Cancel",
+        "applyBtn": "Apply Dates"
+      }
+    },
+    "modals": {
+      "calendarModal": {
+        "title": "Select the dates of your travel"
+      },
+      "langModal": {
+        "title": "Language and currency settings",
+        "subtitle": "Select your preferred language and currency",
+        "langLabel": "Language",
+        "currencyLabel": "Currency",
+        "button": "Apply"
+      },
+      "authModal": {
+        "register": "Register",
+        "login": "Log in",
+        "form": {
+          "labels": {
+            "name": "Name",
+            "lastName": "Last name",
+            "username": "Username",
+            "avatar": "Avatar",
+            "email": "Email",
+            "password": "Password"
+          },
+          "submitBtn": {
+            "loading": "Loading",
+            "login": "Log in",
+            "register": "Create account"
+          }
+        }
+      },
+      "confirmationModal": {
+        "defaultSubmitLabel": "Proceed"
+      },
+      "userDropdown": {
+        "profile": "Profile",
+        "logout": "Log out",
+        "settings": "Account Settings",
+        "myBookings": "My Bookings",
+        "create": "Create a new camper",
+        "favorites": "Favorite campers",
+        "campersStatus": "Manage Campers Status"
+      },
+      "seasonalModal": {
+        "texts": {
+          "title": "Seasonal princing configuration",
+          "noDatesSelected": "No dates selected",
+          "addedSeasonsTitle": "Added seasons",
+          "emptySeasons": "Your list of seasons is empty",
+          "perDaySufix": "/ day"
+        },
+        "labels": {
+          "seasonName": "Season name",
+          "range": "Season range",
+          "price": "Seasonal price per day"
+        },
+        "placeholders": { "seasonName": "e.g. Summer season" },
+        "buttons": { "addSeason": "Add season" }
+      },
+      "passwordModal": {
+        "title": "Change your password",
+        "form": {
+          "currentLabel": "Current password",
+          "newLabel": "New password",
+          "submitBtn": {
+            "loading": "Loading",
+            "applyChanges": "Apply Changes"
+          }
+        }
+      }
+    }
   },
-  "error": {
-    "defaultMsg": "❌ Something went wrong",
-    "CTA": "Retry",
-    "returnCTA": "Return"
+
+  "pages": {
+    "home": {
+      "hero": {
+        "title1": "Find the",
+        "title2": "that best suits your"
+      },
+      "searchBox": {
+        "placeholder": "Search by location or model... 🔍",
+        "submitBtn": "Search",
+        "btnTitle": "Choose your dates",
+        "btnSpanFrom": "From",
+        "btnSpanTo": "To"
+      },
+      "campersGrid": {
+        "errorMsg": "No camper was found with this criterion...",
+        "errorCTA": "Try again with different search parameters",
+        "errorButtonCTA": "Clear all filters",
+        "spinnerMsg": "Searching for available vans...",
+        "vanCard": {
+          "selectDatesMsg": "Select dates to check availability",
+          "availabilityMsg": "Available for your dates",
+          "priceSuffix": " / night"
+        }
+      }
+    },
+    "camper": {
+      "camperDetails": {
+        "pricePerNight": {
+          "title": "BASE PRICE",
+          "sufix": "/ night"
+        },
+        "nightsCountSufix": "nights",
+        "totalPrice": "TOTAL",
+        "discountAppliedSpan": "(Weekly discount applied)"
+      },
+      "bookingBox": {
+        "title": "Book Camper",
+        "loginRequiredMsg": "Log in or create an account to make a reservation",
+        "nav": { "dates": "DATES", "details": "DETAILS", "summary": "SUMMARY" },
+        "calendarStep": {
+          "title": "Select the dates of your travel",
+          "chooseBtn": "CHOOSE YOUR DATES",
+          "applyBtn": "APPLY",
+          "nextBtn": "NEXT",
+          "changesBtn": "APPLY CHANGES",
+          "ownCamperErrorBtn": "YOU CANNOT BOOK YOUR OWN CAMPER"
+        },
+        "detailsStep": {
+          "title": "Fill in all fields",
+          "nameField": {
+            "label": "Full name",
+            "placeholder": "Sandra Smith"
+          },
+          "emailField": {
+            "label": "Email",
+            "placeholder": "example@example.com"
+          },
+          "phoneField": {
+            "label": "Phone",
+            "placeholder": "+44 7700 900077"
+          },
+          "clearBtn": "Clear all fields",
+          "submitBtn": "SUBMIT"
+        },
+        "summaryStep": {
+          "intro": "Your booking summary is ready:",
+          "success": "Thank you for your booking. The booking will remain on hold. You will receive an email once the camper owner confirms your booking. ",
+          "successSpan": "In a production environment, a confirmation email with all the details would be sent to your inbox.",
+          "detailsSpan": "However, you can review the booking details in the 'My bookings' tab in the menu.",
+          "nightsSufix": "nights",
+          "detailsLabels": {
+            "name": "Full name:",
+            "email": "Email:",
+            "phone": "Phone:"
+          },
+          "pricesLabels": {
+            "basePrice": "Base price:",
+            "weeklyDiscountAmount": "Weekly discount applied:",
+            "cleaningFee": "Cleaning fee:",
+            "totalPrice": "Total:"
+          },
+          "total": "Total:",
+          "confirmBtn": "Confirm reservation",
+          "spinnerMsg": "Loading your booking summary...",
+          "backHomeBtn": "Back to home"
+        }
+      }
+    },
+    "profile": {
+      "userDetails": {
+        "infoFields": {
+          "campersCount": "Published campers:",
+          "zones": "Areas of operation:",
+          "memberSince": "Member since:",
+          "profileBadge": "Profile badge:",
+          "contactLabel": "Contact"
+        }
+      },
+      "campersList": {
+        "searchInput": {
+          "placeholder": "Filter by model, brand, or city...",
+          "emptyListMsg": "There are no matching campers."
+        },
+        "postedCampers": {
+          "title": "'s campers",
+          "titleSelf": "Posted campers",
+          "emptyList": "There are no campers available in this section yet."
+        },
+        "favoriteCampers": {
+          "title": "Your favorite campers",
+          "emptyList": "You have no favorite campers yet."
+        }
+      }
+    },
+    "settings": {
+      "form": {
+        "labels": {
+          "name": "First name",
+          "lastName": "Last name",
+          "username": "Username",
+          "email": "Email",
+          "password": "Password"
+        },
+        "passwordBtn": "Change Password",
+        "submitBtn": {
+          "loading": "Loading",
+          "applyChanges": "Apply Changes"
+        },
+        "fakeInputBtn": "Select your file"
+      },
+      "errors": {
+        "notOwnSettings": "You cannot modify this data."
+      }
+    },
+    "camperEditor": {
+      "title": {
+        "create": "Create your ad",
+        "edit": "Edit camper"
+      },
+      "form": {
+        "imagesInputSliderSufix": "UPLOADED IMAGES",
+        "labels": {
+          "title": "Ad title",
+          "brand": "Vehicle brand",
+          "modelName": "Vehicle model",
+          "location": "Location",
+          "province": "Province",
+          "capacity": "Capacity",
+          "description": "Description",
+          "defaultPricePerDay": "Base price per day (€)",
+          "seasonalPricings": "Seasonal pricing (optional)",
+          "images": "Camper photos (1 to 8 images)"
+        },
+        "seasonalPricingsBtn": {
+          "dynamicAddPrefix": "Add",
+          "dynamicModifyPrefix": "Modify",
+          "CTA": " seasonal rates"
+        },
+        "seasonalPricingsListLabel": "Added seasons",
+        "fakeInputBtn": {
+          "empty": "Select your files",
+          "some": "Select more files",
+          "full": "You have reached the image limit"
+        },
+        "submitBtn": {
+          "create": { "submit": "Publish camper", "loading": "Publishing..." },
+          "edit": {
+            "submit": "Edit camper",
+            "changes": "Save changes",
+            "loading": "Saving..."
+          }
+        },
+        "deleteBtn": {
+          "delete": "Delete this camper",
+          "loading": "Deleting..."
+        },
+        "deleteModal": {
+          "title": "Delete Camper",
+          "label": "Are you sure you want to delete this camper? This process cannot be undone.",
+          "submitLabel": "Proceed"
+        }
+      }
+    },
+    "locations": {
+      "camperInfoBox": {
+        "emptyMsg": "Select any marker on the map to view the information card.",
+        "labels": {
+          "title": "Title",
+          "brand": "Vehicle brand",
+          "modelName": "Vehicle model",
+          "location": "Location",
+          "capacity": "Capacity",
+          "defaultPricePerDay": "Base price per day"
+        },
+        "suffixes": {
+          "capacity": "places"
+        }
+      }
+    },
+    "howItWorks": {
+      "title": "How does Vantrip work?",
+      "subtitle": "Rent your camper in 4 simple steps and hit the road hassle-free:",
+      "steps": {
+        "search": {
+          "title": "Find your ideal camper",
+          "desc": "Browse our catalog by location and dates, and filter by your travel style and number of travelers."
+        },
+        "box": {
+          "title": "Choose and request your booking",
+          "desc": "Check all vehicle details, review the included equipment, and confirm your dates quickly and securely."
+        },
+        "pickup": {
+          "title": "Pick up the keys and hit the road",
+          "desc": "Meet the owner at the agreed location, do a quick walkthrough of the camper, and enjoy your trip!"
+        },
+        "return": {
+          "title": "Return the camper and repeat",
+          "desc": "When your adventure ends, return the vehicle at the agreed time and place, in the same condition you received it."
+        }
+      },
+      "cta": "Explore campers"
+    },
+    "aboutUs": {
+      "title": "About us",
+      "subtitle": "At Vantrip, we believe traveling by camper should be simple, transparent, and accessible to everyone.",
+      "mission": {
+        "title": "Our mission",
+        "desc": "We connect travelers with trusted owners so you can discover every corner at your own pace, with no strings attached."
+      },
+      "values": {
+        "trust": {
+          "title": "Trust & verification",
+          "desc": "Every vehicle and profile is reviewed so you can book with complete peace of mind from the start."
+        },
+        "freedom": {
+          "title": "Freedom on the road",
+          "desc": "From weekend getaways to long road trips: you choose the destination."
+        },
+        "clarity": {
+          "title": "Full transparency",
+          "desc": "No surprises or fine print. Clear pricing, detailed equipment, and direct communication."
+        }
+      },
+      "cta": "Explore campers"
+    },
+    "myBookings": {
+      "title": "My bookings",
+      "emptyMsg": "You don't have any bookings yet.",
+      "spinnerMsg": "Loading your bookings...",
+      "bookingCard": {
+        "owner": "Owner",
+        "total": "Total",
+        "cancelBtn": "Cancel booking",
+        "status": {
+          "statusPrefix": "Status",
+          "statusTypes": {
+            "pending": "Pending",
+            "confirmed": "Confirmed",
+            "cancelled": "Cancelled",
+            "rejected": "Rejected"
+          }
+        }
+      },
+      "cancelModal": {
+        "title": "Cancel booking",
+        "label": "Are you sure you want to cancel this booking? This action cannot be undone.",
+        "submitLabel": "Cancel booking",
+        "spinnerMsg": "Cancelling booking..."
+      }
+    },
+    "manager": {
+      "categories": { "campers": "Campers", "bookings": "Bookings" },
+      "campers": {
+        "filters": {
+          "all": "All",
+          "pending": "Pending",
+          "rejected": "Rejected",
+          "workshop": "In the workshop",
+          "discontinued": "Discontinued",
+          "approved": "Approved"
+        },
+        "list": {
+          "title": "Modify the status of a camper",
+          "emptyMessage": "There are no results.",
+          "searchInput": {
+            "defaultPlaceholder": "Filter by camper's owner, model, brand or city...",
+            "defaultEmptyListMsg": "No results match your search."
+          },
+          "submitBtn": "MODIFY"
+        },
+        "rejectionModal": {
+          "title": "Rejection reason",
+          "label": "Explain why you are rejecting this camper:",
+          "placeholder": "e.g., Interior photos are missing..."
+        }
+      },
+      "bookings": {
+        "filters": {
+          "all": "All",
+          "pending": "Pending",
+          "rejected": "Rejected",
+          "cancelled": "Cancelled",
+          "confirmed": "Confirmed"
+        },
+        "list": {
+          "title": "Modify the status of a booking",
+          "emptyMessage": "There are no reservations yet.",
+          "searchInput": {
+            "defaultPlaceholder": "Filter by camper's owner, model, brand or city...",
+            "defaultEmptyListMsg": "No results match your search."
+          },
+          "submitBtn": "MODIFY"
+        },
+        "rejectionModal": {
+          "title": "Rejection reason",
+          "label": "Explain why you are rejecting this booking:",
+          "placeholder": "e.g. Some data is missing missing, dates not available..."
+        }
+      }
+    }
   },
-  "nav": {
-    "campers": "Find Your Camper",
-    "locations": "Locations",
-    "instructions": "How It Works",
-    "about": "About"
-  },
+
   "protectedRoutes": {
     "titlesForModal": {
       "roleAlert": "RESTRICTED ACCESS"
@@ -24,413 +433,6 @@
     },
     "submitLabelsForModal": {
       "roleAlert": "Agreed"
-    }
-  },
-  "calendarModal": {
-    "title": "Select the dates of your travel"
-  },
-  "langModal": {
-    "title": "Language and currency settings",
-    "subtitle": "Select your preferred language and currency",
-    "langLabel": "Language",
-    "currencyLabel": "Currency",
-    "button": "Apply"
-  },
-  "authModal": {
-    "register": "Register",
-    "login": "Log in",
-    "form": {
-      "labels": {
-        "name": "Name",
-        "lastName": "Last name",
-        "username": "Username",
-        "avatar": "Avatar",
-        "email": "Email",
-        "password": "Password"
-      },
-      "submitBtn": {
-        "loading": "Loading",
-        "login": "Log in",
-        "register": "Create account"
-      }
-    }
-  },
-  "confirmationModal": {
-    "defaultSubmitLabel": "Proceed"
-  },
-  "userDropdown": {
-    "profile": "Profile",
-    "logout": "Log out",
-    "settings": "Account Settings",
-    "myBookings": "My Bookings",
-    "create": "Create a new camper",
-    "favorites": "Favorite campers",
-    "campersStatus": "Manage Campers Status"
-  },
-  "seasonalModal": {
-    "texts": {
-      "title": "Seasonal princing configuration",
-      "noDatesSelected": "No dates selected",
-      "addedSeasonsTitle": "Added seasons",
-      "emptySeasons": "Your list of seasons is empty",
-      "perDaySufix": "/ day"
-    },
-    "labels": {
-      "seasonName": "Season name",
-      "range": "Season range",
-      "price": "Seasonal price per day"
-    },
-    "placeholders": { "seasonName": "e.g. Summer season" },
-    "buttons": { "addSeason": "Add season" }
-  },
-  "interactiveMap": {
-    "camperMapPopup": {
-      "priceSuffix": "/ day",
-      "linkCTA": "View camper",
-      "indexCountPreposition": "in"
-    }
-  },
-  "hero": {
-    "title1": "Find the",
-    "title2": "that best suits your"
-  },
-  "searchBox": {
-    "placeholder": "Search by location or model... 🔍",
-    "submitBtn": "Search",
-    "btnTitle": "Choose your dates",
-    "btnSpanFrom": "From",
-    "btnSpanTo": "To"
-  },
-  "rangeCalendar": {
-    "title": "Select your dates",
-    "clearBtn": "Clear dates",
-    "cancelBtn": "Cancel",
-    "applyBtn": "Apply Dates"
-  },
-  "campersGrid": {
-    "errorMsg": "No camper was found with this criterion...",
-    "errorCTA": "Try again with different search parameters",
-    "errorButtonCTA": "Clear all filters",
-    "spinnerMsg": "Searching for available vans..."
-  },
-  "vanCard": {
-    "selectDatesMsg": "Select dates to check availability",
-    "availabilityMsg": "Available for your dates",
-    "priceSuffix": " / night"
-  },
-  "camperDetails": {
-    "pricePerNight": {
-      "title": "BASE PRICE",
-      "sufix": "/ night"
-    },
-    "nightsCountSufix": "nights",
-    "totalPrice": "TOTAL",
-    "discountAppliedSpan": "(Weekly discount applied)"
-  },
-  "bookingBox": {
-    "title": "Book Camper",
-    "loginRequiredMsg": "Log in or create an account to make a reservation",
-    "nav": { "dates": "DATES", "details": "DETAILS", "summary": "SUMMARY" },
-    "calendarStep": {
-      "title": "Select the dates of your travel",
-      "chooseBtn": "CHOOSE YOUR DATES",
-      "applyBtn": "APPLY",
-      "nextBtn": "NEXT",
-      "changesBtn": "APPLY CHANGES",
-      "ownCamperErrorBtn": "YOU CANNOT BOOK YOUR OWN CAMPER"
-    },
-    "detailsStep": {
-      "title": "Fill in all fields",
-      "nameField": {
-        "label": "Full name",
-        "placeholder": "Sandra Smith"
-      },
-      "emailField": {
-        "label": "Email",
-        "placeholder": "example@example.com"
-      },
-      "phoneField": {
-        "label": "Phone",
-        "placeholder": "+44 7700 900077"
-      },
-      "clearBtn": "Clear all fields",
-      "submitBtn": "SUBMIT"
-    },
-    "summaryStep": {
-      "intro": "Your booking summary is ready:",
-      "success": "Thank you for your booking. The booking will remain on hold. You will receive an email once the camper owner confirms your booking. ",
-      "successSpan": "In a production environment, a confirmation email with all the details would be sent to your inbox.",
-      "detailsSpan": "However, you can review the booking details in the 'My bookings' tab in the menu.",
-      "nightsSufix": "nights",
-      "detailsLabels": {
-        "name": "Full name:",
-        "email": "Email:",
-        "phone": "Phone:"
-      },
-      "pricesLabels": {
-        "basePrice": "Base price:",
-        "weeklyDiscountAmount": "Weekly discount applied:",
-        "cleaningFee": "Cleaning fee:",
-        "totalPrice": "Total:"
-      },
-      "total": "Total:",
-      "confirmBtn": "Confirm reservation",
-      "spinnerMsg": "Loading your booking summary..."
-    }
-  },
-  "campersList": {
-    "searchInput": {
-      "defaultCampersPlaceholder": "Filter by model, brand, or city...",
-      "defaultEmptyListMsg": "There are no matching campers."
-    }
-  },
-  "profile": {
-    "userDetails": {
-      "infoFields": {
-        "campersCount": "Published campers:",
-        "zones": "Areas of operation:",
-        "memberSince": "Member since:",
-        "profileBadge": "Profile badge:",
-        "contactLabel": "Contact"
-      }
-    },
-    "campersList": {
-      "searchInput": {
-        "placeholder": "Filter by model, brand, or city...",
-        "emptyListMsg": "There are no matching campers."
-      },
-      "postedCampers": {
-        "title": "'s campers",
-        "titleSelf": "Posted campers",
-        "emptyList": "There are no campers available in this section yet."
-      },
-      "favoriteCampers": {
-        "title": "Your favorite campers",
-        "emptyList": "You have no favorite campers yet."
-      }
-    }
-  },
-  "settings": {
-    "form": {
-      "labels": {
-        "name": "First name",
-        "lastName": "Last name",
-        "username": "Username",
-        "email": "Email",
-        "password": "Password"
-      },
-      "passwordBtn": "Change Password",
-      "submitBtn": {
-        "loading": "Loading",
-        "applyChanges": "Apply Changes"
-      },
-      "fakeInputBtn": "Select your file"
-    },
-    "errors": {
-      "notOwnSettings": "You cannot modify this data."
-    }
-  },
-  "passwordModal": {
-    "title": "Change your password",
-    "form": {
-      "currentLabel": "Current password",
-      "newLabel": "New password",
-      "submitBtn": {
-        "loading": "Loading",
-        "applyChanges": "Apply Changes"
-      }
-    }
-  },
-  "camperEditor": {
-    "title": {
-      "create": "Create your ad",
-      "edit": "Edit camper"
-    },
-    "form": {
-      "imagesInputSliderSufix": "UPLOADED IMAGES",
-      "labels": {
-        "title": "Ad title",
-        "brand": "Vehicle brand",
-        "modelName": "Vehicle model",
-        "location": "Location",
-        "province": "Province",
-        "capacity": "Capacity",
-        "description": "Description",
-        "defaultPricePerDay": "Base price per day (€)",
-        "seasonalPricings": "Seasonal pricing (optional)",
-        "images": "Camper photos (1 to 8 images)"
-      },
-      "seasonalPricingsBtn": {
-        "dynamicAddPrefix": "Add",
-        "dynamicModifyPrefix": "Modify",
-        "CTA": " seasonal rates"
-      },
-      "seasonalPricingsListLabel": "Added seasons",
-      "fakeInputBtn": {
-        "empty": "Select your files",
-        "some": "Select more files",
-        "full": "You have reached the image limit"
-      },
-      "submitBtn": {
-        "create": { "submit": "Publish camper", "loading": "Publishing..." },
-        "edit": {
-          "submit": "Edit camper",
-          "changes": "Save changes",
-          "loading": "Saving..."
-        }
-      },
-      "deleteBtn": {
-        "delete": "Delete this camper",
-        "loading": "Deleting..."
-      },
-      "deleteModal": {
-        "title": "Delete Camper",
-        "label": "Are you sure you want to delete this camper? This process cannot be undone.",
-        "submitLabel": "Proceed"
-      }
-    }
-  },
-  "locations": {
-    "camperInfoBox": {
-      "emptyMsg": "Select any marker on the map to view the information card.",
-      "labels": {
-        "title": "Title",
-        "brand": "Vehicle brand",
-        "modelName": "Vehicle model",
-        "location": "Location",
-        "capacity": "Capacity",
-        "defaultPricePerDay": "Base price per day"
-      },
-      "suffixes": {
-        "capacity": "places"
-      }
-    }
-  },
-  "howItWorks": {
-    "title": "How does Vantrip work?",
-    "subtitle": "Rent your camper in 4 simple steps and hit the road hassle-free:",
-    "steps": {
-      "search": {
-        "title": "Find your ideal camper",
-        "desc": "Browse our catalog by location and dates, and filter by your travel style and number of travelers."
-      },
-      "box": {
-        "title": "Choose and request your booking",
-        "desc": "Check all vehicle details, review the included equipment, and confirm your dates quickly and securely."
-      },
-      "pickup": {
-        "title": "Pick up the keys and hit the road",
-        "desc": "Meet the owner at the agreed location, do a quick walkthrough of the camper, and enjoy your trip!"
-      },
-      "return": {
-        "title": "Return the camper and repeat",
-        "desc": "When your adventure ends, return the vehicle at the agreed time and place, in the same condition you received it."
-      }
-    },
-    "cta": "Explore campers"
-  },
-  "aboutUs": {
-    "title": "About us",
-    "subtitle": "At Vantrip, we believe traveling by camper should be simple, transparent, and accessible to everyone.",
-    "mission": {
-      "title": "Our mission",
-      "desc": "We connect travelers with trusted owners so you can discover every corner at your own pace, with no strings attached."
-    },
-    "values": {
-      "trust": {
-        "title": "Trust & verification",
-        "desc": "Every vehicle and profile is reviewed so you can book with complete peace of mind from the start."
-      },
-      "freedom": {
-        "title": "Freedom on the road",
-        "desc": "From weekend getaways to long road trips: you choose the destination."
-      },
-      "clarity": {
-        "title": "Full transparency",
-        "desc": "No surprises or fine print. Clear pricing, detailed equipment, and direct communication."
-      }
-    },
-    "cta": "Explore campers"
-  },
-  "manageCampersStatus": {
-    "filters": {
-      "all": "All",
-      "approved": "Approved",
-      "pending": "Pending",
-      "rejected": "Rejected",
-      "workshop": "In the workshop",
-      "discontinued": "Discontinued"
-    },
-    "campersList": {
-      "title": "Modify the status of a camper",
-      "emptyMessage": "No campers match the selected filter"
-    },
-    "rejectionModal": {
-      "title": "Rejection reason",
-      "label": "Explain why you are rejecting this camper:",
-      "placeholder": "e.g., Interior photos are missing..."
-    }
-  },
-  "myBookings": {
-    "title": "My bookings",
-    "emptyMsg": "You don't have any bookings yet.",
-    "spinnerMsg": "Loading your bookings...",
-    "bookingCard": {
-      "owner": "Owner",
-      "total": "Total",
-      "cancelBtn": "Cancel booking",
-      "status": {
-        "statusPrefix": "Status",
-        "statusTypes": {
-          "pending": "Pending",
-          "confirmed": "Confirmed",
-          "cancelled": "Cancelled",
-          "rejected": "Rejected"
-        }
-      }
-    },
-    "cancelModal": {
-      "title": "Cancel booking",
-      "label": "Are you sure you want to cancel this booking? This action cannot be undone.",
-      "submitLabel": "Cancel booking",
-      "spinnerMsg": "Cancelling booking..."
-    }
-  },
-  "bookingsList": {
-    "emptyMsg": "There are no bookings yet.",
-    "searchInput": {
-      "defaultPlaceholder": "Filter by camper's owner, model, brand or city...",
-      "defaultEmptyListMsg": "No results match your search."
-    }
-  },
-  "manager": {
-    "categories": { "campers": "Campers", "bookings": "Bookings" },
-    "manageCampers": {
-      "filters": {
-        "all": "All",
-        "pending": "Pending",
-        "rejected": "Rejected",
-        "workshop": "In the workshop",
-        "discontinued": "Discontinued",
-        "approved": "Approved"
-      },
-      "campersList": {
-        "title": "Modify the status of a camper",
-        "emptyMessage": "No campers match the selected filter"
-      }
-    },
-    "manageBookings": {
-      "filters": {
-        "all": "All",
-        "pending": "Pending",
-        "rejected": "Rejected",
-        "cancelled": "Cancelled",
-        "confirmed": "Confirmed"
-      },
-      "bookingsList": {
-        "title": "Modify the status of a booking",
-        "emptyMessage": "No bookings match the selected filter"
-      }
     }
   }
 }

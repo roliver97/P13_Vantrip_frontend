@@ -62,20 +62,22 @@ export const CamperDetails = () => {
         <S.InfoField $variant={'price'}>
           <S.FieldContentContainer>
             <S.FieldTitlesWrapper>
-              <p>{t('camperDetails.pricePerNight.title')}</p>
+              <p>{t('pages.camper.camperDetails.pricePerNight.title')}</p>
             </S.FieldTitlesWrapper>
             <S.FieldContentWrapper>
               <S.PricesSpan>
                 {pricePerDay.formatted}
-                {t('camperDetails.pricePerNight.sufix')}
+                {t('pages.camper.camperDetails.pricePerNight.sufix')}
               </S.PricesSpan>
             </S.FieldContentWrapper>
           </S.FieldContentContainer>
           <S.FieldContentContainer>
             <S.FieldTitlesWrapper>
-              <p>{t('camperDetails.totalPrice')} </p>
+              <p>{t('pages.camper.camperDetails.totalPrice')} </p>
               {hasWeeklyDiscount && (
-                <span>{t('camperDetails.discountAppliedSpan')}</span>
+                <span>
+                  {t('pages.camper.camperDetails.discountAppliedSpan')}
+                </span>
               )}
             </S.FieldTitlesWrapper>
             <S.FieldContentWrapper>
@@ -83,7 +85,7 @@ export const CamperDetails = () => {
                 {totalPrice.formatted}
 
                 <S.NightsSpan>
-                  {nights} {t('camperDetails.nightsCountSufix')}
+                  {nights} {t('pages.camper.camperDetails.nightsCountSufix')}
                 </S.NightsSpan>
               </S.PricesSpan>
             </S.FieldContentWrapper>

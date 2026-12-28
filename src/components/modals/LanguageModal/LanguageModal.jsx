@@ -33,14 +33,14 @@ export const LanguageModal = () => {
     <ModalLayout
       isOpen={isOpen}
       onClose={closeOverlay}
-      title={t('langModal.title')}
+      title={t('common.modals.langModal.title')}
       autoHeight={true}
     >
       <FlexContainer>
-        <p>{t('langModal.subtitle')}</p>
+        <p>{t('common.modals.langModal.subtitle')}</p>
         <S.CategoriesContainer>
           <FlexContainer>
-            <label>{t('langModal.langLabel')}</label>
+            <label>{t('common.modals.langModal.langLabel')}</label>
             <select
               value={selectedLang}
               onChange={(e) => setSelectedLang(e.target.value)}
@@ -50,7 +50,7 @@ export const LanguageModal = () => {
             </select>
           </FlexContainer>
           <FlexContainer>
-            <label>{t('langModal.currencyLabel')}</label>
+            <label>{t('common.modals.langModal.currencyLabel')}</label>
             <select
               value={selectedCurrency}
               onChange={(e) => setSelectedCurrency(e.target.value)}
@@ -62,7 +62,7 @@ export const LanguageModal = () => {
           </FlexContainer>
         </S.CategoriesContainer>
         <DefaultButton onClick={handleApplySelection}>
-          {t('langModal.button')}
+          {t('common.modals.langModal.button')}
         </DefaultButton>
       </FlexContainer>
     </ModalLayout>

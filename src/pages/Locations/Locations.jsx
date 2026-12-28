@@ -19,18 +19,24 @@ const currentCurrency = localStorage.getItem('vantrip_currency') || 'eur'
 const currencySymbol = CURRENCY_SYMBOLS[currentCurrency] ?? '€'
 
 const CAMPER_INFO_FIELDS = [
-  { key: 'title', labelKey: 'locations.camperInfoBox.labels.title' },
-  { key: 'brand', labelKey: 'locations.camperInfoBox.labels.brand' },
-  { key: 'modelName', labelKey: 'locations.camperInfoBox.labels.modelName' },
-  { key: 'location', labelKey: 'locations.camperInfoBox.labels.location' },
+  { key: 'title', labelKey: 'pages.locations.camperInfoBox.labels.title' },
+  { key: 'brand', labelKey: 'pages.locations.camperInfoBox.labels.brand' },
+  {
+    key: 'modelName',
+    labelKey: 'pages.locations.camperInfoBox.labels.modelName'
+  },
+  {
+    key: 'location',
+    labelKey: 'pages.locations.camperInfoBox.labels.location'
+  },
   {
     key: 'capacity',
-    labelKey: 'locations.camperInfoBox.labels.capacity',
-    suffixKey: 'locations.camperInfoBox.suffixes.capacity'
+    labelKey: 'pages.locations.camperInfoBox.labels.capacity',
+    suffixKey: 'pages.locations.camperInfoBox.suffixes.capacity'
   },
   {
     key: 'defaultPricePerDay',
-    labelKey: 'locations.camperInfoBox.labels.defaultPricePerDay',
+    labelKey: 'pages.locations.camperInfoBox.labels.defaultPricePerDay',
     suffix: currencySymbol
   }
 ]
@@ -94,7 +100,7 @@ export const Locations = () => {
           ) : (
             <S.InfoContent>
               <S.InfoField $variant={'emptyMsg'}>
-                <strong>{t('locations.camperInfoBox.emptyMsg')}</strong>
+                <strong>{t('pages.locations.camperInfoBox.emptyMsg')}</strong>
               </S.InfoField>
             </S.InfoContent>
           )}

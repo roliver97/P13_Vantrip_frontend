@@ -22,8 +22,10 @@ export const Favorites = () => {
       <S.PageContentContainer>
         <CampersList
           campers={favoritesCampers}
-          title={t('profile.campersList.favoriteCampers.title')}
-          emptyMessage={t('profile.campersList.favoriteCampers.emptyList')}
+          title={t('pages.profile.campersList.favoriteCampers.title')}
+          emptyMessage={t(
+            'pages.profile.campersList.favoriteCampers.emptyList'
+          )}
           showOwnerAvatar={true}
           showFavoriteButton={true}
         />

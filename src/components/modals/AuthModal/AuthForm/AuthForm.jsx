@@ -75,40 +75,40 @@ export const AuthForm = () => {
         {currentMode === 'register' && (
           <>
             <S.InputField>
-              <label>{t('authModal.form.labels.name')}</label>
+              <label>{t('common.modals.authModal.form.labels.name')}</label>
               <input
                 type='text'
                 name='firstName'
-                placeholder={t('authModal.form.labels.name')}
+                placeholder={t('common.modals.authModal.form.labels.name')}
                 value={formData.firstName}
                 onChange={handleChange}
                 required
               />
             </S.InputField>
             <S.InputField>
-              <label>{t('authModal.form.labels.lastName')}</label>
+              <label>{t('common.modals.authModal.form.labels.lastName')}</label>
               <input
                 type='text'
                 name='lastName'
-                placeholder={t('authModal.form.labels.lastName')}
+                placeholder={t('common.modals.authModal.form.labels.lastName')}
                 value={formData.lastName}
                 onChange={handleChange}
                 required
               />
             </S.InputField>
             <S.InputField>
-              <label>{t('authModal.form.labels.username')}</label>
+              <label>{t('common.modals.authModal.form.labels.username')}</label>
               <input
                 type='text'
                 name='username'
-                placeholder={t('authModal.form.labels.username')}
+                placeholder={t('common.modals.authModal.form.labels.username')}
                 value={formData.username}
                 onChange={handleChange}
                 required
               />
             </S.InputField>
             <S.InputField>
-              <label>{t('authModal.form.labels.avatar')}</label>
+              <label>{t('common.modals.authModal.form.labels.avatar')}</label>
               <input
                 type='file'
                 name='avatar'
@@ -120,22 +120,22 @@ export const AuthForm = () => {
         )}
 
         <S.InputField>
-          <label>{t('authModal.form.labels.email')}</label>
+          <label>{t('common.modals.authModal.form.labels.email')}</label>
           <input
             type='email'
             name='email'
-            placeholder={t('authModal.form.labels.email')}
+            placeholder={t('common.modals.authModal.form.labels.email')}
             value={formData.email}
             onChange={handleChange}
             required
           />
         </S.InputField>
         <S.InputField>
-          <label>{t('authModal.form.labels.password')}</label>
+          <label>{t('common.modals.authModal.form.labels.password')}</label>
           <input
             type='password'
             name='password'
-            placeholder={t('authModal.form.labels.password')}
+            placeholder={t('common.modals.authModal.form.labels.password')}
             value={formData.password}
             onChange={handleChange}
             required
@@ -146,10 +146,10 @@ export const AuthForm = () => {
 
       <S.SubmitBtn type='submit' disabled={isSubmitting}>
         {isSubmitting
-          ? t('authModal.form.submitBtn.loading')
+          ? t('common.modals.authModal.form.submitBtn.loading')
           : currentMode === 'login'
-            ? t('authModal.form.submitBtn.login')
-            : t('authModal.form.submitBtn.register')}
+            ? t('common.modals.authModal.form.submitBtn.login')
+            : t('common.modals.authModal.form.submitBtn.register')}
       </S.SubmitBtn>
     </S.AuthForm>
   )

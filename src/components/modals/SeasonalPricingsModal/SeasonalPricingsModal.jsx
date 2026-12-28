@@ -121,12 +121,12 @@ export const SeasonalPricingsModal = () => {
       onClose={handleClose}
       fullWidth={true}
       zIndex={1000}
-      title={t('seasonalModal.texts.title')}
+      title={t('common.modals.seasonalModal.texts.title')}
     >
       <S.SeasonalPricingsForm onSubmit={handleSubmit}>
         <S.FormField>
           <label htmlFor='seasonName'>
-            {t('seasonalModal.labels.seasonName')}
+            {t('common.modals.seasonalModal.labels.seasonName')}
           </label>
           <input
             id='seasonName'
@@ -134,12 +134,14 @@ export const SeasonalPricingsModal = () => {
             type='text'
             value={newSeason.seasonName}
             onChange={(e) => handleSeasonChange({ seasonName: e.target.value })}
-            placeholder={t('seasonalModal.placeholders.seasonName')}
+            placeholder={t(
+              'common.modals.seasonalModal.placeholders.seasonName'
+            )}
           />
         </S.FormField>
 
         <S.FormField>
-          <p>{t('seasonalModal.labels.range')}</p>
+          <p>{t('common.modals.seasonalModal.labels.range')}</p>
           <RangeCalendar
             title={null}
             variant={'seasonal'}
@@ -157,13 +159,13 @@ export const SeasonalPricingsModal = () => {
           <S.DateSelection>
             {newSeason.startDate && newSeason.endDate
               ? `${formatDate(newSeason.startDate, i18n.language)} — ${formatDate(newSeason.endDate, i18n.language)}`
-              : t('seasonalModal.texts.noDatesSelected')}
+              : t('common.modals.seasonalModal.texts.noDatesSelected')}
           </S.DateSelection>
         </S.FormField>
 
         <S.FormField>
           <label htmlFor='seasonalPricePerDay'>
-            {t('seasonalModal.labels.price')} ({currencySymbol})
+            {t('common.modals.seasonalModal.labels.price')} ({currencySymbol})
           </label>
           <input
             id='seasonalPricePerDay'
@@ -178,14 +180,14 @@ export const SeasonalPricingsModal = () => {
         </S.FormField>
 
         <S.SubmitBtn type='submit' disabled={!isFormValid}>
-          {t('seasonalModal.buttons.addSeason')}
+          {t('common.modals.seasonalModal.buttons.addSeason')}
         </S.SubmitBtn>
 
         <S.SeasonsListContainer>
-          <h4>{t('seasonalModal.texts.addedSeasonsTitle')}</h4>
+          <h4>{t('common.modals.seasonalModal.texts.addedSeasonsTitle')}</h4>
           <S.SeasonsListContentWrapper>
             {seasons.length === 0 ? (
-              <p>{t('seasonalModal.texts.emptySeasons')}</p>
+              <p>{t('common.modals.seasonalModal.texts.emptySeasons')}</p>
             ) : (
               <S.SeasonsList>
                 {seasons.map((season, index) => (
@@ -197,7 +199,8 @@ export const SeasonalPricingsModal = () => {
                     </span>
                     <span>
                       {season.seasonalPricePerDay}
-                      {currencySymbol} {t('seasonalModal.texts.perDaySufix')}
+                      {currencySymbol}{' '}
+                      {t('common.modals.seasonalModal.texts.perDaySufix')}
                     </span>
 
                     <button

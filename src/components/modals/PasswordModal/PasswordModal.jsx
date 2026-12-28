@@ -49,12 +49,12 @@ export const PasswordModal = () => {
       isOpen={isOpen}
       onClose={handleClose}
       zIndex={1000}
-      title={t('passwordModal.title')}
+      title={t('common.modals.passwordModal.title')}
     >
       <FlexContainer>
         <S.PasswordForm onSubmit={handleSubmit}>
           <S.FormField>
-            <label>{t('passwordModal.form.currentLabel')}</label>
+            <label>{t('common.modals.passwordModal.form.currentLabel')}</label>
             <input
               type='password'
               name='currentPassword'
@@ -64,7 +64,7 @@ export const PasswordModal = () => {
             />
           </S.FormField>
           <S.FormField>
-            <label>{t('passwordModal.form.newLabel')}</label>
+            <label>{t('common.modals.passwordModal.form.newLabel')}</label>
             <input
               type='password'
               name='newPassword'
@@ -79,8 +79,8 @@ export const PasswordModal = () => {
           ) : (
             <S.SubmitBtn type='submit' disabled={loading}>
               {loading
-                ? t('passwordModal.form.submitBtn.loading')
-                : t('passwordModal.form.submitBtn.applyChanges')}
+                ? t('common.modals.passwordModal.form.submitBtn.loading')
+                : t('common.modals.passwordModal.form.submitBtn.applyChanges')}
             </S.SubmitBtn>
           )}
         </S.PasswordForm>

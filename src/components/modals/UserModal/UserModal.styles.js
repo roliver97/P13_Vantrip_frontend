@@ -1,12 +1,15 @@
 import styled, { css } from 'styled-components'
 import { DefaultButton } from '../../ui/common/DefaultButton/DefaultButton'
-import { device } from '../../../styles/breakpoints'
+
+export const UserModalContent = styled.div`
+  display: flex;
+  flex-direction: Column;
+`
 
 export const UserHeader = styled.div`
   display: flex;
   justify-content: center;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  margin-bottom: var(--space-m);
   padding: 0 var(--space-3xl);
 
   button {
@@ -45,11 +48,8 @@ export const UserHeader = styled.div`
 export const MenuContainer = styled.div`
   display: flex;
   flex-direction: column;
-
   gap: var(--space-m);
-  padding: var(--space-m);
-  padding-top: 0;
-  margin-top: var(--space-l);
+  padding: var(--space-l) 0;
 `
 
 export const MenuButton = styled(DefaultButton)`
@@ -78,10 +78,10 @@ export const MenuButton = styled(DefaultButton)`
       font-weight: 600;
       font-size: 1rem;
       padding: var(--space-s) var(--space-m);
-      margin-top: var(--space-l);
     `}
 `
 
 export const AdminButtonsWrapper = styled.div`
-  margin-top: var(--space-l);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: var(--space-l) 0;
 `

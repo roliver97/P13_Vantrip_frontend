@@ -17,19 +17,16 @@ export const BookingBox = () => {
 
   return (
     <S.BookingBoxContainer>
-      <S.BookingWrapper $variant={'title'}>
-        <h2>{t('bookingBox.title')}</h2>
-      </S.BookingWrapper>
       <S.BookingWrapper $variant={'form'}>
         {!token ? (
           <S.NeedToLoginContainer>
-            <p>{t('bookingBox.loginRequiredMsg')}</p>
+            <p>{t('pages.camper.bookingBox.loginRequiredMsg')}</p>
             <DefaultButton type='button' onClick={() => openAuthModal()}>
-              {t('authModal.login')}
+              {t('common.modals.authModal.login')}
             </DefaultButton>
           </S.NeedToLoginContainer>
         ) : (
-          <>
+          <S.StepsContainer>
             <StepsNav />
 
             {currentStep === 1 && <CalendarStep onNext={() => goToStep(2)} />}
@@ -42,7 +39,7 @@ export const BookingBox = () => {
             )}
 
             {currentStep === 3 && <SummaryStep onBack={() => goToStep(2)} />}
-          </>
+          </S.StepsContainer>
         )}
       </S.BookingWrapper>
     </S.BookingBoxContainer>

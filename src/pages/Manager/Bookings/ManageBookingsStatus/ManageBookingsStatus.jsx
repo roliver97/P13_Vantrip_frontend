@@ -10,15 +10,15 @@ const FILTERS = ['pending', 'confirmed', 'cancelled', 'rejected', 'all']
 export const ManageBookingsStatus = () => (
   <ManageResourceStatus
     filters={FILTERS}
-    i18nPrefix='manager.manageBookings'
+    i18nPrefix='pages.manager.bookings'
     fetchItems={(token) => getAllBookings(token)}
     extractItems={(data) => data?.bookings}
     updateStatus={updateBookingStatusService}
     renderList={({ items, onStatusChange, t }) => (
       <BookingsList
         bookings={items}
-        title={t('manager.manageBookings.bookingsList.title')}
-        emptyMessage={t('manager.manageBookings.bookingsList.emptyMessage')}
+        title={t('pages.manager.bookings.list.title')}
+        emptyMessage={t('pages.manager.bookings.list.emptyMessage')}
         showManageStatus={true}
         onStatusChange={onStatusChange}
       />

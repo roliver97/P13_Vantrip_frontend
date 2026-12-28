@@ -65,19 +65,23 @@ export const DetailsStep = ({ onNext }) => {
 
   return (
     <StyledSteps.BaseStepContainer>
-      <S.TitlesWrapper>{t('bookingBox.detailsStep.title')}</S.TitlesWrapper>
+      <S.TitlesWrapper>
+        {t('pages.camper.bookingBox.detailsStep.title')}
+      </S.TitlesWrapper>
       <S.FormContainer onSubmit={handleSubmit}>
         <S.FieldsContainer>
           <S.FieldWrapper>
             <label htmlFor='name'>
-              {t('bookingBox.detailsStep.nameField.label')}
+              {t('pages.camper.bookingBox.detailsStep.nameField.label')}
             </label>
             <input
               id='name'
               type='text'
               name='name'
               autoComplete='name'
-              placeholder={t('bookingBox.detailsStep.nameField.placeholder')}
+              placeholder={t(
+                'pages.camper.bookingBox.detailsStep.nameField.placeholder'
+              )}
               value={values.name}
               onChange={handleChange}
               required
@@ -86,14 +90,16 @@ export const DetailsStep = ({ onNext }) => {
 
           <S.FieldWrapper>
             <label htmlFor='email'>
-              {t('bookingBox.detailsStep.emailField.label')}
+              {t('pages.camper.bookingBox.detailsStep.emailField.label')}
             </label>
             <input
               id='email'
               type='email'
               name='email'
               autoComplete='email'
-              placeholder={t('bookingBox.detailsStep.emailField.placeholder')}
+              placeholder={t(
+                'pages.camper.bookingBox.detailsStep.emailField.placeholder'
+              )}
               value={values.email}
               onChange={handleChange}
               required
@@ -102,14 +108,16 @@ export const DetailsStep = ({ onNext }) => {
 
           <S.FieldWrapper>
             <label htmlFor='phone'>
-              {t('bookingBox.detailsStep.phoneField.label')}
+              {t('pages.camper.bookingBox.detailsStep.phoneField.label')}
             </label>
             <input
               id='phone'
               type='tel'
               name='phone'
               autoComplete='tel'
-              placeholder={t('bookingBox.detailsStep.phoneField.placeholder')}
+              placeholder={t(
+                'pages.camper.bookingBox.detailsStep.phoneField.placeholder'
+              )}
               value={values.phone}
               onChange={handleChange}
               required
@@ -118,11 +126,11 @@ export const DetailsStep = ({ onNext }) => {
         </S.FieldsContainer>
 
         <S.ClearButton type='button' variant={'clear'} onClick={handleClear}>
-          {t('bookingBox.detailsStep.clearBtn')}
+          {t('pages.camper.bookingBox.detailsStep.clearBtn')}
         </S.ClearButton>
 
         <DefaultButton type='submit' disabled={!isValidForm}>
-          {t('bookingBox.detailsStep.submitBtn')}
+          {t('pages.camper.bookingBox.detailsStep.submitBtn')}
         </DefaultButton>
       </S.FormContainer>
     </StyledSteps.BaseStepContainer>

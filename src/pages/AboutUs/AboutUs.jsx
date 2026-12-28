@@ -13,20 +13,20 @@ export const AboutUs = () => {
     <PageContainer>
       <S.ValuesList>
         <S.AboutHeader>
-          <h1>{t('aboutUs.title')}</h1>
-          <p>{t('aboutUs.subtitle')}</p>
+          <h1>{t('pages.aboutUs.title')}</h1>
+          <p>{t('pages.aboutUs.subtitle')}</p>
         </S.AboutHeader>
 
         <S.MissionCard>
-          <h2>{t('aboutUs.mission.title')}</h2>
-          <p>{t('aboutUs.mission.desc')}</p>
+          <h2>{t('pages.aboutUs.mission.title')}</h2>
+          <p>{t('pages.aboutUs.mission.desc')}</p>
         </S.MissionCard>
 
         <S.ValuesGrid>
           {VALUES.map((value) => (
             <S.ValueCard key={value}>
-              <h3>{t(`aboutUs.values.${value}.title`)}</h3>
-              <p>{t(`aboutUs.values.${value}.desc`)}</p>
+              <h3>{t(`pages.aboutUs.values.${value}.title`)}</h3>
+              <p>{t(`pages.aboutUs.values.${value}.desc`)}</p>
             </S.ValueCard>
           ))}
         </S.ValuesGrid>
@@ -34,7 +34,7 @@ export const AboutUs = () => {
         <ValuesTimeline />
 
         <S.CtaBar forwardedAs={Link} to='/'>
-          {t('aboutUs.cta')}
+          {t('pages.aboutUs.cta')}
         </S.CtaBar>
       </S.ValuesList>
     </PageContainer>

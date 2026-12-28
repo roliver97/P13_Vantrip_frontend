@@ -21,7 +21,7 @@ export const CampersGrid = ({ fetchData, filters, onClear, onRetryFetch }) => {
   return (
     <S.GridSection id='campers'>
       {loading ? (
-        <Spinner message={t('campersGrid.spinnerMsg')} />
+        <Spinner message={t('pages.home.campersGrid.spinnerMsg')} />
       ) : campersList.length > 0 ? (
         <S.Grid>
           {campersList.map((van) => (
@@ -31,10 +31,12 @@ export const CampersGrid = ({ fetchData, filters, onClear, onRetryFetch }) => {
       ) : (
         <ErrorModal
           onRetry={onClear}
-          buttonCTA={t('campersGrid.errorButtonCTA')}
+          buttonCTA={t('pages.home.campersGrid.errorButtonCTA')}
         >
-          <p>🔍 {t('campersGrid.errorMsg')}</p>
-          <S.GridErrorSpan>{t('campersGrid.errorCTA')}</S.GridErrorSpan>
+          <p>🔍 {t('pages.home.campersGrid.errorMsg')}</p>
+          <S.GridErrorSpan>
+            {t('pages.home.campersGrid.errorCTA')}
+          </S.GridErrorSpan>
         </ErrorModal>
       )}
     </S.GridSection>

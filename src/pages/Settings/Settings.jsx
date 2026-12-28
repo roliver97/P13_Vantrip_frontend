@@ -130,9 +130,9 @@ export const Settings = () => {
   if (!isOwnSettings && !isAdmin)
     return (
       <ErrorModal
-        message={t('settings.errors.notOwnSettings')}
+        message={t('pages.settings.errors.notOwnSettings')}
         onRetry={() => navigate(`/`)}
-        buttonCTAText={t('error.returnCTA')}
+        buttonCTAText={t('common.components.error.returnCTA')}
       />
     )
 
@@ -158,51 +158,51 @@ export const Settings = () => {
         />
         <S.AvatarFakeInput type='button' onClick={handleAvatarClick}>
           {loading
-            ? t('settings.form.submitBtn.loading')
-            : t('settings.form.fakeInputBtn')}
+            ? t('pages.settings.form.submitBtn.loading')
+            : t('pages.settings.form.fakeInputBtn')}
         </S.AvatarFakeInput>
       </S.AvatarWrapper>
 
       <S.SettingsForm onSubmit={handleSubmit}>
         <S.FormField>
-          <label>{t('settings.form.labels.name')}</label>
+          <label>{t('pages.settings.form.labels.name')}</label>
           <input
             type='text'
             name='firstName'
-            placeholder={t('settings.form.labels.name')}
+            placeholder={t('pages.settings.form.labels.name')}
             value={formValues.firstName}
             onChange={handleChange}
             required
           />
         </S.FormField>
         <S.FormField>
-          <label>{t('settings.form.labels.lastName')}</label>
+          <label>{t('pages.settings.form.labels.lastName')}</label>
           <input
             type='text'
             name='lastName'
-            placeholder={t('settings.form.labels.lastName')}
+            placeholder={t('pages.settings.form.labels.lastName')}
             value={formValues.lastName}
             onChange={handleChange}
             required
           />
         </S.FormField>
         <S.FormField>
-          <label>{t('settings.form.labels.username')}</label>
+          <label>{t('pages.settings.form.labels.username')}</label>
           <input
             type='text'
             name='username'
-            placeholder={t('settings.form.labels.username')}
+            placeholder={t('pages.settings.form.labels.username')}
             value={formValues.username}
             onChange={handleChange}
             required
           />
         </S.FormField>
         <S.FormField>
-          <label>{t('settings.form.labels.email')}</label>
+          <label>{t('pages.settings.form.labels.email')}</label>
           <input
             type='email'
             name='email'
-            placeholder={t('settings.form.labels.email')}
+            placeholder={t('pages.settings.form.labels.email')}
             value={formValues.email}
             onChange={handleChange}
             required
@@ -210,9 +210,9 @@ export const Settings = () => {
         </S.FormField>
 
         <S.FormField>
-          <label>{t('settings.form.labels.password')}</label>
+          <label>{t('pages.settings.form.labels.password')}</label>
           <S.PasswordBtn type='button' onClick={() => openPasswordModal()}>
-            {t('settings.form.passwordBtn')}
+            {t('pages.settings.form.passwordBtn')}
           </S.PasswordBtn>
         </S.FormField>
 
@@ -221,8 +221,8 @@ export const Settings = () => {
         ) : (
           <S.SubmitBtn type='submit' disabled={loading}>
             {loading
-              ? t('settings.form.submitBtn.loading')
-              : t('settings.form.submitBtn.applyChanges')}
+              ? t('pages.settings.form.submitBtn.loading')
+              : t('pages.settings.form.submitBtn.applyChanges')}
           </S.SubmitBtn>
         )}
       </S.SettingsForm>

@@ -45,6 +45,16 @@ export const BookingWrapper = styled.div`
   }}
 `
 
+export const StepsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  align-items: center;
+  flex: 1;
+  gap: Var(--space-m);
+`
+
 export const NeedToLoginContainer = styled.div`
   display: flex;
   flex-direction: column;

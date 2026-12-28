@@ -23,14 +23,14 @@ export const AuthModal = () => {
           $isActive={authModalTab === 'register'}
           onClick={() => setAuthModalTab('register')}
         >
-          {t('authModal.register')}
+          {t('common.modals.authModal.register')}
         </S.TabButton>
         <S.TabButton
           type='button'
           $isActive={authModalTab === 'login'}
           onClick={() => setAuthModalTab('login')}
         >
-          {t('authModal.login')}
+          {t('common.modals.authModal.login')}
         </S.TabButton>
       </S.AuthTabs>
 

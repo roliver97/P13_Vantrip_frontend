@@ -37,7 +37,9 @@ export const SummaryStep = () => {
   if (loading || !camper)
     return (
       <StyledSteps.BaseStepContainer>
-        <Spinner message={t('bookingBox.summaryStep.spinnerMsg')} />
+        <Spinner
+          message={t('pages.camper.bookingBox.summaryStep.spinnerMsg')}
+        />
       </StyledSteps.BaseStepContainer>
     )
 
@@ -83,14 +85,18 @@ export const SummaryStep = () => {
     return (
       <StyledSteps.BaseStepContainer>
         <S.SuccessContainer>
-          <p>{t('bookingBox.summaryStep.success')}</p>
+          <p>{t('pages.camper.bookingBox.summaryStep.success')}</p>
 
           <span>
             ID: <strong>{createdBooking._id}</strong>
           </span>
 
-          <S.NoteSpan>{t('bookingBox.summaryStep.successSpan')}</S.NoteSpan>
-          <S.NoteSpan>{t('bookingBox.summaryStep.detailsSpan')}</S.NoteSpan>
+          <S.NoteSpan>
+            {t('pages.camper.bookingBox.summaryStep.successSpan')}
+          </S.NoteSpan>
+          <S.NoteSpan>
+            {t('pages.camper.bookingBox.summaryStep.detailsSpan')}
+          </S.NoteSpan>
           <S.BackHomeBtn
             type='button'
             disabled={loading}
@@ -98,7 +104,7 @@ export const SummaryStep = () => {
               navigate('/')
             }}
           >
-            {t('returnHomeBtn')}
+            {t('pages.camper.bookingBox.summaryStep.backHomeBtn')}
           </S.BackHomeBtn>
         </S.SuccessContainer>
       </StyledSteps.BaseStepContainer>
@@ -107,7 +113,7 @@ export const SummaryStep = () => {
 
   return (
     <StyledSteps.BaseStepContainer>
-      <p>{t('bookingBox.summaryStep.intro')}</p>
+      <p>{t('pages.camper.bookingBox.summaryStep.intro')}</p>
       <S.SummaryWrapper>
         <div>
           <S.CamperTitle>{camper?.title}</S.CamperTitle>
@@ -116,45 +122,59 @@ export const SummaryStep = () => {
         <div>
           <p>
             {formattedStartDate} → {formattedEndDate} ({nights}{' '}
-            {t('bookingBox.summaryStep.nightsSufix')})
+            {t('pages.camper.bookingBox.summaryStep.nightsSufix')})
           </p>
         </div>
         <S.DetailsField>
           <p>
-            <span>{t('bookingBox.summaryStep.detailsLabels.name')}</span>
+            <span>
+              {t('pages.camper.bookingBox.summaryStep.detailsLabels.name')}
+            </span>
             {bookingData.details?.name}
           </p>
           <p>
-            <span>{t('bookingBox.summaryStep.detailsLabels.email')}</span>
+            <span>
+              {t('pages.camper.bookingBox.summaryStep.detailsLabels.email')}
+            </span>
             {bookingData.details?.email}{' '}
           </p>
           <p>
-            <span>{t('bookingBox.summaryStep.detailsLabels.phone')}</span>
+            <span>
+              {t('pages.camper.bookingBox.summaryStep.detailsLabels.phone')}
+            </span>
             {bookingData.details?.phone}
           </p>
         </S.DetailsField>
         <S.PricesField>
           <p>
-            <span>{t('bookingBox.summaryStep.pricesLabels.basePrice')}</span>
+            <span>
+              {t('pages.camper.bookingBox.summaryStep.pricesLabels.basePrice')}
+            </span>
 
             {basePrice.formatted}
           </p>
           <p>
-            <span>{t('bookingBox.summaryStep.pricesLabels.cleaningFee')}</span>
+            <span>
+              {t(
+                'pages.camper.bookingBox.summaryStep.pricesLabels.cleaningFee'
+              )}
+            </span>
             {cleaningFee.formatted}
           </p>
 
           {hasWeeklyDiscount && (
             <p>
               <span>
-                {t('bookingBox.summaryStep.pricesLabels.weeklyDiscountAmount')}
+                {t(
+                  'pages.camper.bookingBox.summaryStep.pricesLabels.weeklyDiscountAmount'
+                )}
               </span>
               - {discountAmount.formatted} ({weeklyDiscountPercent}%)
             </p>
           )}
           <p>
             <strong>
-              {t('bookingBox.summaryStep.pricesLabels.totalPrice')}
+              {t('pages.camper.bookingBox.summaryStep.pricesLabels.totalPrice')}
             </strong>{' '}
             {totalPrice.formatted ?? totalPrice}
           </p>
@@ -166,7 +186,7 @@ export const SummaryStep = () => {
         disabled={loading}
         onClick={handleConfirmBooking}
       >
-        {t('bookingBox.summaryStep.confirmBtn')}
+        {t('pages.camper.bookingBox.summaryStep.confirmBtn')}
       </DefaultButton>
     </StyledSteps.BaseStepContainer>
   )

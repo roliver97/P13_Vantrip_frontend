@@ -31,10 +31,10 @@ export const MyBookings = () => {
 
   const handleCancelBooking = (id) => {
     openConfirmationModal({
-      title: t('myBookings.cancelModal.title'),
-      label: t('myBookings.cancelModal.label'),
+      title: t('pages.myBookings.cancelModal.title'),
+      label: t('pages.myBookings.cancelModal.label'),
       buttonVariant: 'cancel',
-      submitLabel: t('myBookings.cancelModal.submitLabel'),
+      submitLabel: t('pages.myBookings.cancelModal.submitLabel'),
       onConfirm: async () => {
         const result = await executeCancelFetch(() => cancelBooking(id, token))
         if (result) {
@@ -46,10 +46,10 @@ export const MyBookings = () => {
 
   const bookings = useMemo(() => data?.bookings ?? [], [data?.bookings])
 
-  if (loading) return <Spinner message={t('myBookings.spinnerMsg')} />
+  if (loading) return <Spinner message={t('pages.myBookings.spinnerMsg')} />
 
   if (loadingCancelFetch)
-    return <Spinner message={t('myBookings.cancelModal.spinnerMsg')} />
+    return <Spinner message={t('pages.myBookings.cancelModal.spinnerMsg')} />
 
   return (
     <PageContainer>
@@ -70,8 +70,8 @@ export const MyBookings = () => {
 
         <BookingsList
           bookings={bookings}
-          title={t('myBookings.title')}
-          emptyMessage={t('myBookings.emptyMsg')}
+          title={t('pages.myBookings.title')}
+          emptyMessage={t('pages.myBookings.emptyMsg')}
           onCancel={handleCancelBooking}
         />
       </S.PageContentContainer>

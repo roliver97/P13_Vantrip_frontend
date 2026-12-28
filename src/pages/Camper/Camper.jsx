@@ -35,10 +35,10 @@ export const Camper = () => {
   return (
     <PageContainer>
       <CamperProvider camper={data} initialFilters={location.state?.filters}>
-        <S.CamperPageWrapper>
+        <S.PageContentContainer>
           <CamperDetails />
           <BookingBox />
-        </S.CamperPageWrapper>
+        </S.PageContentContainer>
       </CamperProvider>
     </PageContainer>
   )

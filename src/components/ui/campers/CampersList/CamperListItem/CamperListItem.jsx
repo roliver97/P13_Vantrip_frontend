@@ -36,9 +36,9 @@ export const CamperListItem = ({
   const handleStatusSubmit = () => {
     if (localStatus.status === 'rejected') {
       openInputModal({
-        title: t(`manageCampersStatus.rejectionModal.title`),
-        label: t(`manageCampersStatus.rejectionModal.label`),
-        placeholder: t(`manageCampersStatus.rejectionModal.placeholder`),
+        title: t(`pages.manager.campers.rejectionModal.title`),
+        label: t(`pages.manager.campers.rejectionModal.label`),
+        placeholder: t(`pages.manager.campers.rejectionModal.placeholder`),
         initialValue: localStatus.rejectionReason,
         inputType: 'textarea',
         onModalSubmit: (payload) => {
@@ -112,7 +112,7 @@ export const CamperListItem = ({
             $disabled={true}
           >
             <option>
-              {t(`manager.manageCampers.filters.${camper.status}`)}
+              {t(`pages.manager.campers.filters.${camper.status}`)}
             </option>
           </S.StatusSelect>
         </S.VanStatusOptionsWrapper>
@@ -129,7 +129,7 @@ export const CamperListItem = ({
           >
             {STATUS_OPTIONS.map((status) => (
               <option key={status} value={status}>
-                {t(`manager.manageCampers.filters.${status}`)}
+                {t(`pages.manager.campers.filters.${status}`)}
               </option>
             ))}
           </S.StatusSelect>
@@ -140,7 +140,7 @@ export const CamperListItem = ({
               disabled={!statusHasChanges}
               onClick={handleStatusSubmit}
             >
-              SEND
+              {t('pages.manager.campers.list.submitBtn')}
             </S.SubmitStatusButton>
           )}
         </S.VanStatusOptionsWrapper>

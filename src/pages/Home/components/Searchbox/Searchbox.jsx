@@ -35,7 +35,7 @@ export const SearchBox = ({
           <S.TextInputWrapper>
             <S.TextInput
               type='text'
-              placeholder={t('searchBox.placeholder')}
+              placeholder={t('pages.home.searchBox.placeholder')}
               value={filters.searchTerm}
               onChange={(e) => {
                 const searchTermValue = e.target.value
@@ -64,15 +64,15 @@ export const SearchBox = ({
             <S.DateButton type='button' onClick={onOpenCalendarModal}>
               {!filters.checkInFilter ? (
                 <div>
-                  <p>📅 {t('searchBox.btnTitle')}</p>
+                  <p>📅 {t('pages.home.searchBox.btnTitle')}</p>
                 </div>
               ) : (
                 <div>
-                  {t('searchBox.btnSpanFrom')}
+                  {t('pages.home.searchBox.btnSpanFrom')}
                   <span>
                     {formatDate(filters.checkInFilter, i18n.language)}
                   </span>
-                  {t('searchBox.btnSpanTo')}
+                  {t('pages.home.searchBox.btnSpanTo')}
                   <span>
                     {formatDate(filters.checkOutFilter, i18n.language)}
                   </span>
@@ -91,7 +91,7 @@ export const SearchBox = ({
           </S.DateSplitWrapper>
         </S.InputsContainer>
         <S.SubmitButton fullWidth={true} type='submit'>
-          {t('searchBox.submitBtn')}
+          {t('pages.home.searchBox.submitBtn')}
         </S.SubmitButton>
       </S.SearchForm>
     </S.SearchContainer>

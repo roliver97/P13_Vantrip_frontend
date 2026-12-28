@@ -9,11 +9,11 @@ export const Hero = () => {
     <S.HeroSection id='hero'>
       <S.HeroTitle fontSize={'2.8rem'}>
         <div>
-          {t('hero.title1')}{' '}
+          {t('pages.home.hero.title1')}{' '}
           <SpanComponent variant={'light'}>van </SpanComponent>
         </div>
         <div>
-          {t('hero.title2')}{' '}
+          {t('pages.home.hero.title2')}{' '}
           <SpanComponent variant={'light'}>trip</SpanComponent>
         </div>
       </S.HeroTitle>

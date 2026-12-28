@@ -27,11 +27,11 @@ export const UserDetails = ({ userToShow, showEditButton = false }) => {
       <S.ContentContainer>
         <S.InfoWrapper>
           <S.InfoField>
-            {t('profile.userDetails.infoFields.campersCount')}
+            {t('pages.profile.userDetails.infoFields.campersCount')}
             <div>{userToShow.postedCampers.length}</div>
           </S.InfoField>
           <S.InfoField>
-            {t('profile.userDetails.infoFields.zones')}{' '}
+            {t('pages.profile.userDetails.infoFields.zones')}{' '}
             <S.ProvincesFieldList>
               {provincesList?.length > 0
                 ? provincesList.map((province) => (
@@ -41,13 +41,13 @@ export const UserDetails = ({ userToShow, showEditButton = false }) => {
             </S.ProvincesFieldList>
           </S.InfoField>
           <S.InfoField>
-            {t('profile.userDetails.infoFields.memberSince')}{' '}
+            {t('pages.profile.userDetails.infoFields.memberSince')}{' '}
             <div>
               <p>{formatDate(userToShow.createdAt, lang)}</p>
             </div>
           </S.InfoField>
           <S.InfoField>
-            {t('profile.userDetails.infoFields.profileBadge')}
+            {t('pages.profile.userDetails.infoFields.profileBadge')}
             <div>
               <p>
                 {userToShow.postedCampers.length >= 1
@@ -59,7 +59,7 @@ export const UserDetails = ({ userToShow, showEditButton = false }) => {
             </div>
           </S.InfoField>
           <S.InfoField>
-            {t('profile.userDetails.infoFields.contactLabel')}{' '}
+            {t('pages.profile.userDetails.infoFields.contactLabel')}{' '}
             {userToShow.firstName}:
             <div>
               <p>{userToShow.email}</p>

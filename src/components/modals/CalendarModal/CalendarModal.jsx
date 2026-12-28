@@ -18,7 +18,7 @@ export const CalendarModal = () => {
       autoHeight={true}
     >
       <RangeCalendar
-        title={t('calendarModal.title')}
+        title={t('common.modals.calendarModal.title')}
         onClose={closeOverlay}
         variant={'modal'}
         {...overlayProps}

@@ -17,15 +17,15 @@ const FILTERS = [
 export const ManageCampersStatus = () => (
   <ManageResourceStatus
     filters={FILTERS}
-    i18nPrefix='manager.manageCampers'
+    i18nPrefix='pages.manager.campers'
     fetchItems={(token) => getCampers({}, token)}
     extractItems={(data) => data?.campers}
     updateStatus={updateCamperStatusService}
     renderList={({ items, onStatusChange, t }) => (
       <CampersList
         campers={items}
-        title={t('manager.manageCampers.campersList.title')}
-        emptyMessage={t('manager.manageCampers.campersList.emptyMessage')}
+        title={t('pages.manager.campers.list.title')}
+        emptyMessage={t('pages.manager.campers.list.emptyMessage')}
         showManageStatus={true}
         onStatusChange={onStatusChange}
       />

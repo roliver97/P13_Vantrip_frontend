@@ -55,7 +55,7 @@ export const StepsNav = () => {
         disabled={isBookingCompleted}
         onClick={() => handleNavStepClick(1)}
       >
-        1. {t('bookingBox.nav.dates')}
+        1. {t('pages.camper.bookingBox.nav.dates')}
       </S.StepButton>
 
       <S.StepButton
@@ -66,7 +66,7 @@ export const StepsNav = () => {
         disabled={isBookingCompleted || 2 > maxStepReached || !hasValidDates}
         onClick={() => handleNavStepClick(2)}
       >
-        2. {t('bookingBox.nav.details')}
+        2. {t('pages.camper.bookingBox.nav.details')}
       </S.StepButton>
 
       <S.StepButton
@@ -77,7 +77,7 @@ export const StepsNav = () => {
         disabled={3 > maxStepReached || !isSummaryReady}
         onClick={() => handleNavStepClick(3)}
       >
-        3. {t('bookingBox.nav.summary')}
+        3. {t('pages.camper.bookingBox.nav.summary')}
       </S.StepButton>
     </S.StepsNav>
   )

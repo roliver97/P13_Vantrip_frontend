@@ -68,17 +68,12 @@ export const CalendarStep = ({ onNext }) => {
     )
   }
 
-  if (loading)
-    return (
-      <StyledSteps.BaseStepContainer>
-        <Spinner />
-      </StyledSteps.BaseStepContainer>
-    )
+  if (loading) return <Spinner />
 
   return (
     <StyledSteps.BaseStepContainer>
       <RangeCalendar
-        title={t('bookingBox.calendarStep.title')}
+        title={t('pages.camper.bookingBox.calendarStep.title')}
         onConfirm={handleDateConfirm}
         initialDates={bookingDates}
         disabledDates={disabledDates}
@@ -91,14 +86,14 @@ export const CalendarStep = ({ onNext }) => {
         disabled={!isValidRange}
       >
         {isOwnCamper
-          ? t('bookingBox.calendarStep.ownCamperErrorBtn')
+          ? t('pages.camper.bookingBox.calendarStep.ownCamperErrorBtn')
           : !isValidRange
-            ? t('bookingBox.calendarStep.chooseBtn')
+            ? t('pages.camper.bookingBox.calendarStep.chooseBtn')
             : maxStepReached === 1
-              ? t('bookingBox.calendarStep.applyBtn')
+              ? t('pages.camper.bookingBox.calendarStep.applyBtn')
               : isSameRange
-                ? t('bookingBox.calendarStep.nextBtn')
-                : t('bookingBox.calendarStep.changesBtn')}
+                ? t('pages.camper.bookingBox.calendarStep.nextBtn')
+                : t('pages.camper.bookingBox.calendarStep.changesBtn')}
       </DefaultButton>
     </StyledSteps.BaseStepContainer>
   )

@@ -60,7 +60,9 @@ export const CamperMapPopup = ({
             <div>
               <S.IndexCount>
                 Camper {safeIndex + 1} / {campers.length}{' '}
-                {t('interactiveMap.camperMapPopup.indexCountPreposition')}{' '}
+                {t(
+                  'common.components.interactiveMap.camperMapPopup.indexCountPreposition'
+                )}{' '}
                 {currentCamper.location}
               </S.IndexCount>
               <ItemsSlider items={camperImages} itemsAreImages={true} />
@@ -70,12 +72,16 @@ export const CamperMapPopup = ({
                   <p>
                     {camper.defaultPricePerDay}
                     {currencySymbol}{' '}
-                    {t('interactiveMap.camperMapPopup.priceSuffix')}
+                    {t(
+                      'common.components.interactiveMap.camperMapPopup.priceSuffix'
+                    )}
                   </p>
                 </S.TextWrapper>
                 <S.LinksWrapper>
                   <Link to={`/campers/${camper._id}`}>
-                    {t('interactiveMap.camperMapPopup.linkCTA')}
+                    {t(
+                      'common.components.interactiveMap.camperMapPopup.linkCTA'
+                    )}
                   </Link>
 
                   {showVanOwner && <VanOwnerLink camper={camper} />}

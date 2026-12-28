@@ -9,7 +9,7 @@ export const ErrorModal = ({
   className
 }) => {
   const { t } = useTranslation()
-  const defaultMessage = t('error.defaultMsg')
+  const defaultMessage = t('common.components..defaultMsg')
 
   return (
     <S.ErrorWrapper className={className}>
@@ -19,7 +19,7 @@ export const ErrorModal = ({
 
       {retry && (
         <S.ErrorButton variant={'cancel'} onClick={onRetry}>
-          {buttonCTAText ? buttonCTAText : t('error.CTA')}
+          {buttonCTAText ? buttonCTAText : t('common.components.error.CTA')}
         </S.ErrorButton>
       )}
     </S.ErrorWrapper>

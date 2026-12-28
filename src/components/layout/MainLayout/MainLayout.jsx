@@ -62,7 +62,7 @@ export const MainLayout = ({ children }) => {
       })
     }
 
-    navigate(location.pathname, { replace: true, state: {} })
+    navigate(location.pathname, { replace: true, state: null })
   }, [
     location.pathname,
     location.state,

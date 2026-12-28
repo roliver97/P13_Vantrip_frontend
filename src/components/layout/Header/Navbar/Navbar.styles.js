@@ -63,7 +63,7 @@ export const LinksContainer = styled.div`
   position: fixed;
   top: 0;
   right: 0;
-  width: 70%;
+  width: 75%;
   height: 100%;
   justify-content: center;
   align-items: center;
@@ -96,6 +96,8 @@ export const LinksWrapper = styled.div`
   flex-direction: column;
   gap: var(--space-m);
   align-items: center;
+
+  width: 100%;
 
   a {
     color: var(--vantrip-white);

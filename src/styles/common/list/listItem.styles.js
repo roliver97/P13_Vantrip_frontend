@@ -267,18 +267,6 @@ export const listItemStatusOptionsWrapperStyles = css`
   border-radius: var(--radius-m);
   flex-direction: row;
   min-width: 220px;
-
-  ${device.tablet} {
-    flex-direction: column;
-  }
-
-  ${device.laptop} {
-    flex-direction: row;
-  }
-
-  ${device.desktop} {
-    flex-direction: column;
-  }
 `
 
 export const listItemStatusSelectStyles = css`
