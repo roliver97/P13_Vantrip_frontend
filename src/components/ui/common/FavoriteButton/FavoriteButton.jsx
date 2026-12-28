@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useAuthContext } from '../../../../hooks/useAuthContext'
 import * as S from './FavoriteButton.styles'
 
+import filledHeartIcon from '../../../../assets/icons/heart-icon.svg'
+import emptyHeartIcon from '../../../../assets/icons/empty-heart-icon.svg'
+
 export const FavoriteButton = ({ camperId, className }) => {
   const { user, isAuthenticated, toggleFavorite } = useAuthContext()
   const [isToggling, setIsToggling] = useState(false)
@@ -34,9 +37,7 @@ export const FavoriteButton = ({ camperId, className }) => {
     ? 'Remove from favorites'
     : 'Add to favorites'
 
-  const iconSrc = isAlreadyFavorite
-    ? '/src/assets/icons/heart-icon.svg'
-    : '/src/assets/icons/empty-heart-icon.svg'
+  const iconSrc = isAlreadyFavorite ? filledHeartIcon : emptyHeartIcon
 
   return (
     <S.FavoriteButton

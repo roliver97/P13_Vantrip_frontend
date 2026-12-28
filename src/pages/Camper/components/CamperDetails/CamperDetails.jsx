@@ -5,11 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { useCamperContext } from '../../../../hooks/useCamperContext'
 import { FavoriteButton } from '../../../../components/ui/common/FavoriteButton/FavoriteButton'
 import editIcon from '../../../../assets/icons/pencil-icon.svg'
+import personIcon from '../../../../assets/icons/person_icon.svg'
+import errorImg from '../../../../assets/images/default_van_error_1.jpg'
 
 export const CamperDetails = () => {
   const { t } = useTranslation()
   const { camper, bookingData, isOwnCamper } = useCamperContext()
-  const defaultImgErrorSrc = './src/assets/images/default_van_error_1.jpg'
+  const defaultImgErrorSrc = errorImg
 
   if (!camper) return null
 
@@ -47,7 +49,7 @@ export const CamperDetails = () => {
           </h4>
           |
           <S.CapacityWrapper>
-            <img src='/src/assets/icons/person_icon.svg' alt='Person Icon' />{' '}
+            <img src={personIcon} alt='Person Icon' />{' '}
             <span>{camper.capacity}</span>
           </S.CapacityWrapper>
         </S.InfoField>

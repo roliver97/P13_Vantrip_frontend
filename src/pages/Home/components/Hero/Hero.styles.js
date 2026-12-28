@@ -2,10 +2,11 @@ import styled from 'styled-components'
 import { TitleComponent } from '../../../../components/ui/common/Title/Title'
 import { device } from '../../../../styles/breakpoints'
 
+import heroBg from '../../../../assets/images/hero-bg.jpg'
+
 export const HeroSection = styled.section`
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)),
-    url('/src/assets/images/hero-bg.jpg');
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url(${heroBg});
 
   background-size: cover;
   background-position: center;

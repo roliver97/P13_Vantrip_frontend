@@ -3,8 +3,10 @@ import { calculateVanPricing } from '../../../../../utils/priceCalculations'
 import { ItemsSlider } from '../../../../../components/ui/common/ItemsSlider/ItemsSlider'
 import { FavoriteButton } from '../../../../../components/ui/common/FavoriteButton/FavoriteButton'
 
+import errorImg from '../../../../../assets/images/default_van_error_1.jpg'
+
 export const VanCardItem = ({ van, filters, t }) => {
-  const defaultImgErrorSrc = './src/assets/images/default_van_error_1.jpg'
+  const defaultImgErrorSrc = errorImg
   const images =
     van.images && van.images.length > 0 ? van.images : [defaultImgErrorSrc]
 

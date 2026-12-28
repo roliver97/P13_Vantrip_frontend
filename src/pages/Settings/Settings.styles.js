@@ -6,6 +6,8 @@ import {
 } from '../../styles/common/form.styles'
 import { device } from '../../styles/breakpoints'
 
+import pencilIcon from '../../assets/icons/pencil-icon.svg'
+
 export const SettingsContainer = styled.div`
   display: flex;
   flex: 1;
@@ -102,7 +104,7 @@ export const IconOverlay = styled.div`
   transition: opacity 0.2s ease;
 
   background-color: color-mix(in srgb, var(--vantrip-dark) 45%, transparent);
-  background-image: url('/src/assets/icons/pencil-icon.svg');
+  background-image: url(${pencilIcon});
   background-repeat: no-repeat;
   background-position: center;
   background-size: 48px 48px;

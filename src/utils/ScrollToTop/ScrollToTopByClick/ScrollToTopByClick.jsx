@@ -1,6 +1,8 @@
 import { useOverlayContext } from '../../../hooks/useOverlayContext'
 import * as S from './ScrollToTopByClick.styles'
 
+import backToTopIcon from '../../../assets/icons/backtotop.png'
+
 export const ScrollToTopByClick = ({ isActive }) => {
   const { closeOverlay } = useOverlayContext()
   if (!isActive) return null
@@ -12,7 +14,7 @@ export const ScrollToTopByClick = ({ isActive }) => {
 
   return (
     <S.ToTopBtn type='button' aria-label='Scroll to top' onClick={handleClick}>
-      <img src='/src/assets/icons/backtotop.png' alt='Back to the top icon' />
+      <img src={backToTopIcon} alt='Back to the top icon' />
     </S.ToTopBtn>
   )
 }
