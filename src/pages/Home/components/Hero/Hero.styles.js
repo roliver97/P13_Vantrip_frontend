@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import { TitleComponent } from '../../../../components/ui/common/Title/Title'
 import { device } from '../../../../styles/breakpoints'
 
-import heroBg from '../../../../assets/images/hero-bg.jpg'
+import heroBg from '../../../../assets/images/hero-bg.webp'
 
 export const HeroSection = styled.section`
   background-image:
