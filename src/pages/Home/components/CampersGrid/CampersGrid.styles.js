@@ -31,13 +31,18 @@ const fadeIn = keyframes`
 
 export const Grid = styled.div`
   display: grid;
-  width: 80%;
+  width: 90%;
   margin: 0 auto;
   padding: var(--space-m) 0;
-  gap: var(--space-l);
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 
   animation: ${fadeIn} 0.4s ease-out forwards;
+
+  ${device.tablet} {
+    width: 80%;
+    gap: var(--space-l);
+  }
 `
 
 export const GridErrorSpan = styled.span`

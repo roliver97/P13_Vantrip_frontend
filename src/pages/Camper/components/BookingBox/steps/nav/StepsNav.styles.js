@@ -1,7 +1,9 @@
 import styled, { css } from 'styled-components'
 import { DefaultButton } from '../../../../../../components/ui/common/DefaultButton/DefaultButton'
 
-export const StepsNav = styled.div``
+export const StepsNav = styled.div`
+  display: flex;
+`
 
 export const StepButton = styled(DefaultButton)`
   ${({ $isActive }) =>

@@ -56,11 +56,15 @@ export const SubmitButton = styled(DefaultButton)`
 export const SearchForm = styled.form`
   display: flex;
   flex-direction: row;
-  width: 80%;
+  width: 90%;
   flex-direction: column;
 
   ${device.laptop} {
     flex-direction: row;
+  }
+
+  ${device.tablet} {
+    width: 80%;
   }
 
   &:has(${SubmitButton}:hover) ${InputsContainer} {
