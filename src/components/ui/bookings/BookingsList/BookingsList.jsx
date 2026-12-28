@@ -20,10 +20,11 @@ export const BookingsList = ({
 
     return bookings.filter((booking) => {
       const searchableText = [
-        booking.camper.title,
-        booking.camper.modelName,
-        booking.camper.location,
-        booking.user.name
+        booking.camper?.title,
+        booking.camper?.modelName,
+        booking.camper?.location,
+        booking.user?.firstName,
+        booking.user?.lastName
       ]
         .filter(Boolean)
         .join(' ')
@@ -40,7 +41,7 @@ export const BookingsList = ({
   return (
     <S.BookingsList>
       <S.BookingsHeader>
-        <h1>{title}</h1>
+        <h4>{title}</h4>
       </S.BookingsHeader>
       <S.BookingsContent $isListEmpty={isListEmpty}>
         {hasInitialBookings ? (
@@ -58,7 +59,7 @@ export const BookingsList = ({
             {hasFilteredBookings ? (
               filteredBookings.map((booking) => (
                 <BookingCard
-                  key={booking._id}
+                  key={booking?._id}
                   booking={booking}
                   onCancel={onCancel}
                   showManageStatus={showManageStatus}
@@ -66,7 +67,9 @@ export const BookingsList = ({
                 />
               ))
             ) : (
-              <p>{t('bookingsList.searchInput.defaultEmptyListMsg')}</p>
+              <p style={{ width: '100%', height: '100%', flex: 1 }}>
+                {t('bookingsList.searchInput.defaultEmptyListMsg')}
+              </p>
             )}
           </>
         ) : (

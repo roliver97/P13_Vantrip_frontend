@@ -270,7 +270,6 @@ export const listItemStatusOptionsWrapperStyles = css`
 
   ${device.tablet} {
     flex-direction: column;
-    justify-content: start;
   }
 
   ${device.laptop} {
@@ -279,7 +278,6 @@ export const listItemStatusOptionsWrapperStyles = css`
 
   ${device.desktop} {
     flex-direction: column;
-    justify-content: start;
   }
 `
 
@@ -289,7 +287,9 @@ export const listItemStatusSelectStyles = css`
   border: none;
   color: var(--vantrip-primary);
   font-weight: 500;
-  padding: var(--space-xs) 0;
+  padding: var(--space-xs);
+  flex: 1;
+  box-shadow: var(--vantrip-box-shadow-lighter);
 
   ${({ $status }) => getSelectVariantStyles($status)}
 
@@ -304,8 +304,6 @@ export const listItemStatusSelectStyles = css`
         }
       `
   }}
-
-  flex:1;
 
   ${device.tablet} {
     flex: none;

@@ -19,4 +19,7 @@ export const CategoriesContainer = styled.div`
 
 export const CategoryButton = styled.button`
   ${filterBarButtonStyles}
+  padding:var(--space-xs) var(--space-m);
+  border: none;
+  font-weight: 600;
 `

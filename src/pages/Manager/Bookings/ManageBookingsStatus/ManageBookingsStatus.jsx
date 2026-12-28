@@ -5,7 +5,7 @@ import {
 } from '../../../../services/bookings/bookingsService'
 import { BookingsList } from '../../../../components/ui/bookings/BookingsList/BookingsList'
 
-const FILTERS = ['all', 'pending', 'confirmed', 'cancelled', 'rejected']
+const FILTERS = ['pending', 'confirmed', 'cancelled', 'rejected', 'all']
 
 export const ManageBookingsStatus = () => (
   <ManageResourceStatus

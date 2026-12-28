@@ -3,6 +3,7 @@ import * as S from './BookingCard.styles'
 import { ItemsSlider } from '../../../common/ItemsSlider/ItemsSlider'
 import { useOverlayContext } from '../../../../../hooks/useOverlayContext'
 import { useState } from 'react'
+import { formatDate } from '../../../../../utils/dateFormat'
 
 const STATUS_OPTIONS = ['pending', 'confirmed', 'cancelled', 'rejected']
 
@@ -12,7 +13,7 @@ export const BookingCard = ({
   showManageStatus = false,
   onStatusChange
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { openInputModal } = useOverlayContext()
   const [localStatus, setLocalStatus] = useState({
     status: booking.status,
@@ -61,26 +62,26 @@ export const BookingCard = ({
   const camper = booking.camper || {}
 
   const formattedStart = booking.startDate
-    ? new Date(booking.startDate).toLocaleDateString()
+    ? formatDate(booking.startDate, i18n.language)
     : ''
   const formattedEnd = booking.endDate
-    ? new Date(booking.endDate).toLocaleDateString()
+    ? formatDate(booking.endDate, i18n.language)
     : ''
 
   return (
     <S.BookingCard>
       <S.BookingImgWrapper>
-        <ItemsSlider items={booking.camper.images} />
+        <ItemsSlider items={camper.images} />
       </S.BookingImgWrapper>
       <S.BookingContentWrapper>
         <S.BookingTitle>{camper.title || 'Camper'}</S.BookingTitle>
         <p>
           {t('myBookings.bookingCard.owner')} -{' '}
           <span>
-            {camper.owner.firstName} {camper.owner.lastName}
+            {camper.owner?.firstName} {camper.owner?.lastName}
           </span>
         </p>
-        {camper?.location && <span>{camper.location}</span>}
+        {camper.location && <span>{camper.location}</span>}
         <p>
           {camper.brand} - {camper.modelName}
         </p>
@@ -97,19 +98,7 @@ export const BookingCard = ({
         )}
       </S.BookingContentWrapper>
 
-      {canUserCancel && (
-        <S.BookingStatusOptionsWrapper>
-          <S.CancelButton
-            type='button'
-            onClick={() => onCancel(booking._id)}
-            variant={'delete'}
-          >
-            {t('myBookings.cancelButton')}
-          </S.CancelButton>
-        </S.BookingStatusOptionsWrapper>
-      )}
-
-      {showManageStatus && (
+      {showManageStatus ? (
         <S.BookingStatusOptionsContainer>
           <S.BookerInfoWrapper>
             <h5>BOOKER INFO</h5>
@@ -148,6 +137,29 @@ export const BookingCard = ({
               >
                 SEND
               </S.SubmitStatusButton>
+            )}
+          </S.StatusOptionsWrapper>
+        </S.BookingStatusOptionsContainer>
+      ) : (
+        <S.BookingStatusOptionsContainer>
+          <S.StatusOptionsWrapper>
+            <S.StatusSelect
+              $status={booking.status}
+              disabled={true}
+              $disabled={true}
+            >
+              <option>
+                {t(`manager.manageCampers.filters.${booking.status}`)}
+              </option>
+            </S.StatusSelect>
+            {canUserCancel && (
+              <S.CancelButton
+                type='button'
+                onClick={() => onCancel(booking._id)}
+                variant={'delete'}
+              >
+                {t('myBookings.cancelButton')}
+              </S.CancelButton>
             )}
           </S.StatusOptionsWrapper>
         </S.BookingStatusOptionsContainer>

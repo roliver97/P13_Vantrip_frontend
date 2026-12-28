@@ -9,7 +9,6 @@ import {
   listItemTitleStyles
 } from '../../../../../styles/common/list/listItem.styles'
 import { DefaultButton } from '../../../common/DefaultButton/DefaultButton'
-import { device } from '../../../../../styles/breakpoints'
 
 export const BookingCard = styled.article`
   ${listItemLinkStyles}
@@ -25,39 +24,30 @@ export const BookingTitle = styled.h3`
 
 export const BookingContentWrapper = styled.div`
   ${listItemContentWrapperStyles}
+  align-items:start;
+  text-align: start;
 `
 
 export const BookingStatusOptionsContainer = styled.div`
   ${listItemStatusOptionsWrapperStyles}
-  padding:var(--space-m);
+  padding: var(--space-m);
   gap: var(--space-m);
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-
-  ${device.tablet} {
-    justify-content: center;
-  }
-
-  ${device.laptop} {
-    flex-direction: row;
-    text-align: start;
-  }
-
-  ${device.desktop} {
-    justify-content: center;
-  }
+  flex: 1;
 `
 
 export const StatusOptionsWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--space-s);
+  width: 100%;
 `
 
 export const StatusSelect = styled.select`
   ${listItemStatusSelectStyles}
-  box-shadow: var(--vantrip-box-shadow-lighter)
 `
 
 export const SubmitStatusButton = styled(DefaultButton)`

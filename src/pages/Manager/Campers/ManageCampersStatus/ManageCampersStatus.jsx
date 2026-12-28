@@ -6,12 +6,12 @@ import { CampersList } from '../../../../components/ui/campers/CampersList/Campe
 import { ManageResourceStatus } from '../../../../components/ui/admin/ManageResourceStatus/ManageResourceStatus'
 
 const FILTERS = [
-  'all',
   'pending',
   'rejected',
   'workshop',
   'discontinued',
-  'approved'
+  'approved',
+  'all'
 ]
 
 export const ManageCampersStatus = () => (
